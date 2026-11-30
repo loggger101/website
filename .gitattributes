@@ -17,4 +17,5 @@
 *.webp binary
 *.jpg binary
 *.mp4 binary
+*.webm binary
 *.pdf binary

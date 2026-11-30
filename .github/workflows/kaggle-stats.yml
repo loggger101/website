@@ -27,7 +27,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Fetch stats via Kaggle API and write data/kaggle_stats.json
         run: |
@@ -115,11 +115,26 @@ jobs:
                   "sourceUrl": f"https://www.kaggle.com/datasets/{slug}",
               }
 
-          with open("data/kaggle_stats.json", "w", encoding="utf-8") as f:
-              json.dump(out, f, indent=2, sort_keys=True)
-              f.write("\n")
+          # Leave the file alone when no number moved. updatedAt changes on every
+          # run, so writing unconditionally made each run a commit (and a Pages
+          # deploy) even when Kaggle reported nothing new: about half of all the
+          # bot commits in this repo's history were timestamp-only. updatedAt
+          # therefore means "when the stats last changed", and nothing on the
+          # site reads it.
+          path = "data/kaggle_stats.json"
+          try:
+              with open(path, "r", encoding="utf-8") as f:
+                  previous = json.load(f).get("datasets")
+          except (FileNotFoundError, json.JSONDecodeError):
+              previous = None
 
-          print("Wrote data/kaggle_stats.json")
+          if previous == out["datasets"]:
+              print("Stats unchanged; leaving data/kaggle_stats.json as is.")
+          else:
+              with open(path, "w", encoding="utf-8") as f:
+                  json.dump(out, f, indent=2, sort_keys=True)
+                  f.write("\n")
+              print("Wrote data/kaggle_stats.json")
           PY
 
       - name: Commit and push (if changed)

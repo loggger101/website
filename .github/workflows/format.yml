@@ -16,6 +16,7 @@ on:
       - "**/*.html"
       - "**/*.css"
       - "**/*.js"
+      - "**/*.mjs"
       - "**/*.json"
       - ".prettierrc.json"
       - ".prettierignore"
@@ -36,19 +37,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # Check out the real branch tip (not the PR merge ref) so the
           # formatting commit can be pushed back to it.
           ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          # Track the current LTS line rather than pinning a major: a pinned
+          # "20" is what left this job running on an end-of-life Node.
+          node-version: "lts/*"
 
       - name: Run Prettier
-        run: npx --yes prettier@3 --write "**/*.{html,css,js,json}"
+        # .mjs covers the scripts/ helpers, which were never in the glob.
+        run: npx --yes prettier@3 --write "**/*.{html,css,js,mjs,json}"
 
       - name: Commit and push (if changed)
         run: |
