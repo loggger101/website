@@ -10,7 +10,7 @@ Personal portfolio site for Logan M Edwards, astronomy & astrophysics undergradu
 - Hosted on GitHub Pages via the `CNAME` file
 - Contact form: [Formspree](https://formspree.io/)
 - Visitor analytics: [GoatCounter](https://www.goatcounter.com/) (privacy-respecting, no cookies)
-- Kaggle dataset stats: pulled every 6 hours by `.github/workflows/kaggle-stats.yml` and written to `data/kaggle_stats.json`, which the homepage reads via `fetch()`
+- Kaggle dataset stats: pulled every 6 hours by `.github/workflows/kaggle-stats.yml` and written to `data/kaggle_stats.json`, which the homepage reads via `fetch()`. A run that finds the same numbers leaves the file untouched, so it makes no commit and no Pages deploy; `updatedAt` is therefore the last time a number changed, and nothing on the site reads it
 
 ## Layout
 
@@ -45,7 +45,9 @@ Personal portfolio site for Logan M Edwards, astronomy & astrophysics undergradu
 | `scripts/generate-starfield.mjs` | Regenerates `assets/stars-{far,mid,near}.svg`. Run with `node scripts/generate-starfield.mjs`. Seeded, so a re-run reproduces the committed files byte for byte; change `SEED` or a layer's knobs to reroll the sky. Stars near a tile edge are redrawn on the opposite side so the repeat stays seamless |
 | `scripts/generate-og-card.ps1` | Regenerates the 1200×630 social-share cards (`og.jpg`, `og-drone.jpg`, `og-star.jpg`, `og-aspire.jpg`). Takes `-Variant default\|drone\|star\|aspire\|all`. Outputs JPEG at quality 88 (~50 KB each). The homepage and mini-project pages use `og.jpg`; the flagship project pages use their per-project variant |
 | `.prettierrc.json`, `.prettierignore` | Prettier config: 2-space indent, 100-col (120 for HTML); ignores the auto-generated `data/kaggle_stats.json` and binary assets |
-| `.github/workflows/` | Kaggle stats refresh, sitemap-lastmod & resume/CV-date auto-update, JS port tests + inlined-source sync check, and Prettier auto-formatting |
+| `tests/` | The whole check suite, run by `node --test tests/*.test.js` (see [Tests](#tests)) |
+| `.github/workflows/` | Kaggle stats refresh, sitemap-lastmod & resume/CV-date auto-update, the test suite, and Prettier auto-formatting. Node jobs use `node-version: "lts/*"` rather than a pinned major, so they cannot strand on an end-of-life Node the way a pinned `"20"` did |
+| `.claude/launch.json` | Preview config for Claude Code: runs `scripts/serve.mjs` on port 8000 |
 
 ## Conventions
 
@@ -134,30 +136,37 @@ The symbol inside that link is an inline SVG line icon (`<svg class="project-ico
 
 ## Local development
 
-The site is fully static; any static file server will do. From the repo root:
+The site is fully static. From the repo root:
 
 ```sh
-python -m http.server 8000
+node scripts/serve.mjs
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000>. Any static file server will show the pages, but this one mirrors GitHub Pages' 404 handling (see `scripts/serve.mjs` above), which a generic server does not.
 
 ## Tests
 
-`tests/` smoke-tests the vanilla-JS ports (`blackjack.js`, `ortega-exposure.js`) and checks that every page links the full `css/` stylesheet in order, with Node's built-in runner — no npm install, no dev dependencies:
+The whole suite runs locally with the same one command CI uses, on Node's built-in runner: no npm install, no dev dependencies, and no Python. Formatting is separate (see [Formatting](#formatting)).
 
 ```sh
 node --test tests/*.test.js
 ```
 
-Pass the files rather than the `tests/` directory: a bare directory argument resolves as a module on Node 22+ and fails with `MODULE_NOT_FOUND`. The `JS port tests` workflow runs the same command, plus a check that the Python sources inlined into `blackjack-game.html` / `ortega-exposure.html` still match `blackjack.py` / `ortega-exposure.py`.
+| File | Checks |
+|---|---|
+| `tests/blackjack.test.js`, `tests/ortega.test.js` | Smoke tests for the vanilla-JS ports `blackjack.js` and `ortega-exposure.js` |
+| `tests/css-links.test.js` | Every page links the full `css/` stylesheet, in order |
+| `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` / `ortega-exposure.html` still matches `blackjack.py` / `ortega-exposure.py`, reporting the first line that drifted |
+| `tests/site-integrity.test.js` | Every local link, image, video and `og:image` points at a file that exists; every `#anchor` names a real id; no page repeats an id; `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL |
+
+Pass the files rather than the `tests/` directory: a bare directory argument resolves as a module on Node 22+ and fails with `MODULE_NOT_FOUND`. The `Tests` workflow runs the same command on every pull request and every push to `main`. It has no `paths` filter on purpose: the suite reads nearly every file in the repo, and a filter would have to be kept in step with that by hand.
 
 ## Formatting
 
 The repo is auto-formatted with [Prettier](https://prettier.io/). See `.prettierrc.json`. The `Format with Prettier` GitHub Action reformats every pull request (committing the result back to the branch) and self-heals `main` on push, so there's no manual step. To format locally before pushing:
 
 ```sh
-npx prettier@3 --write "**/*.{html,css,js,json}"
+npx prettier@3 --write "**/*.{html,css,js,mjs,json}"
 ```
 
 ## License
