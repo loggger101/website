@@ -3,15 +3,15 @@
     "loggger/fpv-images": {
       "sourceUrl": "https://www.kaggle.com/datasets/loggger/fpv-images",
       "title": "Multi-class FPV Images (Drone Targeting Training)",
-      "totalDownloads": 1678,
-      "totalViews": 1337
+      "totalDownloads": 1680,
+      "totalViews": 1338
     },
     "loggger/star-image-bundles": {
       "sourceUrl": "https://www.kaggle.com/datasets/loggger/star-image-bundles",
       "title": "Star image Bundles",
       "totalDownloads": 14,
-      "totalViews": 288
+      "totalViews": 289
     }
   },
-  "updatedAt": "2026-12-21T05:27:37Z"
+  "updatedAt": "2026-12-21T15:00:10Z"
 }
