@@ -73,7 +73,7 @@ $variants = @{
     GlyphX     = 90
     GlyphY     = 200
     Title      = 'AspireCURES'
-    Subtitle   = '~15k lines  {0}  8 programs  {0}  Cloudflare Pages'
+    Subtitle   = '~15k lines  {0}  9 programs  {0}  Cloudflare Pages'
   }
 }
 

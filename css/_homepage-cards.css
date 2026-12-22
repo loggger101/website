@@ -656,6 +656,10 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(0, 0, 0, 0.3);
   color: rgba(255, 255, 255, 0.92);
+  /* Form controls do not inherit type by default: without this the fields fall
+     back to 13px Arial (monospace for the textarea), and iOS zooms the page
+     whenever a field under 16px takes focus. */
+  font: inherit;
   padding: 10px 12px;
   outline: none;
 }

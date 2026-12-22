@@ -9,6 +9,10 @@
   --drift-overscan: 220px; /* >= max drift distance (we drift ~60px) */
   /* Default accent (matches the star card). Each project card overrides via its --<color> modifier class below. */
   --accent-rgb: 99, 179, 237;
+  /* Filled buttons and the skip link, both under white text. The resting blue
+     is 5.0:1 against white; a lighter one drops below the 4.5:1 AA floor. */
+  --btn-bg: #2a72b8;
+  --btn-bg-hover: #245f9b;
   /* Type scale. Eight steps, tightest at the bottom because nearly all of the
      UI text lives between 0.78 and 1rem: the small end needs fine gradations
      to separate a label from body copy, while the display end only needs a few

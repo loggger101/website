@@ -10,6 +10,7 @@ name: Tests
 #     ortega-exposure.html still match blackjack.py / ortega-exposure.py.
 #   - site-integrity: local links and #anchors resolve, ids are unique, and
 #     sitemap.xml lists exactly the pages that exist, under their canonical URLs.
+#   - serve: the local preview server answers bad requests instead of dying.
 #
 # There is deliberately no paths filter. The suite reads HTML, CSS, JS, the .py
 # sources, sitemap.xml and every asset a page links to, and a filter that has

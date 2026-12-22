@@ -136,9 +136,10 @@
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
   border: none;
-  background: #3182ce;
+  background: var(--btn-bg);
   color: white;
   text-decoration: none;
+  font-family: inherit; /* a <button> would fall back to Arial */
   font-size: var(--fs-md);
   transition:
     transform 120ms ease,
@@ -147,7 +148,7 @@
     border-color 180ms ease;
 }
 .btn:hover {
-  background: #2b6cb0;
+  background: var(--btn-bg-hover);
 }
 .btn:active {
   transform: translateY(1px) scale(0.99);

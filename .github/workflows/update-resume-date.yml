@@ -101,4 +101,6 @@ jobs:
 
           git add index.html
           git commit -m "Update resume/CV dates from PDF git mtimes"
+          # Another bot may have pushed to main since the checkout.
+          git pull --rebase
           git push

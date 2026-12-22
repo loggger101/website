@@ -148,11 +148,12 @@
     return btn;
   }
 
-  function makeYesNo(onYes, onNo) {
+  function makeYesNo(onYes, onNo, opts) {
+    opts = opts || {};
     clearControls();
     var yes = makeButton("Yes", onYes);
     makeButton("No", onNo, { ghost: true });
-    yes.focus();
+    if (!opts.skipFocus) yes.focus();
   }
 
   function makeBetInput(onSubmit) {
@@ -191,7 +192,11 @@
   // ---------------------------------------------------------------
   // Phases
   // ---------------------------------------------------------------
-  function showWelcome() {
+  // firstLoad leaves focus alone. Everywhere else the visitor has just pressed
+  // a button that is about to vanish, so focus has to move to its replacement.
+  // On page load nobody has asked for the game yet, and focusing it scrolled
+  // phones straight past the introduction.
+  function showWelcome(firstLoad) {
     state.phase = "welcome";
     logEl.innerHTML = "";
     refreshStatus();
@@ -210,6 +215,7 @@
         divider();
         startBetting();
       },
+      { skipFocus: firstLoad },
     );
   }
 
@@ -490,5 +496,5 @@
   // No JS wiring needed here.
 
   // Boot
-  showWelcome();
+  showWelcome(true);
 })();
