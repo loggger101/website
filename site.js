@@ -141,8 +141,14 @@
     var loadedAt = Date.now();
     var MIN_FILL_MS = 3000;
 
-    function setStatus(msg) {
+    var clearTimer = 0;
+
+    // Every new message cancels the pending clear, so a timer left over from an
+    // earlier send can't blank the "Sending…" of the next one.
+    function setStatus(msg, clearAfterMs) {
+      window.clearTimeout(clearTimer);
       if (status) status.textContent = msg || "";
+      if (clearAfterMs) clearTimer = window.setTimeout(setStatus, clearAfterMs);
     }
 
     form.addEventListener("submit", function (e) {
@@ -173,17 +179,18 @@
       })
         .then(function (r) {
           if (!r.ok) throw new Error("send failed");
-          setStatus("Sent! I’ll reply soon.");
+          setStatus("Sent! I’ll reply soon.", 6000);
           form.reset();
         })
         .catch(function () {
-          setStatus("Send failed. Please try again.");
+          // Stays up until the next attempt: a failure that erases itself reads
+          // as success to anyone who looked away.
+          setStatus(
+            "Send failed. Please try again, or message me on LinkedIn (link in the footer).",
+          );
         })
         .finally(function () {
           if (submitBtn) submitBtn.disabled = false;
-          window.setTimeout(function () {
-            setStatus("");
-          }, 6000);
         });
     });
   }

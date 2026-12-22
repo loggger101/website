@@ -1,6 +1,6 @@
 /* Static file server for local preview.
  *
- *   node scripts/serve.mjs [--port 8000]
+ *   node scripts/serve.mjs [--port 8000]   (--port 0 picks a free one)
  *
  * No dependencies, to match the rest of the repo: there is no package.json,
  * and a preview server should not be the thing that introduces one.
@@ -55,7 +55,8 @@ const TYPES = {
 
 /* Resolve a URL path to a file inside ROOT, or null if it escapes.
    normalize() collapses any ../ before the prefix check, so a crafted path
-   cannot walk out of the repo. */
+   cannot walk out of the repo. Throws URIError on a malformed escape such as
+   "/%", which the request handler answers with a 400. */
 function resolve(urlPath) {
   const decoded = decodeURIComponent(urlPath.split("?")[0].split("#")[0]);
   const full = normalize(join(ROOT, decoded));
@@ -74,7 +75,14 @@ async function readIfFile(path) {
 }
 
 const server = createServer(async (req, res) => {
-  let target = resolve(req.url);
+  let target;
+  try {
+    target = resolve(req.url);
+  } catch {
+    // Unhandled, this rejection would take the whole server down.
+    res.writeHead(400, { "Content-Type": "text/plain" });
+    return res.end("Bad request");
+  }
   if (!target) {
     res.writeHead(403, { "Content-Type": "text/plain" });
     return res.end("Forbidden");
@@ -110,7 +118,9 @@ server.on("error", (err) => {
   throw err;
 });
 
-server.listen(PORT, () => {
-  console.log(`Serving ${ROOT} at http://localhost:${PORT}/`);
+// Loopback only. ROOT is the whole working tree, .git included, so listening on
+// every interface would hand it to anyone on the same network.
+server.listen(PORT, "localhost", () => {
+  console.log(`Serving ${ROOT} at http://localhost:${server.address().port}/`);
   console.log("Press Ctrl+C to stop.");
 });

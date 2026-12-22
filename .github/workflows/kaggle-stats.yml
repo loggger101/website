@@ -52,11 +52,14 @@ jobs:
                       return d[k]
               return None
 
-          def to_int(x, default=0):
-              try:
-                  return int(x)
-              except Exception:
-                  return default
+          # A count that is missing or not a number stops the run. Writing 0
+          # instead would commit a wrong figure under a green check, and the
+          # homepage would show it until someone noticed.
+          def count(d, keys, slug):
+              value = first_present(d, keys)
+              if value is None:
+                  raise RuntimeError(f"Kaggle response for {slug} has none of {keys}")
+              return int(value)
 
           def fetch_json(url: str) -> dict:
               user = os.environ.get("KAGGLE_USERNAME")
@@ -104,14 +107,12 @@ jobs:
               if not isinstance(info, dict):
                   info = data if isinstance(data, dict) else {}
 
-              views = first_present(info, ["totalViews", "viewCount", "views"]) or 0
-              downloads = first_present(info, ["totalDownloads", "downloadCount", "downloads"]) or 0
               title = first_present(info, ["title", "datasetTitle", "name"]) or slug
 
               out["datasets"][slug] = {
                   "title": title,
-                  "totalViews": to_int(views),
-                  "totalDownloads": to_int(downloads),
+                  "totalViews": count(info, ["totalViews", "viewCount", "views"], slug),
+                  "totalDownloads": count(info, ["totalDownloads", "downloadCount", "downloads"], slug),
                   "sourceUrl": f"https://www.kaggle.com/datasets/{slug}",
               }
 
@@ -150,4 +151,5 @@ jobs:
 
           git add data/kaggle_stats.json
           git commit -m "Update Kaggle dataset stats"
+          git pull --rebase
           git push

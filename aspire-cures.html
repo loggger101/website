@@ -29,7 +29,7 @@
     <meta property="og:title" content="AspireCURES Website | Logan M Edwards" />
     <meta
       property="og:description"
-      content="End-to-end web work for AspireCURES: launch build, Squarespace-to-Cloudflare replatform, serverless registration, and an automated research feed across eight disease programs."
+      content="End-to-end web work for AspireCURES: launch build, Squarespace-to-Cloudflare replatform, serverless registration, and a research feed across nine disease programs."
     />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Logan M Edwards" />
@@ -39,13 +39,13 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Star-field card: AspireCURES: rare-disease trial matching, 8 programs, with a teal medical cross."
+      content="Star-field card: AspireCURES, about 15k lines, 9 programs, Cloudflare Pages, with a teal medical cross."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AspireCURES Website | Logan M Edwards" />
     <meta
       name="twitter:description"
-      content="End-to-end web work for AspireCURES: launch build, Squarespace-to-Cloudflare replatform, serverless registration, and an automated research feed across eight disease programs."
+      content="End-to-end web work for AspireCURES: launch build, Squarespace-to-Cloudflare replatform, serverless registration, and a research feed across nine disease programs."
     />
     <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/og-aspire.jpg" />
     <meta name="author" content="Logan M Edwards" />
@@ -59,7 +59,7 @@
         "@type": "CreativeWork",
         "name": "AspireCURES Website",
         "headline": "AspireCURES Website",
-        "description": "Public website for AspireCURES, a platform connecting patients with clinical trials, research studies, genetic testing, and specialists for rare white matter diseases and other neurodegenerative conditions. Self-hosted static site on Cloudflare Pages with a serverless registration form and an automated research feed; built, replatformed, and maintained on an ongoing basis.",
+        "description": "Public website for AspireCURES, a platform connecting patients with clinical trials, research studies, genetic testing, and specialists for rare white matter diseases and other neurodegenerative conditions. Self-hosted static site on Cloudflare Pages with a serverless registration form and a research feed kept current by automation; built, replatformed, and maintained on an ongoing basis.",
         "author": { "@type": "Person", "name": "Logan M Edwards", "url": "https://www.loganmedwardsastrophy.com/" },
         "url": "https://www.loganmedwardsastrophy.com/aspire-cures.html",
         "image": "https://www.loganmedwardsastrophy.com/og-aspire.jpg",
@@ -122,7 +122,7 @@
             <span class="metric__label">Lines of code</span>
           </li>
           <li class="metric">
-            <span class="metric__value">8</span>
+            <span class="metric__value">9</span>
             <span class="metric__label">Disease programs</span>
           </li>
           <li class="metric">
@@ -177,9 +177,9 @@
             thank-you page.
           </li>
           <li>
-            <strong>Automated research feed</strong>: a twice-weekly GitHub Action pulls new papers (Europe PMC, PubMed)
-            and trials (ClinicalTrials.gov), has an AI reviewer vet and summarize each item, and renders the results
-            into the eight disease pages.
+            <strong>Research feed</strong>: all nine disease pages list vetted papers (Europe PMC, PubMed) and trials
+            (ClinicalTrials.gov) with plain-language summaries. A weekly GitHub Action refreshes trial statuses, flags
+            retracted papers, and re-renders the pages.
           </li>
           <li>
             <strong>Content &amp; upkeep</strong>: ongoing maintenance: writing and updating disease-program pages,
@@ -195,8 +195,9 @@
         </p>
         <ul class="contact-list" role="list">
           <li>
-            <strong>Program pages</strong>: dedicated pages for AARS1/AARS2, CSF1R-ALSP, CSF1R-BANDDOS, Alzheimer's
-            disease, Lewy body dementia, Nasu-Hakola disease, frontotemporal dementia, and multiple sclerosis.
+            <strong>Program pages</strong>: nine dedicated pages covering AARS1/AARS2, CSF1R (ALSP and BANDDOS),
+            Alzheimer's disease, Lewy body dementia, Nasu-Hakola disease, frontotemporal dementia, multiple sclerosis,
+            Huntington's disease, and Friedreich's ataxia.
           </li>
           <li>
             <strong>Registration flow</strong>: a static form posting to a serverless <code>/api/register</code>
@@ -213,12 +214,11 @@
         <h2>Content &amp; upkeep</h2>
         <p>
           A site like this is never "done": programs are added as new research partnerships form, and existing pages
-          need revisiting as trial availability changes. The automated research feed carries the heaviest part of that
-          load: new publications and trials land on the disease pages twice a week without manual editing. The rest of
-          the ongoing work is editorial as much as technical: keeping disease descriptions accurate and readable for
-          families who may have just received a diagnosis, while staying precise enough to be useful to clinicians. This
-          project overlaps with my broader involvement in the rare-disease advocacy space alongside the Sisters Hope
-          Foundation.
+          need revisiting as trial availability changes. Automation carries the repetitive part of that load: trial
+          statuses and retraction checks refresh every week without manual editing. The rest of the ongoing work is
+          editorial as much as technical: keeping disease descriptions accurate and readable for families who may have
+          just received a diagnosis, while staying precise enough to be useful to clinicians. This project overlaps with
+          my broader involvement in the rare-disease advocacy space alongside the Sisters' Hope Foundation.
         </p>
       </section>
       <section class="section" id="links">

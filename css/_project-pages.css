@@ -351,7 +351,10 @@
 .next-project__card:focus-visible {
   background: rgba(var(--accent-rgb, 99, 179, 237), 0.1);
   border-color: rgba(var(--accent-rgb, 99, 179, 237), 0.4);
-  outline: none;
+}
+.next-project__card:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb, 99, 179, 237), 0.75);
+  outline-offset: 2px;
 }
 
 .next-project__card:active {

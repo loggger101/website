@@ -23,12 +23,12 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="A merged, provenance-tagged catalog of about 1.57 million known asteroids: JPL SBDB, SsODNet, NEOWISE and MP3C cross-matched body by body, held to physical limits, and published as frozen releases."
+      content="A merged, provenance-tagged catalog of about 1.6 million known asteroids: JPL SBDB, SsODNet, NEOWISE, AKARI, MP3C and Gaia cross-matched body by body, held to physical limits, and published as frozen releases."
     />
     <meta property="og:title" content="Asteroid Catalog Project | Logan M Edwards" />
     <meta
       property="og:description"
-      content="A merged, provenance-tagged catalog of about 1.57 million known asteroids from four public surveys, published as frozen releases."
+      content="A merged, provenance-tagged catalog of about 1.6 million known asteroids from six public sources, published as frozen releases."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Logan M Edwards" />
@@ -44,7 +44,7 @@
     <meta name="twitter:title" content="Asteroid Catalog Project | Logan M Edwards" />
     <meta
       name="twitter:description"
-      content="A merged, provenance-tagged catalog of about 1.57 million known asteroids from four public surveys, published as frozen releases."
+      content="A merged, provenance-tagged catalog of about 1.6 million known asteroids from six public sources, published as frozen releases."
     />
     <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/og.jpg" />
     <meta name="author" content="Logan M Edwards" />
@@ -57,12 +57,12 @@
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": "Asteroid Catalog",
-        "description": "A merged, provenance-tagged catalog of about 1.57 million known asteroids: JPL SBDB, SsODNet, NEOWISE and MP3C cross-matched body by body, validated against physical limits, and enriched with a cited composition estimate per taxonomy class.",
+        "description": "A merged, provenance-tagged catalog of about 1.6 million known asteroids: JPL SBDB, SsODNet, NEOWISE, AKARI, MP3C and Gaia cross-matched body by body, validated against physical limits, and enriched with a cited composition estimate per taxonomy class.",
         "creator": { "@type": "Person", "name": "Logan M Edwards", "url": "https://www.loganmedwardsastrophy.com/" },
         "url": "https://www.loganmedwardsastrophy.com/asteroid-catalog.html",
         "sameAs": "https://github.com/loggger101/AsteroidCatalog",
         "image": "https://www.loganmedwardsastrophy.com/og.jpg",
-        "keywords": ["asteroids", "minor planets", "catalog", "taxonomy", "Python", "JPL SBDB", "NEOWISE"]
+        "keywords": ["asteroids", "minor planets", "catalog", "taxonomy", "Python", "JPL SBDB", "NEOWISE", "Gaia"]
       }
     </script>
     <script
@@ -107,26 +107,26 @@
         <p class="tl-dr__label">At a glance</p>
         <ul class="metrics-grid metrics-grid--compact" role="list">
           <li class="metric">
-            <span class="metric__value">1.57M</span>
+            <span class="metric__value">1.60M</span>
             <span class="metric__label">Asteroids, one row each</span>
           </li>
           <li class="metric">
-            <span class="metric__value">4</span>
-            <span class="metric__label">Public surveys merged</span>
+            <span class="metric__value">6</span>
+            <span class="metric__label">Public sources merged</span>
           </li>
           <li class="metric">
-            <span class="metric__value">9.5%</span>
+            <span class="metric__value">9.4%</span>
             <span class="metric__label">With a measured diameter</span>
           </li>
           <li class="metric">
-            <span class="metric__value">8</span>
+            <span class="metric__value">13</span>
             <span class="metric__label">Frozen data releases</span>
           </li>
         </ul>
         <p class="tl-dr__line">
-          One merged table of the known asteroids. Four public surveys are cross-matched body by body, checked against
+          One merged table of the known asteroids. Six public sources are cross-matched body by body, checked against
           physical limits, and given a cited composition estimate for each taxonomy class. Every value records which
-          survey it came from.
+          source it came from.
         </p>
       </aside>
       <section class="section" id="overview">
@@ -158,7 +158,7 @@
             <tbody>
               <tr>
                 <td>Fetch</td>
-                <td>JPL SBDB, IMCCE SsODNet, NEOWISE V2.0 and MP3C</td>
+                <td>JPL SBDB, IMCCE SsODNet, NEOWISE V2.0, AKARI, MP3C and Gaia DR4</td>
               </tr>
               <tr>
                 <td>Merge</td>
@@ -220,7 +220,8 @@
         <h2>Links</h2>
         <p class="section-intro">
           The package, its tests and every release are public. Figures on this page are from release
-          <code>data-2026-09-29c</code> (1,568,882 bodies, 149,718 with a measured diameter, data contract 1.8.1).
+          <code>data-2026-12-03</code> (1,596,882 bodies, 149,717 with a measured diameter, data contract 1.13.0).
+          Values taken from Gaia are licensed for non-commercial use only (CC BY-NC).
         </p>
         <p>
           <a class="btn btn-sm" href="https://github.com/loggger101/AsteroidCatalog" rel="noopener" target="_blank"

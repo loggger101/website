@@ -6,6 +6,13 @@ on:
     branches: [main]
     paths:
       - "*.html"
+  # The resume-date job commits index.html with GITHUB_TOKEN, and GitHub starts
+  # no push-triggered workflow for those commits. Without this the homepage's
+  # lastmod stays behind until some later HTML edit happens to land.
+  workflow_run:
+    workflows: ["Update resume date"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
@@ -23,6 +30,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          # The branch tip, not the commit that triggered the run: on a
+          # workflow_run event the bot's own commit is the one that matters.
+          ref: main
           # Need full history so `git log` can find each HTML file's true last-modified date.
           fetch-depth: 0
 
@@ -89,4 +99,6 @@ jobs:
 
           git add sitemap.xml
           git commit -m "Update sitemap lastmod from git history"
+          # Another bot may have pushed to main since the checkout.
+          git pull --rebase
           git push

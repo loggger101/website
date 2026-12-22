@@ -10,7 +10,7 @@
    page and spend a cartridge reproducing a decorative star field, which is
    the one part of this design that carries no information.
 
-   Imported last so it wins specificity ties, though the resets still use
+   Linked last so it wins specificity ties, though the resets still use
    !important: much of the site sets colour from deeply specific selectors,
    and a print sheet that half-applies is worse than none. */
 

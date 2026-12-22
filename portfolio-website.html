@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Portfolio Website Project | Logan M Edwards</title>
+    <title>Portfolio Website Project | Logan M Edwards</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="css/_base.css" />
     <link rel="stylesheet" href="css/_motion.css" />
@@ -141,28 +141,28 @@
         <p class="section-intro">What the site is made of today.</p>
         <ul class="contact-list" role="list">
           <li>
-            Semantic HTML throughout, with a skip link, visible keyboard focus states, and
-            <code>prefers-reduced-motion</code> guards on every animation.
+            Semantic HTML throughout, with a skip link, visible keyboard focus states, and the background drift,
+            parallax, and twinkles switched off for <code>prefers-reduced-motion</code>.
           </li>
           <li>
             Responsive layouts built on CSS grid and flexbox. The stylesheet is split into eight modules, each linked
             straight from the page head so the browser fetches them in parallel, no bundler involved.
           </li>
           <li>
-            An animated space backdrop assembled entirely in CSS: three parallax star layers drawn as SVGs, plus aurora
-            and film-grain overlays.
+            An animated space backdrop assembled entirely in CSS: a pre-rendered galaxy behind three parallax star
+            layers drawn as SVGs, with a fine dither on top to hide gradient banding.
           </li>
           <li>
             Vanilla JavaScript for the contact form, the live Kaggle dataset counters on the homepage, and the
             in-browser ports of the Python mini projects.
           </li>
           <li>
-            GitHub Actions handle the upkeep: refreshing dataset stats, stamping sitemap dates, running the port tests,
+            GitHub Actions handle the upkeep: refreshing dataset stats, stamping sitemap dates, running the test suite,
             and auto-formatting the repo with Prettier.
           </li>
           <li>
             Deployed straight from a git push to GitHub Pages on a custom domain, with a content security policy that
-            keeps scripts and styles first-party.
+            keeps scripts and styles first-party, apart from one integrity-pinned analytics script.
           </li>
         </ul>
       </section>

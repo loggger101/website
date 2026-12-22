@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Ortega Telescope Exposure Time Calculator | Logan M Edwards</title>
+    <title>Ortega Telescope Exposure Time Calculator | Logan M Edwards</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Reuse the site-wide style and favicon assets so this page matches the rest of the portfolio -->
     <link rel="stylesheet" href="css/_base.css" />
@@ -134,9 +134,9 @@
         <p class="section-intro">
           This lightweight tool estimates the optimal exposure time for observations with the Ortega telescope. Taking
           into account sky brightness, seeing conditions, the desired signal-to-noise ratio and target magnitude, it
-          provides a recommended integration time to achieve high-quality imaging without saturating the detector.
-          Originally a Colab Python script for quick field calculations during observing runs, now also runs live in the
-          browser below.
+          gives the integration time needed to reach that signal-to-noise. It does not check for saturation, so bright
+          targets still need a test frame. Originally a Colab Python script for quick field calculations during
+          observing runs, now also runs live in the browser below.
         </p>
       </section>
       <section class="section" id="calculate">
@@ -218,8 +218,8 @@
         <p class="section-intro">A quick snapshot of the most important features and design goals.</p>
         <ul class="contact-list" role="list">
           <li>Implements standard photometric exposure formulas with customizable parameters.</li>
-          <li>Accounts for seeing, sky background and telescope/instrument throughput.</li>
-          <li>Outputs both recommended single-frame exposure and total integration time.</li>
+          <li>Accounts for seeing, sky background, atmospheric extinction at airmass 1, and detector read noise.</li>
+          <li>Outputs one recommended exposure time, along with the sky and star count rates behind it.</li>
           <li>Simple Python script with clear documentation for future expansion or GUI integration.</li>
         </ul>
       </section>
