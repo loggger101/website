@@ -8,7 +8,8 @@
    - every #fragment, same-page or cross-page, names an id on the target page;
    - no page repeats an id (a duplicate makes anchors land on the first copy);
    - sitemap.xml lists exactly the pages that exist (all but 404.html), and
-     each page's <link rel="canonical"> is the URL the sitemap gives it.
+     each page's <link rel="canonical"> is the URL the sitemap gives it;
+   - every page carries the same security policy and pinned analytics tag.
 
    Adding a project page touches the homepage grid, the "Next project" chain
    and the sitemap; this is what notices when one of those is missed.
@@ -118,4 +119,22 @@ test("integrity: each page's canonical URL is its sitemap URL", () => {
     assert.equal(canonical[1], expected, `${page} canonical`);
     assert.ok(locs.has(expected), `${expected} is missing from sitemap.xml`);
   }
+});
+
+/* The policy and the analytics tag are copied into every page, so one page
+   edited alone would drift. The version in the URL matters too: count.js itself
+   is updated in place, and a changed file fails its integrity check, which
+   stops the counting without any visible error. */
+test("integrity: every page has the same CSP and version-pinned analytics tag", () => {
+  const seen = new Map();
+  for (const page of pages) {
+    const csp = /http-equiv="Content-Security-Policy"\s+content="([^"]+)"/.exec(html[page]);
+    const tag = /<script[^>]*data-goatcounter[^>]*>/.exec(html[page]);
+    assert.ok(csp && tag, `${page} is missing its CSP or analytics tag`);
+    assert.match(tag[0], /src="https:\/\/gc\.zgo\.at\/count\.v\d+\.js"/, page);
+    assert.match(tag[0], /integrity="sha384-/, page);
+    const key = csp[1] + tag[0].replace(/\s+/g, " ");
+    seen.set(key, [...(seen.get(key) || []), page]);
+  }
+  assert.equal(seen.size, 1, `pages disagree: ${JSON.stringify([...seen.values()])}`);
 });

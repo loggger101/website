@@ -69,6 +69,12 @@
     var els = document.querySelectorAll(".kaggle-stats[data-kaggle-dataset]");
     if (!els.length) return;
 
+    // Set here rather than in the HTML, where it would never go away with
+    // scripting off.
+    els.forEach(function (el) {
+      el.textContent = "Loading stats…";
+    });
+
     fetch("data/kaggle_stats.json?ts=" + Date.now(), { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("stats fetch failed");

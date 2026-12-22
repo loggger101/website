@@ -144,6 +144,10 @@
 }
 
 .project-card--enhanced {
+  /* Column flex so the content area fills a card stretched to its row's height;
+     otherwise the hover overlay, sized to that area, stops short of the bottom. */
+  display: flex;
+  flex-direction: column;
   cursor: pointer;
   padding: 0;
   position: relative;
@@ -215,6 +219,7 @@
 }
 
 .project-card__content {
+  flex: 1;
   position: relative;
   padding: 1rem;
 }

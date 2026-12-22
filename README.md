@@ -9,7 +9,7 @@ Personal portfolio site for Logan M Edwards, astronomy & astrophysics undergradu
 - Static HTML + CSS + vanilla JS: no framework, no build step
 - Hosted on GitHub Pages via the `CNAME` file
 - Contact form: [Formspree](https://formspree.io/)
-- Visitor analytics: [GoatCounter](https://www.goatcounter.com/) (privacy-respecting, no cookies)
+- Visitor analytics: [GoatCounter](https://www.goatcounter.com/) (privacy-respecting, no cookies). Every page loads the versioned `count.v5.js` with an integrity hash. Do not switch to plain `count.js`: that file is updated in place, and the day it changes the hash stops matching and browsers silently refuse to run it
 - Kaggle dataset stats: pulled every 6 hours by `.github/workflows/kaggle-stats.yml` and written to `data/kaggle_stats.json`, which the homepage reads via `fetch()`. A run that finds the same numbers leaves the file untouched, so it makes no commit and no Pages deploy; `updatedAt` is therefore the last time a number changed, and nothing on the site reads it
 
 ## Layout
@@ -154,11 +154,11 @@ node --test tests/*.test.js
 
 | File | Checks |
 |---|---|
-| `tests/blackjack.test.js`, `tests/ortega.test.js` | Smoke tests for the vanilla-JS ports `blackjack.js` and `ortega-exposure.js` |
+| `tests/blackjack.test.js`, `tests/ortega.test.js` | The vanilla-JS ports `blackjack.js` and `ortega-exposure.js`: their pure logic, plus blackjack rounds played on a rigged deck through a stand-in DOM |
 | `tests/css-links.test.js` | Every page links the full `css/` stylesheet, in order |
 | `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` / `ortega-exposure.html` still matches `blackjack.py` / `ortega-exposure.py`, reporting the first line that drifted |
 | `tests/serve.test.js` | `scripts/serve.mjs` serves pages, answers unknown paths with a real 404 and malformed ones with a 400, and is still running afterwards |
-| `tests/site-integrity.test.js` | Every local link, image, video and `og:image` points at a file that exists; every `#anchor` names a real id; no page repeats an id; `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL |
+| `tests/site-integrity.test.js` | Every local link, image, video and `og:image` points at a file that exists; every `#anchor` names a real id; no page repeats an id; every page carries the same content security policy and the same version-pinned analytics tag; `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL |
 
 Pass the files rather than the `tests/` directory: a bare directory argument resolves as a module on Node 22+ and fails with `MODULE_NOT_FOUND`. The `Tests` workflow runs the same command on every pull request and every push to `main`. It has no `paths` filter on purpose: the suite reads nearly every file in the repo, and a filter would have to be kept in step with that by hand.
 

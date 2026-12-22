@@ -10,6 +10,9 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
 
 const { makeDeck, shuffle, handTotal, fmtHand } = require("../blackjack.js");
 
@@ -133,4 +136,95 @@ test("fmtHand: formats a hand as a Python-style list literal", () => {
 
 test("fmtHand: empty hand renders as []", () => {
   assert.equal(fmtHand([]), "[]");
+});
+
+// ---------------------------------------------------------------
+// Whole rounds, played through the real buttons on a rigged deck
+// ---------------------------------------------------------------
+
+/* Just enough DOM for blackjack.js to run: it only ever creates elements,
+   appends them, sets text and listens for clicks. */
+function fakeElement() {
+  return {
+    children: [],
+    listeners: {},
+    set innerHTML(_) {
+      this.children = [];
+    },
+    appendChild(child) {
+      this.children.push(child);
+      return child;
+    },
+    setAttribute() {},
+    addEventListener(type, fn) {
+      this.listeners[type] = fn;
+    },
+    focus() {},
+  };
+}
+
+/* Math.random values that make shuffle() leave `draws` on top of the deck, in
+   the order they are dealt: two to the dealer, two to the player, then hits. */
+function rigShuffle(draws) {
+  const names = makeDeck().map((c) => c.name);
+  const values = [];
+  for (let i = names.length - 1; i > 0; i--) {
+    const want = draws[names.length - 1 - i];
+    const j = want ? names.indexOf(want) : i;
+    values.push((j + 0.5) / (i + 1));
+    [names[i], names[j]] = [names[j], names[i]];
+  }
+  return () => values.shift();
+}
+
+function playRound({ draws, bet, moves }) {
+  const [log, controls, status] = [fakeElement(), fakeElement(), fakeElement()];
+  const parts = { ".bj-log": log, ".bj-controls": controls, ".bj-status": status };
+  const rigged = Object.create(Math);
+  rigged.random = rigShuffle(draws);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "blackjack.js"), "utf8"), {
+    Math: rigged,
+    document: {
+      getElementById: () => ({ querySelector: (sel) => parts[sel] }),
+      createElement: fakeElement,
+    },
+  });
+
+  const press = (label) => controls.children.find((b) => b.textContent === label).listeners.click();
+  press("Yes");
+  const form = controls.children[0];
+  form.children[0].value = String(bet);
+  form.listeners.submit({ preventDefault() {} });
+  moves.forEach(press);
+  return { lines: log.children.map((c) => c.textContent), status: status.textContent };
+}
+
+test("round: the dealer still draws after the player busts, and a double bust is a push", () => {
+  // As blackjack.py plays it. Ending the round at the player's bust took the
+  // bet in about 1 game in 20 where the original returns it.
+  const { lines, status } = playRound({
+    draws: [
+      "10 of Spades",
+      "6 of Spades",
+      "10 of Hearts",
+      "6 of Hearts",
+      "King of Clubs", // player: 26
+      "Queen of Clubs", // dealer: 26
+    ],
+    bet: 100,
+    moves: ["No", "Hit"],
+  });
+  assert.ok(lines.includes("Bust!") && lines.includes("Dealer Busts!"));
+  assert.ok(lines.includes("Push!"), lines.join("\n"));
+  assert.match(status, /Balance: \$1000\b/);
+});
+
+test("round: a player bust against a standing dealer loses the bet", () => {
+  const { lines, status } = playRound({
+    draws: ["10 of Spades", "9 of Spades", "10 of Hearts", "6 of Hearts", "King of Clubs"],
+    bet: 100,
+    moves: ["No", "Hit"],
+  });
+  assert.ok(lines.includes("Dealer Wins!"));
+  assert.match(status, /Balance: \$900\b/);
 });

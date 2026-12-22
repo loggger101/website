@@ -67,4 +67,6 @@ jobs:
 
           git add -A
           git commit -m "Apply Prettier formatting"
+          # Another bot may have pushed to this branch since the checkout.
+          git pull --rebase
           git push
