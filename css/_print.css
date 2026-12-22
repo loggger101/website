@@ -72,7 +72,9 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  .section-intro,
+  .subsection-intro {
     break-after: avoid;
   }
 

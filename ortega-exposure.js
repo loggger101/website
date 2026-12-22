@@ -4,7 +4,7 @@
    and pixel-scale derivation exactly. Re-runs on every input change so
    the result panel updates live.
 
-   The pure math (calculate, formatDuration) is also exported via
+   The pure math (calculate, formatDuration, formatSeconds) is also exported via
    module.exports when loaded under Node so tests/ortega.test.js can
    reach it without a DOM. */
 
@@ -76,10 +76,22 @@
     return h + " h " + m2 + " min " + (rem - m2 * 60) + " sec";
   }
 
+  // Whole seconds match the Python, but they turn every bright star into "0 s".
+  // Short exposures keep two significant figures instead.
+  function formatSeconds(s) {
+    if (s < 0.001) return "< 0.001 s";
+    if (s < 10) return Number(s.toPrecision(2)) + " s";
+    return Math.round(s).toLocaleString() + " s";
+  }
+
   // Expose pure logic for Node tests. Browser builds skip this and continue
   // to the DOM bindings below.
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { calculate: calculate, formatDuration: formatDuration };
+    module.exports = {
+      calculate: calculate,
+      formatDuration: formatDuration,
+      formatSeconds: formatSeconds,
+    };
     return;
   }
 
@@ -128,7 +140,7 @@
       inputs.seeing <= 0 ||
       inputs.snr <= 0
     ) {
-      clearResult("Enter positive numbers for seeing, SNR, and magnitude.");
+      clearResult("Enter a magnitude, and a seeing and SNR above zero.");
       return;
     }
     var r = calculate(inputs);
@@ -136,8 +148,9 @@
       clearResult("No solution for this combination of inputs.");
       return;
     }
-    setText("etc-result-time", Math.round(r.expTime).toLocaleString() + " s");
-    setText("etc-result-friendly", "(" + formatDuration(r.expTime) + ")");
+    setText("etc-result-time", formatSeconds(r.expTime));
+    // Under a minute the friendly form only repeats the figure beside it.
+    setText("etc-result-friendly", r.expTime < 60 ? "" : "(" + formatDuration(r.expTime) + ")");
     setText("etc-result-sky", fmt(r.skyCount, 2));
     setText("etc-result-star", fmt(r.starCount, 2));
     setText("etc-result-magobs", fmt(r.magObs, 2));

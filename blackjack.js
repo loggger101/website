@@ -373,14 +373,14 @@
     appendLine("Player's hand: " + fmtHand(state.playerHand));
     appendLine("Player's total: " + pNum);
 
-    if (pNum > 21) {
-      appendLine("Bust!");
-      resolveRound();
-      return;
-    }
+    // Quirks preserved from blackjack.py: on a hit, the dealer also draws (or
+    // stands) immediately rather than waiting for the player to stand, and does
+    // so even when that hit busted the player. A dealer who then busts too
+    // makes the round a push, so ending it here would take a bet the original
+    // gives back.
+    var playerBust = pNum > 21;
+    if (playerBust) appendLine("Bust!");
 
-    // Quirk preserved from blackjack.py: on a hit, the dealer also draws
-    // (or stands) immediately rather than waiting for the player to stand.
     var dNum = handTotal(state.dealerHand);
     if (dNum < 17) {
       state.dealerHand.push(state.deck.pop());
@@ -397,6 +397,10 @@
       appendLine("Dealer's hand: " + fmtHand(state.dealerHand.slice(1)) + " and Unknown");
     }
 
+    if (playerBust) {
+      resolveRound();
+      return;
+    }
     askHitStand();
   }
 

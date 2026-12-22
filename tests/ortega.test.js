@@ -12,7 +12,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { calculate, formatDuration } = require("../ortega-exposure.js");
+const { calculate, formatDuration, formatSeconds } = require("../ortega-exposure.js");
 
 test("ortega: default inputs reproduce the Python output (2044 s, rounded)", () => {
   // Same parameter set the page ships with by default, producing the same
@@ -81,4 +81,12 @@ test("ortega: formatDuration formats sub-minute, minutes, and hours", () => {
 test("ortega: formatDuration rounds its input to the nearest second", () => {
   assert.equal(formatDuration(45.4), "45 sec");
   assert.equal(formatDuration(45.6), "46 sec");
+});
+
+test("ortega: short exposures keep two significant figures instead of showing 0 s", () => {
+  assert.equal(formatSeconds(0.0002), "< 0.001 s");
+  assert.equal(formatSeconds(0.07829), "0.078 s");
+  assert.equal(formatSeconds(3.1229), "3.1 s");
+  assert.equal(formatSeconds(9.97), "10 s");
+  assert.equal(formatSeconds(810.51), "811 s");
 });

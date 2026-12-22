@@ -8,7 +8,8 @@ name: Tests
 #   - css-links: every page links the full css/ stylesheet, in order.
 #   - inline-sync: the .py sources inlined into blackjack-game.html and
 #     ortega-exposure.html still match blackjack.py / ortega-exposure.py.
-#   - site-integrity: local links and #anchors resolve, ids are unique, and
+#   - site-integrity: local links and #anchors resolve, ids are unique, every
+#     page has the same security policy and pinned analytics tag, and
 #     sitemap.xml lists exactly the pages that exist, under their canonical URLs.
 #   - serve: the local preview server answers bad requests instead of dying.
 #
