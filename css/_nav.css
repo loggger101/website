@@ -54,7 +54,6 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-right: auto; /* push the menu to the right edge */
   font-weight: 600;
   font-size: var(--fs-md);
   letter-spacing: 0.02em;
@@ -88,13 +87,58 @@
   border-radius: 8px;
 }
 
+/* The bar stays a single row: when the links do not fit, the menu scrolls
+   sideways rather than stacking into a tall block. That applies at every
+   width, not below a breakpoint, because whether they fit also depends on the
+   reader's text size, and html's overflow-x: hidden would put a link that ran
+   past the edge out of reach. */
 .site-nav__menu {
   display: flex;
+  flex: 1;
+  min-width: 0;
+  /* Full bar height, so the scroll box does not shave the links' focus ring. */
+  align-self: stretch;
   align-items: center;
   gap: 0.1rem;
-  margin: 0;
-  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Bleed the scroll box out over the dead space either side, then pad the
+     same amount back in so the links sit exactly where they did. That buys
+     gutter for the ramps below to fade across. Same trick .section-nav
+     uses on the project pages. Right is the container's full 1.5rem
+     padding; left only takes half of the 1rem flex gap after the brand, so
+     a link scrolling past still clears "Edwards" before it is bright
+     enough to crowd it. */
+  margin: 0 -1.5rem 0 -0.5rem;
+  padding: 0 1.5rem 0 0.5rem;
   list-style: none;
+  /* Links leaving the row dissolve instead of getting sheared off at the
+     box edge. 1.2rem of ramp is exactly the left gutter (0.5rem of bleed
+     plus each link's own 0.7rem padding) and less than the right one, so a
+     label fully in view is never dimmed at either end of the scroll. */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 1.2rem,
+    #000 calc(100% - 1.2rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 1.2rem,
+    #000 calc(100% - 1.2rem),
+    transparent 100%
+  );
+}
+.site-nav__menu::-webkit-scrollbar {
+  display: none;
+}
+/* Push the links to the right edge while they fit. An auto margin, not
+   justify-content: flex-end, which would make the overflowing start of the row
+   impossible to scroll back to. */
+.site-nav__menu > :first-child {
+  margin-left: auto;
 }
 
 .site-nav__menu a {
@@ -134,51 +178,9 @@
   border-radius: 8px;
 }
 
-/* Narrow screens: keep the bar a single row and let the pill menu
-   scroll horizontally rather than stack into a tall block. */
 @media (max-width: 560px) {
-  .site-nav__inner {
-    flex-wrap: nowrap;
-  }
   .site-nav__brand {
     font-size: var(--fs-sm);
-  }
-  .site-nav__menu {
-    flex: 1;
-    min-width: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    /* Bleed the scroll box out over the dead space either side, then pad the
-       same amount back in so the links sit exactly where they did. That buys
-       gutter for the ramps below to fade across. Same trick .section-nav
-       uses on the project pages. Right is the container's full 1.5rem
-       padding; left only takes half of the 1rem flex gap after the brand, so
-       a link scrolling past still clears "Edwards" before it is bright
-       enough to crowd it. */
-    margin: 0 -1.5rem 0 -0.5rem;
-    padding: 0 1.5rem 0 0.5rem;
-    /* Links leaving the row dissolve instead of getting sheared off at the
-       box edge. 1.2rem of ramp is exactly the left gutter (0.5rem of bleed
-       plus each link's own 0.7rem padding) and less than the right one, so a
-       label fully in view is never dimmed at either end of the scroll. */
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent 0,
-      #000 1.2rem,
-      #000 calc(100% - 1.2rem),
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      90deg,
-      transparent 0,
-      #000 1.2rem,
-      #000 calc(100% - 1.2rem),
-      transparent 100%
-    );
-  }
-  .site-nav__menu::-webkit-scrollbar {
-    display: none;
   }
 }
 

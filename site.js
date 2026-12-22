@@ -386,7 +386,8 @@
       link.classList.toggle("is-visited", used);
     }
 
-    document.querySelectorAll(".project-icon-link").forEach(function (link) {
+    var links = document.querySelectorAll(".project-icon-link");
+    links.forEach(function (link) {
       if (!link.dataset.project) return;
       applyVisitedState(link);
       link.addEventListener(
@@ -400,6 +401,16 @@
         },
         { passive: true },
       );
+    });
+
+    // Back from a project page usually restores this one from the browser's
+    // back/forward cache, exactly as it was left: DOMContentLoaded does not run
+    // again, so without this the icon just visited would still be twinkling.
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      links.forEach(function (link) {
+        if (link.dataset.project) applyVisitedState(link);
+      });
     });
   }
 

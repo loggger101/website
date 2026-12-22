@@ -157,10 +157,11 @@ node --test tests/*.test.js
 | `tests/blackjack.test.js`, `tests/ortega.test.js` | The vanilla-JS ports `blackjack.js` and `ortega-exposure.js`: their pure logic, plus blackjack rounds played on a rigged deck through a stand-in DOM |
 | `tests/css-links.test.js` | Every page links the full `css/` stylesheet, in order |
 | `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` / `ortega-exposure.html` still matches `blackjack.py` / `ortega-exposure.py`, reporting the first line that drifted |
+| `tests/site.test.js` | `site.js` through a stand-in DOM: project icons update when the Back button restores the homepage from cache |
 | `tests/serve.test.js` | `scripts/serve.mjs` serves pages, answers unknown paths with a real 404 and malformed ones with a 400, and is still running afterwards |
-| `tests/site-integrity.test.js` | Every local link, image, video and `og:image` points at a file that exists; every `#anchor` names a real id; no page repeats an id; every page carries the same content security policy and the same version-pinned analytics tag; `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL |
+| `tests/site-integrity.test.js` | Every local link, image, video and `og:image` points at a file that exists; every `#anchor` names a real id; no page repeats an id; every page carries the same content security policy and the same version-pinned analytics tag; `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL; every workflow that pushes commits is followed by `Tests` |
 
-Pass the files rather than the `tests/` directory: a bare directory argument resolves as a module on Node 22+ and fails with `MODULE_NOT_FOUND`. The `Tests` workflow runs the same command on every pull request and every push to `main`. It has no `paths` filter on purpose: the suite reads nearly every file in the repo, and a filter would have to be kept in step with that by hand.
+Pass the files rather than the `tests/` directory: a bare directory argument resolves as a module on Node 22+ and fails with `MODULE_NOT_FOUND`. The `Tests` workflow runs the same command on every pull request and every push to `main`. It also runs after each bot workflow, because GitHub starts nothing for a commit pushed with the Actions token. The workflow has no `paths` filter on purpose: the suite reads nearly every file in the repo, and a filter would have to be kept in step with that by hand.
 
 ## Formatting
 
