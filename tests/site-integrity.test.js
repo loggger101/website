@@ -9,7 +9,8 @@
    - no page repeats an id (a duplicate makes anchors land on the first copy);
    - sitemap.xml lists exactly the pages that exist (all but 404.html), and
      each page's <link rel="canonical"> is the URL the sitemap gives it;
-   - every page carries the same security policy and pinned analytics tag.
+   - every page carries the same security policy and pinned analytics tag;
+   - every workflow that pushes commits has the Tests workflow run after it.
 
    Adding a project page touches the homepage grid, the "Next project" chain
    and the sitemap; this is what notices when one of those is missed.
@@ -137,4 +138,21 @@ test("integrity: every page has the same CSP and version-pinned analytics tag", 
     seen.set(key, [...(seen.get(key) || []), page]);
   }
   assert.equal(seen.size, 1, `pages disagree: ${JSON.stringify([...seen.values()])}`);
+});
+
+// A commit pushed with the Actions token starts no push-triggered workflow, so
+// a bot missing from the Tests workflow's workflow_run list commits untested.
+test("every workflow that pushes commits is followed by the Tests workflow", () => {
+  const dir = path.join(ROOT, ".github", "workflows");
+  const read = (file) => fs.readFileSync(path.join(dir, file), "utf8");
+  const followed = /workflow_run:\s+workflows:\s+((?:- .+\s+)+)/.exec(read("test.yml"));
+  assert.ok(followed, "test.yml has no workflow_run trigger");
+  const names = [...followed[1].matchAll(/- "(.+)"/g)].map((m) => m[1]);
+
+  const bots = fs
+    .readdirSync(dir)
+    .filter((file) => /^\s+git push\b/m.test(read(file)))
+    .map((file) => /^name: (.+?)\s*$/m.exec(read(file))[1]);
+  assert.ok(bots.length > 0, "found no workflow that pushes");
+  assert.deepEqual(names.sort(), bots.sort());
 });

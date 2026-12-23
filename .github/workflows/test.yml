@@ -12,6 +12,7 @@ name: Tests
 #     page has the same security policy and pinned analytics tag, and
 #     sitemap.xml lists exactly the pages that exist, under their canonical URLs.
 #   - serve: the local preview server answers bad requests instead of dying.
+#   - site: shared page behaviour in site.js, run against a stand-in DOM.
 #
 # There is deliberately no paths filter. The suite reads HTML, CSS, JS, the .py
 # sources, sitemap.xml and every asset a page links to, and a filter that has
@@ -23,6 +24,20 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The bots commit with GITHUB_TOKEN, and GitHub starts no push-triggered
+  # workflow for those commits, so nothing tested them. Re-run after each bot
+  # instead: this event checks out the tip of main, bot commit included.
+  workflow_run:
+    workflows:
+      - "Format with Prettier"
+      - "Update Kaggle dataset stats"
+      - "Update resume date"
+      - "Update sitemap lastmod"
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   test:
