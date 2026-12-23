@@ -47,15 +47,54 @@
   .site-header::before,
   .skip-link,
   .site-nav,
-  .section-nav {
+  .section-nav,
+  .footer-nav {
     display: none !important;
+  }
+
+  /* Paper cannot send the form. The profile links in the footer, printed with
+     their addresses below, are what a reader can act on. */
+  .contact-formCard {
+    display: none !important;
+  }
+
+  .site-footer {
+    margin-top: 0;
+    padding: 0;
+    border-top: 0;
+  }
+  .footer-inner {
+    align-items: flex-start;
+    padding-block: 0.5rem 0;
+  }
+  .footer-social {
+    flex-direction: column;
+    gap: 4px;
+    break-inside: avoid;
+  }
+  .footer-social .contact-pill {
+    padding: 0;
+    border: 0;
+  }
+
+  /* Paper does not scroll either, so anything past the edge of a scroll box
+     would be lost: show every line of the source, wrapping the long ones. */
+  .source-viewer__body,
+  .source-viewer__body pre,
+  .results-tableWrap,
+  .bj-log {
+    max-height: none;
+    overflow: visible;
+  }
+  .source-viewer__body pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   /* With every fill gone, borders are the only thing left holding the
      grouped blocks together. */
   .project-card,
   .mini-project-card,
-  .contact-formCard,
   .metric {
     border: 1px solid #999 !important;
   }
@@ -63,8 +102,9 @@
   /* Keep a block and its heading on one sheet. */
   .project-card,
   .mini-project-card,
-  .contact-formCard,
   .metric,
+  .etc-form,
+  .etc-result,
   figure,
   table {
     break-inside: avoid;
@@ -81,7 +121,8 @@
   /* A printed link is a dead end unless it carries its destination. Absolute
      ones only: in-page anchors would print as noise, and so would the mailto
      already spelled out next to it. */
-  .section a[href^="http"]::after {
+  .section a[href^="http"]::after,
+  .footer-social a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
     word-break: break-all;

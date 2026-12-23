@@ -59,6 +59,9 @@
 .project-card--green {
   --accent-rgb: 30, 158, 150;
 }
+.project-card--rose {
+  --accent-rgb: 244, 114, 182;
+}
 .mini-project-card--amber {
   --accent-rgb: 246, 173, 85;
 }
@@ -142,4 +145,13 @@ body {
   color: #f5f5f5;
   line-height: 1.6;
   min-height: 100vh;
+  /* Break a word only when it is wider than its line, which happens on a phone
+     with enlarged text. html's overflow-x: hidden would cut the rest off. */
+  overflow-wrap: break-word;
+}
+
+/* A link in a sentence, which would otherwise take the browser's own purple.
+   Any class on a link outranks this. */
+a {
+  color: rgb(99, 179, 237);
 }

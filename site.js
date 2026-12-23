@@ -148,6 +148,7 @@
     var MIN_FILL_MS = 3000;
 
     var clearTimer = 0;
+    var sending = false;
 
     // Every new message cancels the pending clear, so a timer left over from an
     // earlier send can't blank the "Sending…" of the next one.
@@ -157,8 +158,17 @@
       if (clearAfterMs) clearTimer = window.setTimeout(setStatus, clearAfterMs);
     }
 
+    // Marked rather than really disabled: disabling the button that was just
+    // pressed throws keyboard focus off it, so after a failed send pressing
+    // Enter again did nothing.
+    function setSending(on) {
+      sending = on;
+      if (submitBtn) submitBtn.setAttribute("aria-disabled", String(on));
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (sending) return;
 
       // Honeypot #2: hidden "url" field. Real users never see it; bots that
       // fill every field trip it. Feign success so the bot doesn't learn.
@@ -175,7 +185,7 @@
         return;
       }
 
-      if (submitBtn) submitBtn.disabled = true;
+      setSending(true);
       setStatus("Sending…");
 
       fetch(ENDPOINT, {
@@ -196,7 +206,7 @@
           );
         })
         .finally(function () {
-          if (submitBtn) submitBtn.disabled = false;
+          setSending(false);
         });
     });
   }
@@ -328,7 +338,7 @@
   // users with the off-screen columns (WCAG 2.1.1 Keyboard). Making it focusable
   // fixes that, but an unconditional tabindex would also plant a tab stop on
   // every table that fits — the common case here, since .results-table is
-  // width:100% and only spills below ~280px. So the tab stop is granted only
+  // width:100% and only spills below ~320px. So the tab stop is granted only
   // while the box actually scrolls, and withdrawn when it stops.
   //
   // The name is authored in the HTML beside its table, but as data-region-label

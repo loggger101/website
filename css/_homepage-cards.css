@@ -444,6 +444,15 @@
   justify-content: flex-end;
 }
 
+/* A phone with enlarged text: beside the icon, a tag is wider than the space
+   left and the card clips it, so the tags take a row of their own. */
+@media (max-width: 17em) {
+  .project-card__mediaTop,
+  .mini-project-card__mediaTop {
+    flex-wrap: wrap;
+  }
+}
+
 /* .tag--mini is only ever used combined with .tag, so inherit
    font-size/padding from the base and only tweak opacity here. */
 .tag--mini {
@@ -622,6 +631,7 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .contact-formTitle {

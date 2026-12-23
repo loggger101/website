@@ -183,6 +183,17 @@
     font-size: var(--fs-sm);
   }
 }
+/* A phone with enlarged text: the full name would leave the menu too narrow to
+   show one whole link, so clip the brand to its star. The name stays in the
+   link for screen readers. In em because that is what follows the reader's
+   text size; 17em is where the longest link stops fitting. */
+@media (max-width: 17em) {
+  .site-nav__brand {
+    flex: none;
+    width: 1.1rem;
+    overflow: hidden;
+  }
+}
 
 /* =========================================================
    ABOUT — core skills chip row
