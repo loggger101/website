@@ -34,7 +34,7 @@ Personal portfolio site for Logan M Edwards, astronomy & astrophysics undergradu
 | `css/_minis.css` | Blackjack and Ortega in-page playable widgets |
 | `css/_project-pages.css` | Metric grid, results table, sticky section nav, TL;DR, next-project card, figures |
 | `css/_print.css` | Print rules. The site is light-on-dark and browsers do not print background colours, so without this every page printed `#f5f5f5` text onto white paper. Inverts to ink-on-paper rather than forcing the dark theme through with `print-color-adjust`. Note the `.site-title` reset: its glyphs are painted by a clipped gradient behind `-webkit-text-fill-color: transparent`, so resetting `color` alone still prints nothing |
-| `site.js` | Small UX helpers (external-link handling, Formspree submit, Kaggle-stats render, project icon visited-state, section-nav scroll-spy, keyboard access for overflowing scroll boxes, and the background sky-parallax fallback for engines without CSS scroll-driven animations) |
+| `site.js` | Small UX helpers (external-link handling, Formspree submit, Kaggle-stats render, project icon visited-state, section-nav scroll-spy, keyboard access for overflowing scroll boxes and link rows, and the background sky-parallax fallback for engines without CSS scroll-driven animations) |
 | `assets/` | Parallax SVGs (stars-far/mid/near, noise), the baked `galaxy.webp` the sky actually loads plus the `galaxy.svg` it is rendered from and per-project media under `assets/projects/{drone,star}/` (confusion matrices and training curves as lossless WebP, a third the size of the PNGs they were converted from with identical pixels; demo videos + the poster frame the drone demo shows before playback). The inline drone demo ships as both WebM/VP9 and MP4; the `<source>` order hands most browsers the smaller WebM and leaves MP4 as the fallback |
 | `data/kaggle_stats.json` | Auto-updated dataset stats. If Kaggle's response is missing a count, the workflow fails and leaves the file alone rather than writing a 0 |
 | `sitemap.xml`, `robots.txt` | SEO basics |
@@ -113,6 +113,10 @@ A box that scrolls only answers to a pointer unless something focuses it, which 
 
 The name is authored in the HTML beside its table either way, but the tables hold it as `data-region-label` rather than `aria-label`: on a bare `<div>` (implicit `role=generic`) browsers drop `aria-label`, the same trap noted for the Kaggle glyphs in `site.js`. So the label is only promoted to a real `aria-label` at the moment the box gains the role that can carry it, and all three attributes come and go together. Both boxes get a `:focus-visible` ring: a focusable element with no visible focus state is worse than one that was never focusable.
 
+The primary menu and the project pages' section row scroll too, but their links are already tab stops. There `setUpRowFocusReveal()` scrolls a link clear of the row's edge when it takes keyboard focus, because browsers leave the row alone if even a sliver of the link shows.
+
+Never write `outline: none` on a focus style. Fields, summaries and footer pills show focus with a glow or a border colour, which high-contrast modes discard, so they pair it with `outline: var(--focus-outline-fallback)`: transparent normally, painted in the system colour there.
+
 ### Resume and CV dates
 
 The homepage's `#resume` section offers two PDFs, and neither "Updated <Month Year>" line is written by hand. `.github/workflows/update-resume-date.yml` rewrites each one from the git mtime of the PDF it describes, so a date cannot drift from the file it claims to describe.
@@ -157,9 +161,9 @@ node --test tests/*.test.js
 | `tests/blackjack.test.js`, `tests/ortega.test.js` | The vanilla-JS ports `blackjack.js` and `ortega-exposure.js`: their pure logic, plus blackjack rounds played on a rigged deck through a stand-in DOM |
 | `tests/css-links.test.js` | Every page links the full `css/` stylesheet, in order |
 | `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` / `ortega-exposure.html` still matches `blackjack.py` / `ortega-exposure.py`, reporting the first line that drifted |
-| `tests/site.test.js` | `site.js` through a stand-in DOM: project icons update when the Back button restores the homepage from cache |
+| `tests/site.test.js` | `site.js` through a stand-in DOM: project icons update when the Back button restores the homepage from cache, and tabbing to a cut-off link scrolls its row |
 | `tests/serve.test.js` | `scripts/serve.mjs` serves pages, answers unknown paths with a real 404 and malformed ones with a 400, and is still running afterwards |
-| `tests/site-integrity.test.js` | Every local link, image, video and `og:image` points at a file that exists; every `#anchor` names a real id; no page repeats an id; every page carries the same content security policy and the same version-pinned analytics tag; `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL; every workflow that pushes commits is followed by `Tests` |
+| `tests/site-integrity.test.js` | Every local link, image, video and `og:image` points at a file that exists; every `#anchor` names a real id; no page repeats an id; every page carries the same content security policy and the same version-pinned analytics tag; `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL; every workflow that pushes commits is followed by `Tests`; no stylesheet uses `outline: none` |
 
 Pass the files rather than the `tests/` directory: a bare directory argument resolves as a module on Node 22+ and fails with `MODULE_NOT_FOUND`. The `Tests` workflow runs the same command on every pull request and every push to `main`. It also runs after each bot workflow, because GitHub starts nothing for a commit pushed with the Actions token. The workflow has no `paths` filter on purpose: the suite reads nearly every file in the repo, and a filter would have to be kept in step with that by hand.
 

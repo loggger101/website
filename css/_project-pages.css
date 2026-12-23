@@ -412,6 +412,11 @@
   background: #000;
   outline: 1px solid rgba(255, 255, 255, 0.08);
 }
+/* The hairline above also replaces the browser's focus ring. */
+.project-video:focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb, 99, 179, 237), 0.75);
+  outline-offset: 2px;
+}
 
 .project-figure__fallback {
   display: inline-block;

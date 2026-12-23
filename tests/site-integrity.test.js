@@ -10,7 +10,8 @@
    - sitemap.xml lists exactly the pages that exist (all but 404.html), and
      each page's <link rel="canonical"> is the URL the sitemap gives it;
    - every page carries the same security policy and pinned analytics tag;
-   - every workflow that pushes commits has the Tests workflow run after it.
+   - every workflow that pushes commits has the Tests workflow run after it;
+   - no stylesheet removes a focus outline outright.
 
    Adding a project page touches the homepage grid, the "Next project" chain
    and the sitemap; this is what notices when one of those is missed.
@@ -155,4 +156,14 @@ test("every workflow that pushes commits is followed by the Tests workflow", () 
     .map((file) => /^name: (.+?)\s*$/m.exec(read(file))[1]);
   assert.ok(bots.length > 0, "found no workflow that pushes");
   assert.deepEqual(names.sort(), bots.sort());
+});
+
+// High-contrast modes drop box-shadows and flatten border colours, so a focus
+// style built from those alone vanishes there. A transparent outline costs
+// nothing normally and is painted in the system colour in those modes.
+test("no stylesheet removes a focus outline outright", () => {
+  for (const file of fs.readdirSync(path.join(ROOT, "css"))) {
+    const css = read(`css/${file}`).replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.doesNotMatch(css, /outline(-style)?:\s*(none|0)\s*[;}]/, `css/${file}`);
+  }
 });

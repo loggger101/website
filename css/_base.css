@@ -13,6 +13,12 @@
      is 5.0:1 against white; a lighter one drops below the 4.5:1 AA floor. */
   --btn-bg: #2a72b8;
   --btn-bg-hover: #245f9b;
+  /* Resting edge of every form field. The fill is nearly the page colour, so
+     this line is what shows where a field is: 3:1 is the floor (WCAG 1.4.11). */
+  --field-border: rgba(255, 255, 255, 0.4);
+  /* Goes with focus styles drawn as a glow or a border colour. High-contrast
+     modes discard both, and paint this outline in the system colour instead. */
+  --focus-outline-fallback: 2px solid transparent;
   /* Type scale. Eight steps, tightest at the bottom because nearly all of the
      UI text lives between 0.78 and 1rem: the small end needs fine gradations
      to separate a label from body copy, while the display end only needs a few
@@ -81,6 +87,12 @@
   width: 1px;
   height: 1px;
   opacity: 0;
+}
+
+/* Browsers' default grey is 4.1:1 on the dark fields, under the 4.5:1 AA floor. */
+::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 1;
 }
 
 html,
