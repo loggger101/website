@@ -44,6 +44,25 @@
      project-page .section-nav can stack flush underneath it, and so anchor
      jumps can be offset by a known amount. Keep the two in sync. */
   --site-nav-h: 3.5rem;
+  /* Tint of the two bars that stay pinned while the page scrolls under them.
+     Nearly solid because the charts on project pages are white: at 0.72 one
+     passing underneath cut the links in .section-nav to 4:1 contrast. */
+  --bar-bg: rgba(13, 15, 22, 0.86);
+}
+
+/* The rest of the job is done by the blur. Without it the lines underneath run
+   straight through the links, so a browser that cannot blur gets solid bars.
+   So does anyone who has turned transparency off on their device. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --bar-bg: rgb(13, 15, 22);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --bar-bg: rgb(13, 15, 22);
+  }
 }
 
 /* Per-card accent palette. Used by the rgba(var(--accent-rgb), ...) rules
@@ -105,6 +124,9 @@ body {
 
 html {
   background: #05060c;
+  /* iPhones enlarge text of their own accord when turned sideways. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow-x: hidden;
   /* Anchor jumps clear the sticky primary nav instead of hiding under it.
      Derived from --site-nav-h rather than restated, so growing the nav moves

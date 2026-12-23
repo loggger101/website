@@ -48,14 +48,36 @@
   .skip-link,
   .site-nav,
   .section-nav,
+  .header-back,
+  .next-project,
   .footer-nav {
     display: none !important;
   }
 
+  /* @page has the margins. The screen's own on top of them could push the last
+     line of a page onto a sheet by itself, and filling the height of the screen
+     made Firefox add a blank sheet after 404.html. */
+  html,
+  body {
+    min-height: 0;
+  }
+  .container,
+  .header-content {
+    padding-block: 0;
+  }
+
   /* Paper cannot send the form. The profile links in the footer, printed with
-     their addresses below, are what a reader can act on. */
-  .contact-formCard {
+     their addresses below, are what a reader can act on, so the heading goes to
+     them. Left in its own section it could print alone, a page before them. */
+  #contact {
     display: none !important;
+  }
+  .footer-social::before {
+    content: "Contact";
+    align-self: flex-start;
+    margin-bottom: 0.4rem;
+    font-size: var(--fs-xl);
+    font-weight: 700;
   }
 
   .site-footer {
@@ -83,12 +105,23 @@
   .source-viewer__body pre,
   .results-tableWrap,
   .bj-log {
+    height: auto;
     max-height: none;
     overflow: visible;
   }
   .source-viewer__body pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+
+  /* Browsers print a video as an empty frame with a play timer on it. */
+  .project-video {
+    display: none;
+  }
+  .project-video__still {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   /* With every fill gone, borders are the only thing left holding the
@@ -103,6 +136,8 @@
   .project-card,
   .mini-project-card,
   .metric,
+  .doc,
+  .bj-game,
   .etc-form,
   .etc-result,
   figure,
@@ -116,6 +151,36 @@
   .section-intro,
   .subsection-intro {
     break-after: avoid;
+  }
+
+  /* Firefox ignores that rule, and only Firefox knows this property. There each
+     heading reserves empty room below itself, which the text after it then
+     fills, so a heading near the foot of a page moves over with its text.
+     Chrome has no need of it and would spend extra sheets on it. */
+  @supports (-moz-appearance: none) {
+    .section > :is(h2, h3) {
+      break-inside: avoid;
+    }
+    .section > :is(h2, h3)::after {
+      content: "";
+      display: block;
+      height: 18rem;
+      margin-bottom: -18rem;
+    }
+    /* The project cards do not split, so that heading needs room for a row. */
+    #projects > h2::after {
+      height: 30rem;
+      margin-bottom: -30rem;
+    }
+  }
+
+  /* The same room under the last block, for the copyright line to stand in. It
+     could print alone on a sheet of its own otherwise. */
+  main > .section:last-of-type > :last-child,
+  .footer-social {
+    break-inside: avoid;
+    padding-bottom: 2rem;
+    margin-bottom: -2rem;
   }
 
   /* A printed link is a dead end unless it carries its destination. Absolute

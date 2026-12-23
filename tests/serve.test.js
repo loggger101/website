@@ -1,4 +1,4 @@
-/* tests/serve.test.js — the local preview server, scripts/serve.mjs.
+/* tests/serve.test.js: the local preview server, scripts/serve.mjs.
    A malformed URL used to reject inside the request handler, which took the
    whole process down, so each check here ends by proving the server is still
    answering.
@@ -49,20 +49,39 @@ test("serve.mjs mirrors Pages and survives bad requests", async (t) => {
   const { child, port } = await start();
   t.after(() => child.kill());
 
+  // Pages answers a page's address with or without .html, but not with a slash.
   const cases = [
-    ["/", 200, "the homepage"],
-    ["/css/_base.css", 200, "a stylesheet"],
-    ["/no/such/page", 404, "an unknown path"],
-    ["/%", 400, "a malformed escape"],
-    ["/%E0%A4%A", 400, "a truncated UTF-8 escape"],
-    ["/..%2f..%2fetc/passwd", 403, "a path outside the repo"],
+    ["/", 200, "text/html", "the homepage"],
+    ["/spacecost.html", 200, "text/html", "a page"],
+    ["/spacecost", 200, "text/html", "a page without its extension"],
+    ["/spacecost/", 404, "text/html", "a page as if it were a folder"],
+    ["/css/_base.css", 200, "text/css", "a stylesheet"],
+    ["/og.jpg?v=2", 200, "image/jpeg", "an image with a query"],
+    ["/no/such/page", 404, "text/html", "an unknown path"],
+    ["/%", 400, "text/plain", "a malformed escape"],
+    ["/%E0%A4%A", 400, "text/plain", "a truncated UTF-8 escape"],
+    ["/..%2f..%2fetc/passwd", 403, "text/plain", "a path outside the repo"],
   ];
-  for (const [rawPath, status, what] of cases) {
+  for (const [rawPath, status, type, what] of cases) {
     const res = await get(port, rawPath);
     assert.equal(res.status, status, `${what} (${rawPath})`);
+    assert.ok(res.type.startsWith(type), `${what} (${rawPath}) came as ${res.type}`);
     if (status === 404)
       assert.match(res.body, /href="\/css\/_base\.css"/, "404 should serve 404.html");
   }
 
   assert.equal((await get(port, "/")).status, 200, "still answering after the bad requests");
+});
+
+test("serve.mjs says so when its port is taken", async (t) => {
+  const { child, port } = await start();
+  t.after(() => child.kill());
+
+  const second = spawn(process.execPath, [SERVER, "--port", String(port)]);
+  t.after(() => second.kill());
+  let message = "";
+  second.stderr.on("data", (chunk) => (message += chunk));
+  const code = await new Promise((resolve) => second.on("close", resolve));
+  assert.equal(code, 1);
+  assert.match(message, new RegExp(`^Port ${port} is already in use\\. Try: .*--port \\d+\\s*$`));
 });

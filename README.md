@@ -27,7 +27,7 @@ From the repo root, with any current Node:
 node scripts/serve.mjs
 ```
 
-Then open <http://localhost:8000>, or add `--port 8001` to move it. Any static file server will show the pages, but this one mirrors GitHub Pages where it matters: unknown paths serve `404.html` with a real 404 status, and directories resolve to `index.html`. The 404 page links its CSS root-absolutely, which a generic server never exercises. The server listens on localhost only, because it serves the whole working tree, `.git` included.
+Then open <http://localhost:8000>, or add `--port 8001` to move it. Any static file server will show the pages, but this one mirrors GitHub Pages where it matters: unknown paths serve `404.html` with a real 404 status, directories resolve to `index.html`, and a page also answers at its address without the extension. The 404 page links its CSS root-absolutely, which a generic server never exercises. The server listens on localhost only, because it serves the whole working tree, `.git` included.
 
 ## Tests
 
@@ -39,24 +39,45 @@ node --test tests/*.test.js
 
 | File | Checks |
 |---|---|
-| `tests/blackjack.test.js`, `tests/ortega.test.js` | The vanilla-JS ports `blackjack.js` and `ortega-exposure.js`: their pure logic, plus blackjack rounds played on a rigged deck through a stand-in DOM |
+| `tests/blackjack.test.js` | `blackjack.js`: the deck, hand totals, and every way a round, a bet or a game can end, played on a rigged deck through a stand-in DOM |
+| `tests/ortega.test.js` | `ortega-exposure.js`: its tables match `ortega-exposure.py`, its answers reach the requested signal-to-noise for every filter and lunar age, and the page explains inputs it cannot use |
 | `tests/css-links.test.js` | Every page links the full `css/` stylesheet, in order |
-| `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` and `ortega-exposure.html` still matches `blackjack.py` and `ortega-exposure.py`, reporting the first line that drifted |
-| `tests/site.test.js` | `site.js` through a stand-in DOM: project icons update when the Back button restores the homepage from cache, tabbing to a cut-off link scrolls its row, and the contact form confirms, retries and drops spam correctly (nothing is really sent) |
-| `tests/serve.test.js` | `scripts/serve.mjs` serves pages, answers unknown paths with a real 404 and malformed ones with a 400, and is still running afterwards |
-| `tests/readme.test.js` | Every file, link, CSS class, function, font size and accent color this README names still exists and still has the value given here |
-| `tests/site-integrity.test.js` | Everything else about the pages, listed below |
+| `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` and `ortega-exposure.html` still matches `blackjack.py` and `ortega-exposure.py`, reporting the first line that drifted, and each page names the packages its script needs |
+| `tests/site.test.js` | `site.js` through a stand-in DOM: new-tab links, Kaggle counts, visited project icons, the section row, link rows and wide tables under the keyboard, the sky fallback, and the contact form (nothing is really sent) |
+| `tests/serve.test.js` | `scripts/serve.mjs` answers as GitHub Pages does, with the right status and file type, survives malformed addresses, and says so when its port is taken |
+| `tests/readme.test.js` | Every file, link, CSS class, function, font size and accent color this README names still exists and still has the value given here, and no two projects share a color |
+| `tests/page-markup.test.js` | What each page needs of its own, listed below |
+| `tests/site-integrity.test.js` | How the pages fit together, listed below |
 
-`tests/site-integrity.test.js` holds the pages to these rules:
+`tests/page-markup.test.js` is for what gets forgotten when a new page starts as a copy of an old one. It holds each page to these rules:
+
+- The menu, footer menu, icons, theme colors, `site.js` and skip link are there, and the same as everywhere else.
+- The share card and the JSON-LD block name that page, not the one it was copied from, and only `404.html` is hidden from search engines. No two pages share a description, keywords or a repo link in their JSON-LD.
+- `scripts/generate-og-card.ps1` has a variant for every share image, and each figure on a card is a rounding of one in its page's "At a glance" box.
+- Every tag is closed in order, there is one `<h1>`, and no heading level is skipped.
+- Every image and video has a description and its real width and height.
+- The section row lists every section in order, and every table has a name and column scopes for screen readers.
+- A project's card, its "Next project" link and its `404.html` entry use the name a visitor sees.
+- The contact form, the calculator and the game each say so, in one message, when their script never arrives or is switched off.
+- The calculator announces its answer together with the answer's name.
+- There are no em-dashes in the prose and no links over plain `http`.
+
+`tests/site-integrity.test.js` holds the pages to these:
 
 - Every local link, image, video and `og:image` points at a file that exists, every `#anchor` names a real id, and no page repeats an id.
 - Every page carries the same content security policy and the same version-pinned analytics tag.
 - `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL.
-- Each homepage card matches its page's accent and slug, and the "Next project" links follow the homepage order.
+- Each homepage card matches its page's accent and slug and has an SVG icon of its own, and the "Next project" links follow the homepage order.
 - Headline figures match the tables, counts and files behind them.
 - Every title (60 characters) and description (160) is unique and short enough for a search result to show whole.
 - Links on a page that read the same go to the same place.
-- No stylesheet uses `outline: none`, and every box that scrolls on screen opens up in print.
+- Every box that scrolls can be reached and scrolled by keyboard. A new one fails the test until it is given a way in.
+- No stylesheet uses `outline: none`, every box that scrolls on screen opens up in print, and every video prints as a still.
+- Animations that never end only move, scale or fade.
+- A symbol drawn by a stylesheet carries an empty alt text, so screen readers skip it.
+- A CSS property that Safari knows only by its `-webkit-` name is given that name too.
+- A white box has dark text, so the description of a chart that fails to load can be read.
+- The two pinned bars turn solid where they cannot blur the page behind them, and the section row scrolls away in a short window.
 - Every workflow that pushes commits is followed by `Tests`.
 
 Pass the files rather than the `tests/` directory: a bare directory argument resolves as a module on Node 22+ and fails with `MODULE_NOT_FOUND`.
@@ -101,9 +122,9 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 | `css/_nav.css` | Skip link, sticky primary nav, About skills chip row |
 | `css/_homepage-cards.css` | Project icons and their twinkle, main and mini cards, Kaggle stats, contact form |
 | `css/_minis.css` | Blackjack and Ortega widgets, and the source viewers under them |
-| `css/_project-pages.css` | Metric grid, results table, sticky section nav, TL;DR, next-project card, figures |
+| `css/_project-pages.css` | Metric grid, results table, sticky section nav, TL;DR, next-project card, figures and videos |
 | `css/_print.css` | [Print rules](#print) |
-| `site.js` | Shared behaviour: external links, contact form, Kaggle stats, visited icons, section-nav tracking, keyboard access to scrolling boxes, sky parallax for browsers without scroll-driven animations |
+| `site.js` | Shared behavior: external links, contact form, Kaggle stats, visited icons, section-nav tracking, keyboard access to scrolling boxes, sky parallax for browsers without scroll-driven animations |
 | `blackjack.py`, `ortega-exposure.py` | Canonical Python sources of the two playable mini projects. Each is downloadable and also inlined in its page |
 | `blackjack.js`, `ortega-exposure.js` | Vanilla-JS ports of those two, which run in the pages |
 
@@ -111,7 +132,7 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 
 | Path | Purpose |
 |---|---|
-| `Logan_Edwards_Resume_ATS.pdf`, `Logan_Edwards_CV.pdf` | Public résumé and CV, linked from the homepage. See [Resume and CV dates](#resume-and-cv-dates) before renaming either |
+| `Logan_Edwards_Resume_ATS.pdf`, `Logan_Edwards_CV.pdf` | Public resume and CV, linked from the homepage. See [Resume and CV dates](#resume-and-cv-dates) before renaming either |
 | `assets/` | Star layers, dither noise and the galaxy. `galaxy.webp` is what the sky loads; `galaxy.svg` is the source it is rendered from |
 | `assets/projects/` | Charts and videos for the project pages, one folder per project |
 | `data/kaggle_stats.json` | [Dataset stats](#kaggle-stats), written by a workflow |
@@ -137,29 +158,34 @@ Charts are lossless WebP, about a third the size of the PNGs they were converted
 
 ## Adding a project
 
-Several files have to agree about a project. The tests catch most of a half-finished one, but not its position in the grid.
+Several files have to agree about a project. The tests notice when a step from 1 to 7 is left out. They cannot see a card and its accent row that are both in the wrong place, or a figure with no source.
 
 1. **Page.** Copy the newest page of the same kind. Update the title, description, canonical URL, every `og:` and `twitter:` tag, and the JSON-LD block.
-2. **Accent.** Pick an unused color and define both classes, as described under [Per-card accent colors](#per-card-accent-colors).
+2. **Accent.** Pick an unused color, define both classes, and add them to the table under [Per-card accent colors](#per-card-accent-colors), in homepage order.
 3. **Body tag.** Set `class="project-page project-page--<accent>"` and `data-mark-visited="<slug>"`.
 4. **Card.** Add it at the **top** of its homepage grid, with the matching accent class, `data-project="<slug>"` and an [inline SVG icon](#project-icons).
 5. **Order.** Point the page's "Next project" link at the project that used to be first, and the oldest page's link at the new one. See [Project order](#project-order).
 6. **Listings.** Add the page to `sitemap.xml`, to [Pages](#pages) above and, for a main project, to `404.html`.
-7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1`. Look at the result: a title over about 18 characters runs off the edge without a warning. Mini projects use `og.jpg`.
+7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1` and a place in [Assets and documents](#assets-and-documents). Look at the result: a title over about 18 characters runs off the edge without a warning. Mini projects use `og.jpg`.
 8. **Figures.** If the numbers come from another repo, name the release on the page. See [Figures from other repos](#figures-from-other-repos).
 
 ## Conventions
 
 ### Project order
 
-Both homepage grids list projects newest first, and each detail page's "Next project" card follows that order, looping from the oldest back to the newest:
-
-- **Main:** asteroid belt, AspireCURES, drone, star
-- **Mini:** asteroid catalog, General Research, spacecost, portfolio, Ortega, blackjack
+Both homepage grids list projects newest first, and each detail page's "Next project" card follows that order, looping from the oldest back to the newest. The table under [Per-card accent colors](#per-card-accent-colors) lists every project in that order too.
 
 ### Figures from other repos
 
-The pages listed under [Pages](#pages) quote numbers that change in other repos, and nothing here notices when they do. To refresh one, read every figure on the page again from the source repo's newest release, then update the release named in the page's Links section. For the asteroid belt paper, the source is its [results file](https://github.com/loggger101/asteroid-belt-gradient/blob/main/results/summary.json), and the two charts come from the same repo's `figures/` folder.
+The pages listed under [Pages](#pages) quote numbers that change in other repos, and nothing here notices when they do. To refresh one, read every figure on the page again at its source, then update the release named in the page's Links section. A figure that is also on the page's share card has to be changed in `scripts/generate-og-card.ps1` and the card made again.
+
+| Page | Where its figures are |
+|---|---|
+| AspireCURES | Its lines of code are every line of the HTML, CSS, JavaScript, Perl, shell and config files on the main branch of that site's own repo. Research data and documentation are left out |
+| Asteroid belt paper | Its [results file](https://github.com/loggger101/asteroid-belt-gradient/blob/main/results/summary.json). The two charts are in the same repo's `figures/` folder |
+| Asteroid catalog | The notes on the newest [data release](https://github.com/loggger101/AsteroidCatalog/releases). The number of releases counts only those tagged `data-` |
+| General Research library | Row counts of the CSV files at the top of [its repo](https://github.com/loggger101/General_Research): sources by tier, hosted full texts, and revision candidates, open and closed together. The round is the newest in its research log |
+| spacecost | The tables in its `reference/` folder and its README, at the newest [tag](https://github.com/loggger101/spacecost/tags). Its Releases page lags far behind its tags |
 
 ### Stylesheets
 
@@ -190,9 +216,9 @@ Every detail page's `<body>` also carries the plain `project-page` class. That o
 
 ### Project icons
 
-Each icon on a homepage card is an inline SVG line drawing (`<svg class="project-icon" viewBox="0 0 24 24">`), not a Unicode character. Glyphs came from whatever font each OS had, so their sizes and weights never matched and some turned into colour emoji on phones.
+Each icon on a homepage card is an inline SVG line drawing (`<svg class="project-icon" viewBox="0 0 24 24">`), not a Unicode character. Glyphs came from whatever font each OS had, so their sizes and weights never matched and some turned into color emoji on phones.
 
-Draw a new one on the same 24-unit grid as outlines only, with `class="fill"` reserved for small solid details. Stroke width, caps and colour all come from `.project-icon` in `css/_homepage-cards.css`, and hover tints it with the card's accent.
+Draw a new one on the same 24-unit grid as outlines only, with `class="fill"` reserved for small solid details. Stroke width, caps and color all come from `.project-icon` in `css/_homepage-cards.css`, and hover tints it with the card's accent.
 
 An icon twinkles until the visitor has seen that project. Two things write the `projectIconUsed:<slug>` flag to localStorage:
 
@@ -200,6 +226,8 @@ An icon twinkles until the visitor has seen that project. Two things write the `
 2. **A direct visit to the page:** `markSubpageVisited()`, using the `data-mark-visited` on its `<body>`.
 
 Both attributes must hold the same slug. The icon then picks up `.is-visited` on the next homepage visit.
+
+An animation that never ends, like this one, may only change `transform`, `translate`, `rotate`, `scale` or `opacity`, which the graphics chip handles by itself. The twinkle used to change `box-shadow` too, which kept the processor of a simulated phone 60% busy on an idle homepage; fading in a second glow instead looks the same and brought that to 0.4%.
 
 ### Type scale
 
@@ -220,49 +248,59 @@ The steps are tight at the bottom (about 1.09x apart) because nearly all UI text
 
 Two kinds of declaration deliberately stay outside the scale. `.site-title` keeps a fluid `clamp()`. A few use `em`, because they size against the text they sit inside rather than against the page: `.site-nav__brand::before`, `.source-viewer > summary::before`, inline `.section code`, and the printed link addresses. Converting those to tokens would decouple them from the text they belong to.
 
+### Tables
+
+In a `.results-table`, every column after the first is right-aligned, which lines up figures. If the second or third column holds words instead, add `.results-table--text-2` or `.results-table--text-3` to the table to left-align that one.
+
 ### Sticky nav
 
 `--site-nav-h` (in `css/_base.css`) is the height of the sticky primary nav, and `.site-nav` sets `height` from it rather than deriving height from padding. The project pages' `.section-nav` pins at `top: var(--site-nav-h)` so the two bars stack flush. If the primary nav ever grows a row, change the variable, not the padding.
 
-`.section-nav` styles the **pinned** look by default: a frosted tray, with the same tint and blur as `.site-nav` so the pair reads as one bar. `setUpSectionNavSpy()` in `site.js` adds `.is-unpinned` while the bar is still travelling with the page, which strips the tray back to a bare chip row, and adds `.has-spy` one frame after the first state settles so the cross-fade never runs on page load. That default direction is deliberate: with JS off the tray stays on, and body copy never scrolls visibly behind the pills.
+`.section-nav` styles the **pinned** look by default: a frosted tray, with the same tint and blur as `.site-nav` so the pair reads as one bar. The tint is `--bar-bg` in `css/_base.css`, which turns solid where the browser cannot blur or the visitor has turned transparency off. `setUpSectionNavSpy()` in `site.js` adds `.is-unpinned` while the bar is still traveling with the page, which strips the tray back to a bare chip row, and adds `.has-spy` one frame after the first state settles so the cross-fade never runs on page load. That default direction is deliberate: with JS off the tray stays on, and body copy never scrolls visibly behind the pills.
+
+The lit pill is the section a jump would land on. `site.js` works that height out from `scroll-padding-top` (`css/_base.css`) and `scroll-margin-top` (`css/_project-pages.css`), so either can change without a matching edit in the script.
+
+In a window under `25em` tall, such as a phone on its side or a laptop at 400% zoom, the section row scrolls away with the page and only the primary nav stays. At 256px tall the two bars covered 43% of the window.
 
 ### Keyboard access
 
-A box that scrolls only answers to a pointer unless something focuses it, which leaves keyboard users unable to reach the off-screen part (WCAG 2.1.1 Keyboard). Two kinds of box here scroll, and they are handled differently on purpose:
+A box that scrolls only answers to a pointer unless something focuses it, which leaves keyboard users unable to reach the off-screen part (WCAG 2.1.1 Keyboard). Three kinds of box here scroll, and they are not all handled the same way, on purpose:
 
 - **The source viewers** always overflow, by over a thousand pixels, so their `<pre>` carries a static `tabindex="0"`, `role="region"` and `aria-label` in the markup. Being static, it still works with JS off.
+- **The game log** outgrows its box within the first round, so it carries a static `tabindex="0"` and `aria-label` too. Its `role="log"` stays, because that is what reads new lines out.
 - **The results tables** are `width: 100%` and only spill on the narrowest screens, 320px and below, or with enlarged text. A static tab stop would be an empty one almost everywhere, so `setUpScrollableRegions()` in `site.js` grants `tabindex`, `role` and `aria-label` only while a `.results-tableWrap` actually overflows, and withdraws them when it stops.
 
 A table's name is authored in the HTML as `data-region-label` rather than `aria-label`, because browsers drop `aria-label` on a bare `<div>`. It is promoted to a real `aria-label` only when the box gains the role that can carry it.
 
 The primary menu and the project pages' section row scroll too, but their links are already tab stops. There `setUpRowFocusReveal()` scrolls a link clear of the row's edge when it takes keyboard focus, because browsers leave the row alone if even a sliver of the link shows.
 
-Every focusable thing needs a visible focus state, so never write `outline: none`. Fields, summaries and footer pills show focus with a glow or a border colour, which high-contrast modes discard, so they pair it with `outline: var(--focus-outline-fallback)`: transparent normally, painted in the system colour there.
+Every focusable thing needs a visible focus state, so never write `outline: none`. Fields, summaries and footer pills show focus with a glow or a border color, which high-contrast modes discard, so they pair it with `outline: var(--focus-outline-fallback)`: transparent normally, painted in the system color there.
 
 ### Sky layers
 
-Four fixed layers sit behind the content: galaxy, far stars, mid and near stars, and a dither overlay. Forced-colours mode drops all four.
+Four fixed layers sit behind the content: galaxy, far stars, mid and near stars, and a dither overlay. Forced-colors mode drops all four.
 
 - **Depth.** Their z-index range, 4 to 7, is load-bearing. `body` has an opaque `background-color` and is a positioned sibling, so a layer below 4 risks painting behind it and never being seen, while content sits at 10.
 - **Two motions, two properties.** The drift animates `transform` and the scroll parallax animates `translate`, because two animations on the same property do not blend: the later one just wins.
 - **Drift alternates.** A `normal` infinite animation snaps from its end value back to the start each cycle, which showed as the whole star field jumping 60px every 44 seconds. Translating by exactly one tile would hide the wrap but needs 1500px of overscan, so the layers drift back the way they came, with `ease-in-out` bringing velocity to zero at the turn.
 - **Parallax fallback.** Engines without `animation-timeline` (Firefox) take a `@supports not` branch driven by `--sky-scroll`, which `site.js` publishes. Both sides feature-detect on the same query, so exactly one is ever live.
-- **Text first.** Every layer is held at `visibility: hidden` for its first frame and then faded in, so text paints without waiting for the sky to rasterise. That took the homepage's first contentful paint from about 1050ms to 600ms in Chrome. It has to be visibility, because an opacity-0 layer is still rasterised, and the reveal leads every animation list because a shorthand replaces the whole list.
+- **Dimmer behind text.** The galaxy's bright core would drop links to 1.9:1 contrast on a tablet, so `html::before` starts with a dark gradient over the reading column. The layer blends with `screen`, where black adds nothing, so the shade dims the galaxy and nothing else. The sky is fixed and any line can scroll over any part of it, so contrast has to hold against the brightest patch, not the average. Contrast checkers do not see the sky at all: measure from a screenshot.
+- **Text first.** Every layer is held at `visibility: hidden` for its first frame and then faded in, so text paints without waiting for the sky to rasterize. That took the homepage's first contentful paint from about 1050ms to 600ms in Chrome. It has to be visibility, because an opacity-0 layer is still rasterized, and the reveal leads every animation list because a shorthand replaces the whole list.
 
 Two of the images are generated, so edit the source and re-run the script:
 
-- `node scripts/render-galaxy.mjs` bakes the galaxy (set `CHROME=` if Chrome is not on a default path). Edit `assets/galaxy.svg`, re-run, and commit both. Rasterising the SVG live measured about 2.7s against 55ms for the WebP, a cost paid per visitor that scales with device pixel ratio. Baking also sidesteps engines disagreeing on `feTurbulence`.
+- `node scripts/render-galaxy.mjs` bakes the galaxy (set `CHROME=` if Chrome is not on a default path). Edit `assets/galaxy.svg`, re-run, and commit both. Rasterizing the SVG live measured about 2.7s against 55ms for the WebP, a cost paid per visitor that scales with device pixel ratio. Baking also sidesteps engines disagreeing on `feTurbulence`.
 - `node scripts/generate-starfield.mjs` writes the star layers. It is seeded, so a re-run reproduces the committed files byte for byte; change `SEED` or a layer's settings to reroll the sky. Stars near a tile edge are redrawn on the opposite side so the repeat stays seamless.
 
 ### Print
 
-The site is light-on-dark and browsers do not print background colours, so without `css/_print.css` every page would print `#f5f5f5` text onto white paper. It inverts to ink-on-paper rather than forcing the dark theme through with `print-color-adjust`.
+The site is light-on-dark and browsers do not print background colors, so without `css/_print.css` every page would print `#f5f5f5` text onto white paper. It inverts to ink-on-paper rather than forcing the dark theme through with `print-color-adjust`.
 
-Two things to know before editing it. The `.site-title` glyphs are painted by a clipped gradient behind `-webkit-text-fill-color: transparent`, so resetting `color` alone still prints nothing. And paper does not scroll, so any box with a `max-height` or hidden overflow on screen has to be opened up here.
+Three things to know before editing it. The `.site-title` glyphs are painted by a clipped gradient behind `-webkit-text-fill-color: transparent`, so resetting `color` alone still prints nothing. Paper does not scroll, so any box with a fixed `height`, a `max-height` or hidden overflow on screen has to be opened up here. A video prints as an empty frame, so each one is followed by its poster as an `<img class="project-video__still">`, which only shows on paper.
 
 ### Playable mini projects
 
-`blackjack.py` and `ortega-exposure.py` each exist in three places: the file, the copy inlined in the page for search engines and readers, and the JavaScript port. Change the Python first, then the inlined copy, then the port. `tests/inline-sync.test.js` compares the first two; the ports have tests of their own.
+`blackjack.py` and `ortega-exposure.py` each exist in three places: the file, the copy inlined in the page for search engines and readers, and the JavaScript port. Change the Python first, then the inlined copy, then the port. `tests/inline-sync.test.js` compares the first two. `tests/ortega.test.js` reads its expected tables from the Python; the blackjack rounds are written out by hand, so a rule changed in `blackjack.py` needs its round in `tests/blackjack.test.js` changed too.
 
 ### Resume and CV dates
 

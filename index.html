@@ -400,9 +400,7 @@
                 CNN pipeline to catalog and classify stars by spectral type using standardized survey images and
                 metadata from sources like Gaia and Pan-STARRS with implementations for several others.
               </p>
-              <p class="project-tech project-body">
-                <strong>Tech:</strong> Python, TensorFlow/PyTorch, Gaia, Pan-STARRS
-              </p>
+              <p class="project-tech project-body"><strong>Tech:</strong> Python, TensorFlow, Gaia, Pan-STARRS</p>
               <div aria-label="Project links" class="project-actions-row" role="group">
                 <a
                   class="link-chip"
@@ -467,7 +465,7 @@
           </li>
         </ul>
         <h3 class="subsection-title">Mini Projects</h3>
-        <p class="subsection-intro">Smaller utilities, experiments, and side projects I've performed.</p>
+        <p class="subsection-intro">Smaller utilities, experiments, and side projects I've built.</p>
         <ul class="mini-projects-grid" role="list">
           <li class="mini-project-card mini-project-card--indigo">
             <a aria-label="Open Asteroid Catalog page" class="mini-project-card__media" href="asteroid-catalog.html">
@@ -524,7 +522,7 @@
             </div>
           </li>
           <li class="mini-project-card mini-project-card--gold">
-            <a aria-label="Open spacecost page" class="mini-project-card__media" href="spacecost.html">
+            <a aria-label="Open Space Cost Databasing page" class="mini-project-card__media" href="spacecost.html">
               <div class="mini-project-card__mediaTop">
                 <span aria-hidden="true" class="project-icon-link" data-project="spacecost"
                   ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
@@ -680,7 +678,7 @@
             <p>Stellar structure/evolution, observations, and interpreting survey-style datasets.</p>
           </li>
           <li class="course-card">
-            <h3>Methods and Instrumentations</h3>
+            <h3>Methods &amp; Instrumentation</h3>
             <p>
               Telescope/CCD instrumentation fundamentals, calibration &amp; noise, and hands-on coding projects for
               astronomical data reduction and analysis.
@@ -700,7 +698,8 @@
                HTML can't POST spam to it directly. The trade-off is that the form is JS-only:
                with no action there is nowhere for a scripting-off submit to go, and the CSP's
                form-action allows Formspree alone, so the browser would block a same-page POST
-               too. The <noscript> below routes those visitors to the footer links instead. -->
+               too. The status line under the form says as much until site.js has run, which
+               also covers a script that got lost on the way. -->
           <form id="contact-form" class="contact-form" method="POST" aria-labelledby="contact-form-title">
             <!-- Honeypot #1: real users leave this empty; bots tend to fill every field. Formspree drops submissions where _gotcha has a value. aria-hidden hides the unlabelled input from screen readers. -->
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot" />
@@ -730,16 +729,12 @@
 
             <div class="contact-formActions">
               <button class="btn" type="submit">Send</button>
-              <span class="form-status" aria-live="polite"></span>
+              <span class="form-status" aria-live="polite"
+                >This form needs JavaScript. If this message stays, Send will not work. Refresh the page, or message me
+                on LinkedIn (link in the footer).</span
+              >
             </div>
           </form>
-
-          <noscript>
-            <p class="contact-formHint">
-              This form needs JavaScript to send. With scripting off, reach me through the LinkedIn or GitHub links in
-              the footer below.
-            </p>
-          </noscript>
         </div>
       </section>
     </main>

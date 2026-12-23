@@ -8,7 +8,7 @@
  * It exists because the previous preview config shelled out to
  * `python -m http.server`, which fails outright on a machine without Python.
  *
- * Two behaviours here deliberately mirror GitHub Pages rather than a generic
+ * Three behaviors here deliberately mirror GitHub Pages rather than a generic
  * static server, because the differences are exactly where local testing
  * gives false confidence:
  *
@@ -17,6 +17,7 @@
  *     serves it for arbitrarily deep URLs, and a server that 404s with a bare
  *     "not found" never exercises it.
  *   - Directory requests resolve to index.html.
+ *   - A page answers without its .html too: /spacecost is /spacecost.html.
  *
  * Files are read per request with no caching headers, so an edit is visible
  * on reload without a hard refresh.
@@ -90,11 +91,11 @@ const server = createServer(async (req, res) => {
 
   let body = await readIfFile(target);
 
-  // Directory (or bare "/") -> its index.html
-  if (body === null) {
-    const index = join(target, "index.html");
-    body = await readIfFile(index);
-    if (body !== null) target = index;
+  // Directory (or bare "/") -> its index.html, and /page -> page.html
+  for (const other of [join(target, "index.html"), `${target}.html`]) {
+    if (body !== null) break;
+    body = await readIfFile(other);
+    if (body !== null) target = other;
   }
 
   if (body === null) {

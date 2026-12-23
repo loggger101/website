@@ -129,6 +129,8 @@ test("README's font sizes and accents match the stylesheets", () => {
     }
   }
 
+  assert.equal(new Set(rows.map((row) => row[4])).size, rows.length, "two projects share a color");
+
   // The table is in homepage order, which README also spells out in words.
   const cards = [...read("index.html").matchAll(/project-card--(?!enhanced)([a-z]+)"/g)];
   assert.deepEqual(

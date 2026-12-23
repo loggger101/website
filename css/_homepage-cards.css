@@ -47,9 +47,27 @@
     0 0 18px rgba(var(--accent-rgb), 0.28);
 }
 
+/* The glow brightens by fading in a second one, never by animating box-shadow:
+   that is redrawn by the processor for every frame, and ten icons doing it kept
+   a phone over half busy for as long as the homepage was open. */
 @media (prefers-reduced-motion: no-preference) {
   .project-icon-link.is-unvisited {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 0 14px rgba(var(--accent-rgb), 0.2);
     animation: iconTwinkle 2.8s ease-in-out infinite;
+  }
+  .project-icon-link.is-unvisited::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 0 24px rgba(var(--accent-rgb), 0.22);
+    opacity: 0;
+    animation: iconGlow 2.8s ease-in-out infinite;
+    pointer-events: none;
   }
   .project-icon-link.is-unvisited::after {
     content: "";
@@ -70,21 +88,26 @@
   70%,
   100% {
     transform: translateY(0) scale(1);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 0 14px rgba(var(--accent-rgb), 0.2);
   }
   78% {
     transform: translateY(-1px) scale(1.02);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.16),
-      0 0 24px rgba(var(--accent-rgb), 0.36);
   }
   86% {
     transform: translateY(0) scale(1);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.1),
-      0 0 18px rgba(var(--accent-rgb), 0.26);
+  }
+}
+
+@keyframes iconGlow {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 0.35;
   }
 }
 
@@ -532,7 +555,7 @@
 .resume-updated {
   margin: 0.75rem 0 0;
   font-size: var(--fs-xs);
-  color: rgba(160, 174, 192, 0.85);
+  color: #a0aec0;
   font-style: italic;
 }
 
@@ -620,6 +643,7 @@
   margin-left: 10px;
   font-size: var(--fs-sm);
   color: rgba(255, 255, 255, 0.78);
+  -webkit-user-select: none;
   user-select: none;
 }
 

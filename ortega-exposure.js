@@ -76,9 +76,14 @@
     return h + " h " + m2 + " min " + (rem - m2 * 60) + " sec";
   }
 
+  // Past this nobody is waiting for the shutter, and the digits soon run out of
+  // the panel: magnitude 60 needs a 39-digit number of seconds.
+  var YEAR = 365 * 86400;
+
   // Whole seconds match the Python, but they turn every bright star into "0 s".
   // Short exposures keep two significant figures instead.
   function formatSeconds(s) {
+    if (s > YEAR) return "Over a year";
     if (s < 0.001) return "< 0.001 s";
     if (s < 10) return Number(s.toPrecision(2)) + " s";
     return Math.round(s).toLocaleString() + " s";
@@ -103,12 +108,13 @@
 
   function setText(id, text) {
     var el = document.getElementById(id);
-    if (el) el.textContent = text;
+    // A live region: writing the same text again can be read out again.
+    if (el && el.textContent !== text) el.textContent = text;
   }
 
-  function fmt(n, digits) {
+  function fmt(n) {
     if (!isFinite(n)) return "—";
-    return n.toFixed(digits == null ? 2 : digits);
+    return n.toFixed(2);
   }
 
   function readInputs() {
@@ -150,16 +156,21 @@
     }
     setText("etc-result-time", formatSeconds(r.expTime));
     // Under a minute the friendly form only repeats the figure beside it.
-    setText("etc-result-friendly", r.expTime < 60 ? "" : "(" + formatDuration(r.expTime) + ")");
-    setText("etc-result-sky", fmt(r.skyCount, 2));
-    setText("etc-result-star", fmt(r.starCount, 2));
-    setText("etc-result-magobs", fmt(r.magObs, 2));
-    setText("etc-result-skymag", fmt(r.skyMag, 2));
-    setText("etc-result-seeingpix", fmt(r.seeingPix, 2));
+    var friendly = r.expTime < 60 ? "" : "(" + formatDuration(r.expTime) + ")";
+    if (r.expTime > YEAR) friendly = "The star is too faint for this SNR.";
+    setText("etc-result-friendly", friendly);
+    setText("etc-result-sky", fmt(r.skyCount));
+    setText("etc-result-star", fmt(r.starCount));
+    setText("etc-result-magobs", fmt(r.magObs));
+    setText("etc-result-skymag", fmt(r.skyMag));
+    setText("etc-result-seeingpix", fmt(r.seeingPix));
   }
 
   form.addEventListener("input", update);
   form.addEventListener("change", update);
+  // Back can refill the fields without an input event, and after this script has
+  // run, so the panel would still answer for the defaults.
+  window.addEventListener("pageshow", update);
   // No submit endpoint — keep Enter from reloading the page with input
   // values appended as a query string (which would wipe the result panel).
   form.addEventListener("submit", function (e) {

@@ -78,7 +78,7 @@
   display: block;
   margin-top: 0.45rem;
   font-size: var(--fs-xs);
-  color: rgba(160, 174, 192, 0.92);
+  color: #a0aec0;
   line-height: 1.4;
 }
 
@@ -124,6 +124,21 @@
   text-align: right;
 }
 
+/* That suits figures. A column of words, named here by its position, keeps the
+   ordinary left edge. */
+.results-table--text-2 :is(th, td):nth-child(2),
+.results-table--text-3 :is(th, td):nth-child(3) {
+  text-align: left;
+}
+
+/* The buttons that end a project page. As ordinary inline text they touched
+   where a phone wrapped them onto two lines. */
+.link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 /* Inline code references used inside project-page body copy.
    :not([class]) avoids touching the classed <code> inside .source-viewer
    blocks on the blackjack and ortega-exposure pages. */
@@ -167,7 +182,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  background: rgba(13, 15, 22, 0.72);
+  background: var(--bar-bg);
   backdrop-filter: blur(14px) saturate(1.15);
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
   /* Fallback shape for engines without mask support — there the tray keeps
@@ -277,6 +292,23 @@
   scroll-margin-top: 3.25rem;
 }
 
+/* A short window, such as a phone on its side or a laptop at 400% zoom, has no
+   room for two bars: at 256px tall they covered 43% of it. There the row stays
+   where it is on the page, and a jump only has the menu to clear. */
+@media (max-height: 25em) {
+  .section-nav {
+    position: static;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .project-page .section[id],
+  .project-page .tl-dr[id] {
+    scroll-margin-top: 1rem;
+  }
+}
+
 /* =========================================================
    PROJECT DETAIL PAGES — "AT A GLANCE" SUMMARY CARD
    Mirrors the headline metric from #results so the result
@@ -301,7 +333,10 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(var(--accent-rgb, 99, 179, 237), 0.92);
+  /* The darker accents fall under 4.5:1 at this size, so mix in some white.
+     Browsers without color-mix() keep the plain accent. */
+  color: rgb(var(--accent-rgb, 99, 179, 237));
+  color: color-mix(in srgb, rgb(var(--accent-rgb, 99, 179, 237)) 65%, white);
 }
 
 .tl-dr__line {
@@ -368,7 +403,7 @@
   font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(160, 174, 192, 0.92);
+  color: #a0aec0;
 }
 
 .next-project__title {
@@ -394,6 +429,8 @@
   height: auto;
   border-radius: 8px;
   background: #fff;
+  /* The alt text, when the picture does not load. */
+  color: #1a202c;
 }
 
 .project-figure figcaption {
@@ -421,11 +458,16 @@
   outline-offset: 2px;
 }
 
+/* The video's poster as an image, for css/_print.css to show in its place. */
+.project-video__still {
+  display: none;
+}
+
 .project-figure__fallback {
   display: inline-block;
   margin-top: 0.55rem;
   font-size: var(--fs-xs);
-  color: rgba(160, 174, 192, 0.92);
+  color: #a0aec0;
 }
 
 .project-figure__fallback a {

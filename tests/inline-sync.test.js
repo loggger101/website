@@ -4,7 +4,8 @@
    source they describe, in a source-viewer <pre><code> block, so crawlers and
    no-JS visitors can read it. The canonical copy is the .py file beside the
    page (also offered as a download), and nothing but this test stops the two
-   from drifting apart.
+   from drifting apart. It also checks that each page says what its download
+   needs installed to run.
 
    This used to be a Python step that only ran in CI. As a node:test it runs
    with the rest of the suite, locally too, on a machine with no Python.
@@ -64,6 +65,29 @@ for (const [page, source] of PAIRS) {
         `${page} has drifted from ${source} at line ${line + 1}:\n` +
           `  ${source}: ${JSON.stringify(original[line])}\n` +
           `  ${page}:   ${JSON.stringify(inlined[line])}`,
+      );
+    }
+  });
+}
+
+/* Colab has these packages ready. On a computer without them the download stops
+   at its first import, so the page has to name them. */
+const COMES_WITH_PYTHON = ["math", "random", "time"];
+
+for (const [page, source] of PAIRS) {
+  test(`${page} names every package ${source} needs`, () => {
+    const file = fs.readFileSync(path.join(ROOT, source), "utf8");
+    const packages = [...file.matchAll(/^(?:import|from) (\w+)/gm)]
+      .map((m) => m[1])
+      .filter((name) => !COMES_WITH_PYTHON.includes(name));
+    assert.ok(packages.length > 0, `${source}: found no package`);
+
+    const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+    const intro = html.split('id="source"')[1].split("<details")[0].toLowerCase();
+    for (const name of new Set(packages)) {
+      assert.ok(
+        intro.includes(name.toLowerCase()),
+        `${page}: the Source section leaves out ${name}`,
       );
     }
   });
