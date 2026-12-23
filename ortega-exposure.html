@@ -177,12 +177,17 @@
             </label>
           </div>
         </form>
-        <div class="etc-result" aria-live="polite">
-          <p class="etc-result__label">Recommended exposure</p>
-          <p class="etc-result__primary">
-            <span class="etc-result__value" id="etc-result-time">—</span>
-            <span class="etc-result__friendly" id="etc-result-friendly"></span>
-          </p>
+        <div class="etc-result">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="etc-result__label">Recommended exposure</p>
+            <p class="etc-result__primary">
+              <span class="etc-result__value" id="etc-result-time">—</span>
+              <span class="etc-result__friendly" id="etc-result-friendly">
+                Loading calculator… It needs JavaScript. If this message stays, refresh the page or
+                <a href="ortega-exposure.py" download>download the original Python source</a>.
+              </span>
+            </p>
+          </div>
           <dl class="etc-result__details">
             <div>
               <dt>Sky background</dt>
@@ -206,12 +211,6 @@
             </div>
           </dl>
         </div>
-        <noscript>
-          <p class="etc-noscript">
-            Enable JavaScript to use the calculator, or
-            <a href="ortega-exposure.py" download>download the original Python source</a>.
-          </p>
-        </noscript>
       </section>
       <section class="section" id="highlights">
         <h2>Key highlights</h2>
@@ -220,11 +219,15 @@
           <li>Implements standard photometric exposure formulas with customizable parameters.</li>
           <li>Accounts for seeing, sky background, atmospheric extinction at airmass 1, and detector read noise.</li>
           <li>Outputs one recommended exposure time, along with the sky and star count rates behind it.</li>
-          <li>Simple Python script with clear documentation for future expansion or GUI integration.</li>
+          <li>Simple, commented Python script; the calculator above runs the same formulas in the browser.</li>
         </ul>
       </section>
       <section class="section" id="source">
         <h2>Source</h2>
+        <p class="section-intro">
+          The original Colab Python script. To run it outside Colab, install NumPy, Astropy and Matplotlib first; its
+          inputs are set in the code.
+        </p>
         <details id="etc-source" class="source-viewer source-viewer--amber">
           <summary><span>View original Python source (<code>ortega-exposure.py</code>)</span></summary>
           <!-- Source is inlined here so crawlers and noscript visitors see the

@@ -138,19 +138,21 @@
         <h2>Play the game</h2>
         <div id="bj-game" class="bj-game" role="group" aria-label="Playable blackjack mini-project">
           <div class="bj-status" aria-live="polite"></div>
-          <div class="bj-log" role="log" aria-live="polite" aria-atomic="false">
+          <div
+            class="bj-log"
+            tabindex="0"
+            role="log"
+            aria-label="Game log, scrollable"
+            aria-live="polite"
+            aria-atomic="false"
+          >
             <p class="bj-fallback">
-              Loading game… If this message stays, the script failed to load. Refresh the page or
+              Loading game… It needs JavaScript. If this message stays, refresh the page or
               <a href="blackjack.py" download>download the original Python source</a>.
             </p>
           </div>
           <div class="bj-controls" role="group" aria-label="Game controls"></div>
         </div>
-        <noscript>
-          <p class="bj-noscript">
-            Enable JavaScript to play, or <a href="blackjack.py" download>download the original Python source</a>.
-          </p>
-        </noscript>
       </section>
       <section class="section" id="highlights">
         <h2>Key highlights</h2>
@@ -169,7 +171,7 @@
         <h2>Source</h2>
         <p class="section-intro">
           The original Colab Python script, kept verbatim. The in-browser version above ports its logic to JavaScript
-          without changing rules.
+          without changing rules. To run the script outside Colab, install IPython first.
         </p>
         <details id="bj-source" class="source-viewer">
           <summary><span>View original Python source (<code>blackjack.py</code>)</span></summary>

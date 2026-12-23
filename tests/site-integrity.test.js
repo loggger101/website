@@ -13,7 +13,10 @@
    - every workflow that pushes commits has the Tests workflow run after it;
    - no stylesheet removes a focus outline outright;
    - links on a page that read the same go to the same place;
-   - every box that scrolls on screen is opened up, or left out, in print;
+   - every box that scrolls on screen is opened up, or left out, in print, and
+     every video prints as a still picture;
+   - animations that never end only move, scale or fade;
+   - a white box has dark text, so a chart that fails to load can be read about;
    - figures a page states more than once, or counts from this repo, agree.
 
    Adding a project page touches the homepage grid, the "Next project" chain
@@ -263,12 +266,27 @@ test("homepage cards agree with their pages, and next links follow the grids", (
   const css = fs.readFileSync(path.join(ROOT, "css", "_project-pages.css"), "utf8");
   const listed = [];
 
+  // README, "Project icons": a drawing of its own, not a character from a font.
+  const icons = [
+    ...html["index.html"].matchAll(/data-project="([^"]+)"\s*>\s*([\s\S]*?)<\/span>/g),
+  ];
+  const drawings = new Map();
+  for (const [, slug, icon] of icons) {
+    assert.match(icon, /^<svg class="project-icon" viewBox="0 0 24 24"/, `the icon of ${slug}`);
+    const drawing = icon.replace(/\s+/g, " ");
+    assert.ok(!drawings.has(drawing), `${slug} has the icon of ${drawings.get(drawing)}`);
+    drawings.set(drawing, slug);
+  }
+
   for (const cards of grids) {
     cards.forEach(({ accent, page, slug }, i) => {
       listed.push(page);
       const body = /<body[^>]*>/.exec(html[page])[0];
       assert.ok(body.includes(`data-mark-visited="${slug}"`), `${page} is not marked "${slug}"`);
-      assert.ok(body.includes(`project-page--${accent}"`), `${page} does not use ${accent}`);
+      assert.ok(
+        body.includes(`class="project-page project-page--${accent}"`),
+        `${page} does not use ${accent}`,
+      );
       assert.ok(css.includes(`.project-page--${accent} {`), `no page accent for ${accent}`);
       const next = /next-project__card" href="([^"]+)"/.exec(html[page])[1];
       assert.equal(
@@ -300,8 +318,42 @@ test("search results can show every title and description whole", () => {
   }
 });
 
+// Not every browser lets the keyboard into a scroll box by itself. The game log
+// was missed: 1,000px of lines after one round, and no way back up them.
+test("every box that scrolls can be scrolled by keyboard", () => {
+  const byLinks = [".site-nav__menu", ".section-nav"]; // focus moves along what they hold
+  const byScript = [".results-tableWrap"]; // setUpScrollableRegions() in site.js
+  const inMarkup = {
+    ".bj-log": /<div\s+class="bj-log"[^>]*>/g,
+    ".source-viewer__body pre": /<pre\b[^>]*>/g,
+  };
+  const scrolling = fs
+    .readdirSync(path.join(ROOT, "css"))
+    .flatMap((f) => [
+      ...read(`css/${f}`)
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .matchAll(/([^{}]+)\{[^{}]*overflow(?:-[xy])?:\s*(?:auto|scroll)/g),
+    ])
+    .map(([, selector]) => selector.trim());
+  assert.deepEqual(
+    scrolling.sort(),
+    [...byLinks, ...byScript, ...Object.keys(inMarkup)].sort(),
+    "a new scroll box needs a way in for the keyboard: see README, Keyboard access",
+  );
+  for (const [selector, tag] of Object.entries(inMarkup)) {
+    const boxes = pages.flatMap((page) => html[page].match(tag) ?? []);
+    assert.ok(boxes.length > 0, `found no ${selector}`);
+    for (const box of boxes) {
+      assert.match(box, /\btabindex="0"/, box);
+      assert.match(box, /\baria-label="[^"]+"/, box);
+      assert.match(box, /\brole="(region|log)"/, box);
+    }
+  }
+});
+
 // Paper does not scroll. The source viewers printed 15 of blackjack.py's 275
-// lines, because the print sheet left them as 480px scroll boxes.
+// lines, because the print sheet left them as 480px scroll boxes. The game log
+// kept its fixed height, so a long game printed over the sections under it.
 test("no scroll box cuts its content off in print", () => {
   const rulesIn = (css) =>
     [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({
@@ -313,20 +365,160 @@ test("no scroll box cuts its content off in print", () => {
   const scrolling = sheets.flatMap((sheet) =>
     rulesIn(read(`css/${sheet}`))
       .filter((rule) => /overflow(-[xy])?:\s*(auto|scroll)/.test(rule.body))
-      .flatMap((rule) => rule.selectors),
+      .flatMap((rule) => rule.selectors.map((selector) => ({ selector, body: rule.body }))),
   );
   assert.ok(scrolling.length > 0, "no scroll boxes found: has the CSS moved?");
 
-  const handled = new Set(
-    rulesIn(read("css/_print.css"))
-      .filter((rule) => /overflow:\s*visible|display:\s*none/.test(rule.body))
-      .flatMap((rule) => rule.selectors),
-  );
-  const cutOff = scrolling.filter(
-    (selector) =>
-      !handled.has(selector) && !(selector === ".site-nav__menu" && handled.has(".site-nav")),
-  );
+  const print = rulesIn(read("css/_print.css"));
+  const printed = (selector) =>
+    print
+      .filter((rule) => rule.selectors.includes(selector))
+      .map((rule) => rule.body)
+      .join(";");
+  const cutOff = scrolling.flatMap(({ selector, body }) => {
+    const box = selector === ".site-nav__menu" ? ".site-nav" : selector;
+    const rules = printed(box);
+    if (/display:\s*none/.test(rules)) return [];
+    const missing = [];
+    if (!/overflow:\s*visible/.test(rules)) missing.push("overflow: visible");
+    if (/(?<![-\w])height:/.test(body) && !/(?<![-\w])height:\s*auto/.test(rules))
+      missing.push("height: auto");
+    if (/max-height:/.test(body) && !/max-height:\s*none/.test(rules))
+      missing.push("max-height: none");
+    return missing.map((rule) => `${selector} needs ${rule}`);
+  });
   assert.deepEqual(cutOff, [], "scroll boxes css/_print.css neither opens nor hides");
+});
+
+// These the browser can hand to the graphics chip. Anything else is worked out
+// again for every frame, for as long as the page is open: a glow that pulsed its
+// box-shadow kept a phone's processor over half busy on a page left alone.
+test("animations that never end only move, scale or fade", () => {
+  const css = fs
+    .readdirSync(path.join(ROOT, "css"))
+    .map((f) => read(`css/${f}`))
+    .join("\n")
+    .replace(/\/\*[\s\S]*?\*\//g, "");
+  let checked = 0;
+  for (const [, name, body] of css.matchAll(/@keyframes (\w+) \{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)) {
+    // One entry of an animation list; a timing function brings its own commas.
+    const endless = new RegExp(`\\b${name}\\b(?:\\([^)]*\\)|[^,;(])*\\binfinite\\b`);
+    if (!endless.test(css)) continue;
+    for (const [, property] of body.matchAll(/([\w-]+):[^;{}]*;/g)) {
+      assert.match(property, /^(transform|translate|rotate|scale|opacity)$/, `@keyframes ${name}`);
+    }
+    checked += 1;
+  }
+  assert.ok(checked >= 4, `only ${checked} endless animations found: has the CSS changed?`);
+});
+
+// Text in a CSS content property is part of the name of the thing it decorates:
+// the first link on every page was called "✦ Logan M Edwards". Browsers that do
+// not know the "/ alt text" form drop that line, so the plain one goes first.
+test("a symbol drawn by the stylesheet is not read out", () => {
+  let symbols = 0;
+  for (const file of fs.readdirSync(path.join(ROOT, "css"))) {
+    for (const [, body] of read(`css/${file}`).matchAll(/\{([^{}]*)\}/g)) {
+      const symbol = /content: ("[^\w\s"]+");/.exec(body);
+      if (!symbol) continue;
+      symbols++;
+      const silent = body.indexOf(`content: ${symbol[1]} / "";`);
+      assert.ok(silent > symbol.index, `${file}: ${symbol[1]} needs an empty alt text after it`);
+    }
+  }
+  assert.ok(symbols >= 3, `found only ${symbols} symbols`);
+});
+
+// Many iPhones in use know these only by the -webkit- name, and skip the rest
+// without a word. None of the browsers the site is checked in would show it.
+test("what Safari knows by a prefixed name is given that name too", () => {
+  const prefixed = ["backdrop-filter", "background-clip", "mask-image", "text-size-adjust"];
+  prefixed.push("user-select");
+  const seen = new Set();
+  for (const file of fs.readdirSync(path.join(ROOT, "css"))) {
+    const css = read(`css/${file}`).replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) {
+      for (const name of prefixed) {
+        if (!new RegExp(`(^|[;\\s])${name}:`).test(body)) continue;
+        seen.add(name);
+        assert.ok(body.includes(`-webkit-${name}:`), `${file}: ${name} without -webkit-${name}`);
+      }
+    }
+  }
+  assert.deepEqual([...seen].sort(), prefixed, "a property is no longer set anywhere");
+});
+
+// Without the blur, whatever scrolls under a menu bar reads straight through
+// the links in it.
+test("a pinned bar turns solid where it cannot blur the page behind it", () => {
+  const css = fs
+    .readdirSync(path.join(ROOT, "css"))
+    .map((f) => read(`css/${f}`))
+    .join("\n")
+    .replace(/\/\*[\s\S]*?\*\//g, "");
+  const bars = [...css.matchAll(/([^{}]+)\{([^{}]*position: sticky;[^{}]*)\}/g)];
+  assert.equal(bars.length, 2, "the menu and the section row");
+  for (const [, selector, body] of bars) {
+    assert.match(body, /\bbackground: var\(--bar-bg\);/, selector.trim());
+  }
+  for (const when of [
+    "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))",
+    "@media (prefers-reduced-transparency: reduce)",
+  ]) {
+    const rule = css.split(when)[1] ?? "";
+    assert.match(rule, /^\s*\{\s*:root\s*\{\s*--bar-bg: rgb\(\d+, \d+, \d+\);/, when);
+  }
+});
+
+// At 400% zoom a laptop window is about 256px tall, and the two bars together
+// covered 43% of it: five lines of text were left to read.
+test("the section row scrolls away in a short window", () => {
+  const css = read("css/_project-pages.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const short = /@media \(max-height: 25em\) \{((?:[^{}]*\{[^{}]*\})*)\s*\}/.exec(css)?.[1] ?? "";
+  assert.match(short, /\.section-nav \{[^}]*position: static;/);
+  // With one bar less in the way, a jump has to stop higher too.
+  const offset = (selector, sheet) =>
+    new RegExp(
+      `\\n\\s*${selector.replace(/[.[\]]/g, "\\$&")} \\{\\s*scroll-margin-top: ([^;]+);`,
+    ).exec(sheet)?.[1];
+  assert.equal(offset(".project-page .tl-dr[id]", short), offset(".tl-dr[id]", css));
+});
+
+// When a chart does not load, the browser writes its alt text in the white box
+// meant for the chart, in the page's near-white text color.
+test("a white box on the page has dark text", () => {
+  let checked = 0;
+  for (const file of fs.readdirSync(path.join(ROOT, "css"))) {
+    const rules = read(`css/${file}`).matchAll(/([^{}]+)\{([^{}]*background: #fff;[^{}]*)\}/g);
+    for (const [, selector, body] of rules) {
+      const color = /(?:^|\s)color: #([0-9a-f]{6});/.exec(body)?.[1];
+      const where = `${file}, ${selector.trim().split("\n").pop()}`;
+      assert.ok(color, `${where}: white background, no text color`);
+      const brightest = Math.max(...color.match(/../g).map((hex) => parseInt(hex, 16)));
+      assert.ok(brightest < 0x60, `${where}: #${color} is too light on white`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 0, "found no white box: have the charts changed?");
+});
+
+// Chrome prints a video as an empty frame with a play timer, without its poster.
+test("every video prints as a still picture", () => {
+  const print = read("css/_print.css");
+  assert.match(print, /\.project-video \{\s*display: none;/);
+  assert.match(print, /\.project-video__still \{\s*display: block;/);
+  let checked = 0;
+  for (const page of pages) {
+    const videos = html[page].split("<video").slice(1);
+    for (const video of videos) {
+      const poster = /poster="([^"]+)"/.exec(video)?.[1];
+      const next = /<\/video>\s*<img([^>]*)>/.exec(video)?.[1] ?? "";
+      assert.ok(next.includes('class="project-video__still"'), `${page}: a video has no still`);
+      assert.ok(next.includes(`src="${poster}"`), `${page}: the still is not ${poster}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 0, "found no video: has the markup changed?");
 });
 
 // Screen readers can list a page's links on their own, away from the cards they

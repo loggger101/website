@@ -1,8 +1,11 @@
-/* site.js — small UX helpers
+/* site.js — shared behavior, one set-up function each
    - External links open in a new tab (except opt-outs / downloads)
-   - Contact form Formspree submission
    - Kaggle dataset stats from data/kaggle_stats.json
+   - Contact form Formspree submission
+   - Wide tables and rows of links under the keyboard
    - Project icon "visited" twinkle state via localStorage
+   - The lit pill in a project page's section row
+   - Sky parallax for browsers without scroll-driven animations
 */
 
 (function () {
@@ -54,15 +57,7 @@
 
   function formatCompactNumber(n) {
     if (typeof n !== "number" || !isFinite(n)) return null;
-    try {
-      return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(
-        n,
-      );
-    } catch (e) {
-      if (n >= 1e6) return Math.round((n / 1e6) * 10) / 10 + "M";
-      if (n >= 1e3) return Math.round((n / 1e3) * 10) / 10 + "k";
-      return String(n);
-    }
+    return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
   }
 
   function setUpKaggleStats() {
@@ -90,22 +85,18 @@
             return;
           }
 
-          var views = Number(item.totalViews);
-          var downloads = Number(item.totalDownloads);
+          var views = item.totalViews;
+          var downloads = item.totalDownloads;
 
           var vTxt = formatCompactNumber(views);
           var dTxt = formatCompactNumber(downloads);
 
-          if (!vTxt && !dTxt) {
+          if (!vTxt || !dTxt) {
             el.textContent = "Stats unavailable";
             return;
           }
 
-          var parts = [];
-          if (vTxt) parts.push("👁 " + vTxt);
-          if (dTxt) parts.push("⬇ " + dTxt);
-
-          el.textContent = parts.join(" • ");
+          el.textContent = "👁 " + vTxt + " • ⬇ " + dTxt;
 
           // The visible string is glyph shorthand ("👁 911 • ⬇ 142"), which
           // reads as noise aloud — spell it out for assistive tech and as the
@@ -113,12 +104,7 @@
           // is prohibited on a bare <span> (implicit role=generic) and browsers
           // drop it, so without a naming-capable role the glyphs are all a
           // screen reader would get.
-          var spelled =
-            "Kaggle: " +
-            (isFinite(views) ? views : 0) +
-            " views, " +
-            (isFinite(downloads) ? downloads : 0) +
-            " downloads";
+          var spelled = "Kaggle: " + views + " views, " + downloads + " downloads";
           el.setAttribute("title", spelled);
           el.setAttribute("role", "img");
           el.setAttribute("aria-label", spelled);
@@ -209,6 +195,9 @@
           setSending(false);
         });
     });
+
+    // The page starts with a warning here, for when this script never arrives.
+    setStatus("");
   }
 
   // Keep a link readable inside a sideways-scrolling row without yanking the row
@@ -273,6 +262,14 @@
     var current = null;
     var queued = false;
 
+    // How far down the window a jump leaves a section, as css/_base.css and
+    // css/_project-pages.css set it. Read each time: it grows with the text size.
+    function landing() {
+      var root = window.getComputedStyle(document.documentElement);
+      var section = window.getComputedStyle(items[0].target);
+      return (parseFloat(root.scrollPaddingTop) || 0) + (parseFloat(section.scrollMarginTop) || 0);
+    }
+
     function refresh() {
       queued = false;
 
@@ -284,18 +281,26 @@
       var pinLine = siteNav ? siteNav.getBoundingClientRect().bottom : 0;
       nav.classList.toggle("is-unpinned", box.top > pinLine + 1);
 
-      // The reading line sits just under the sticky bar itself.
-      var line = box.bottom + 8;
+      // The reading line is where a jump lands, or a click on one pill would
+      // light the pill before it. 2px of slack: browsers stop a jump on part of
+      // a pixel.
+      var line = landing() + 2;
       var active = items[0];
       items.forEach(function (item) {
         if (item.target.getBoundingClientRect().top <= line) active = item;
       });
 
-      // The last section is often too short to ever reach the line, so claim it
-      // once the page is scrolled to the bottom.
+      // Sections near the end can be too short to ever reach the line. At the
+      // bottom of the page the one the address names wins if it is one of those,
+      // otherwise the last. A page that fits its window has not been scrolled,
+      // so there the first section stands.
       var scroller = document.scrollingElement || document.documentElement;
       if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
-        active = items[items.length - 1];
+        if (scroller.scrollTop > 0) active = items[items.length - 1];
+        items.forEach(function (item) {
+          if (item.link.getAttribute("href") !== window.location.hash) return;
+          if (item.target.getBoundingClientRect().top > line) active = item;
+        });
       }
 
       if (active === current) return;
@@ -324,6 +329,8 @@
     // funnel through the same rAF gate, so double delivery costs nothing.
     document.addEventListener("scroll", schedule, { passive: true, capture: true });
     window.addEventListener("resize", schedule, { passive: true });
+    // A jump between sections already on screen scrolls nothing.
+    window.addEventListener("hashchange", schedule);
     refresh();
 
     // Only now let the tray cross-fade: settling the first state above would
@@ -438,7 +445,7 @@
   }
 
   /* Scroll parallax for the background sky layers, for engines without CSS
-     scroll-driven animations (Firefox, at time of writing).
+     scroll-driven animations (Safari before 26, Firefox before 159).
 
      Where animation-timeline: scroll() exists we do nothing at all and let
      CSS run it off the compositor. Here we publish scroll progress as

@@ -79,18 +79,13 @@
   box-shadow: 0 0 0 3px rgba(var(--bj-accent), 0.18);
 }
 
-.bj-noscript,
 .bj-fallback {
   margin: 0;
   font-size: var(--fs-sm);
   color: rgba(255, 255, 255, 0.78);
 }
-.bj-fallback a,
-.bj-noscript a {
+.bj-fallback a {
   color: rgba(var(--bj-accent), 1);
-}
-.bj-noscript {
-  margin-top: 0.75rem;
 }
 
 /* Source viewer — shared across mini-project pages.
@@ -114,6 +109,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   font-size: var(--fs-md);
   color: rgba(255, 255, 255, 0.9);
+  -webkit-user-select: none;
   user-select: none;
   list-style: none;
   transition:
@@ -129,6 +125,7 @@
 }
 .source-viewer > summary::before {
   content: "▸";
+  content: "▸" / "";
   display: inline-block;
   color: rgba(var(--src-accent), 0.85);
   font-size: 0.95em;
@@ -136,6 +133,7 @@
 }
 .source-viewer[open] > summary::before {
   content: "▾";
+  content: "▾" / "";
 }
 .source-viewer > summary:hover,
 .source-viewer > summary:focus-visible {
@@ -282,23 +280,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-.etc-noscript {
-  margin-top: 0.75rem;
-  font-size: var(--fs-sm);
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.etc-noscript a {
-  color: rgba(246, 173, 85, 1);
-}
-
 /* Source viewer for this page uses the shared .source-viewer family
    defined above (see .source-viewer--amber modifier). */
 
-/* The inlined source block scrolls (max-height: 480px) and so carries
-   tabindex="0" for keyboard scrolling — same reasoning as .results-tableWrap
-   in _project-pages.css. Give the tab stop a visible ring. */
-.source-viewer__body pre:focus-visible {
-  outline: 2px solid rgba(var(--src-accent, 99, 179, 237), 0.75);
+/* The inlined source and the game log both scroll, so both carry tabindex="0":
+   README, "Keyboard access". Give the tab stop a visible ring. */
+.source-viewer__body pre:focus-visible,
+.bj-log:focus-visible {
+  outline: 2px solid rgba(var(--src-accent, var(--accent-rgb)), 0.75);
   outline-offset: -2px;
 }

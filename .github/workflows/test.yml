@@ -2,17 +2,7 @@ name: Tests
 
 # Runs everything in tests/ with Node's built-in test runner: no package.json,
 # no npm install, no dev dependencies. The same one command runs locally.
-#
-#   - blackjack / ortega: smoke tests for the vanilla-JS ports of the Python
-#     originals.
-#   - css-links: every page links the full css/ stylesheet, in order.
-#   - inline-sync: the .py sources inlined into blackjack-game.html and
-#     ortega-exposure.html still match blackjack.py / ortega-exposure.py.
-#   - site-integrity: local links and #anchors resolve, ids are unique, every
-#     page has the same security policy and pinned analytics tag, and
-#     sitemap.xml lists exactly the pages that exist, under their canonical URLs.
-#   - serve: the local preview server answers bad requests instead of dying.
-#   - site: shared page behaviour in site.js, run against a stand-in DOM.
+# What each file covers is listed once, in README.md under "Tests".
 #
 # There is deliberately no paths filter. The suite reads HTML, CSS, JS, the .py
 # sources, sitemap.xml and every asset a page links to, and a filter that has

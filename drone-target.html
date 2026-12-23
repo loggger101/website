@@ -413,8 +413,8 @@
           operational question is "valid target?", and the three-way decision is fast and easy to render:
         </p>
         <ul class="contact-list" role="list">
-          <li><strong>valid</strong>: green overlay, labelled with a track ID and the coarse-head confidence.</li>
-          <li><strong>invalid_nontarget</strong>: red overlay, signalling a real object that is not the target.</li>
+          <li><strong>valid</strong>: green overlay, labeled with a track ID and the coarse-head confidence.</li>
+          <li><strong>invalid_nontarget</strong>: red overlay, signaling a real object that is not the target.</li>
           <li><strong>invalid_background</strong>: suppressed entirely.</li>
         </ul>
         <p>
@@ -436,9 +436,16 @@
             <source src="assets/projects/drone/overlay_demo.mp4" type="video/mp4" />
             Your browser does not support embedded video. Use the link below to view the demo.
           </video>
+          <img
+            class="project-video__still"
+            src="assets/projects/drone/overlay_demo_poster.jpg"
+            alt="Still from the demo: tanks crossing a dry field, with green labels reading valid and a confidence between 0.85 and 1.00."
+            width="640"
+            height="360"
+          />
           <figcaption>
             Live overlay demo: YOLO segmentation drives per-frame crops and the coarse head marks valid targets in
-            green. These clips predate a label-order fix in the source code: their red overlays, labelled
+            green. These clips predate a label-order fix in the source code: their red overlays, labeled
             invalid_nontarget, are crops the model put in invalid_background, which the corrected script hides.
             Lower-resolution CNN input crops (32×32 in this run) keep the loop close to real time without sacrificing
             detection of small distant targets.
@@ -463,7 +470,7 @@
             borderline crops can flicker between coarse labels across consecutive frames.
           </li>
           <li>
-            <strong>Next directions</strong>: temporal modelling across consecutive frames, backbones pretrained on
+            <strong>Next directions</strong>: temporal modeling across consecutive frames, backbones pretrained on
             aerial imagery, active-learning loops fed by uncertain detections, and lightweight backbones
             (MobileNet-class) for constrained hardware.
           </li>
@@ -472,7 +479,7 @@
       <section class="section" id="links">
         <h2>Links</h2>
         <p class="section-intro">The source code, the training dataset, and the full technical writeup.</p>
-        <p>
+        <p class="link-actions">
           <a class="btn btn-sm" href="https://www.kaggle.com/datasets/loggger/fpv-images" rel="noopener" target="_blank"
             >View on Kaggle</a
           >

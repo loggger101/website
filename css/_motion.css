@@ -40,15 +40,27 @@ html::before {
   pointer-events: none;
   z-index: 4;
 
+  /* First, a shade over the reading column. The layer blends with screen, so
+     black adds nothing: this takes the galaxy down behind text and leaves the
+     gutters alone. Without it the core put links at 1.9:1 on a tablet, against
+     the 4.5:1 they need. The text is at most 900px wide; the shade is full
+     strength a little past that, then fades so it has no edge. */
   background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 640px),
+      rgba(0, 0, 0, 0.6) calc(50% - 450px),
+      rgba(0, 0, 0, 0.6) calc(50% + 450px),
+      transparent calc(50% + 640px)
+    ),
     url("../assets/galaxy.webp"),
     /* Cool wash off the galaxy's blue outer arms */
     radial-gradient(1100px 760px at 76% 26%, rgba(96, 142, 224, 0.09), transparent 66%),
     /* Warm counter-glow from the core, thrown down-left along the disk */
     radial-gradient(900px 640px at 40% 62%, rgba(190, 132, 88, 0.05), transparent 68%);
 
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-size: cover, auto, auto;
+  background-repeat: no-repeat;
+  background-size: auto, cover, auto, auto;
   /* Anchored on the core rather than centred, so the core is what survives
      cover's crop. Only the horizontal half does much work: on a portrait
      viewport cover scales to the height and leaves no vertical slack for the
@@ -56,6 +68,7 @@ html::before {
      with the core's position in galaxy.svg -- the leading translate there
      moves it, and the baked WebP moves with it. */
   background-position:
+    0 0,
     77% 41%,
     0 0,
     0 0;
@@ -309,7 +322,7 @@ body::after {
    drift: 104px of parallax plus 24px of drift on the near layer stays inside
    it, so no edge is ever pulled into view.
 
-   Engines without scroll-driven animations (Firefox, at time of writing) skip
+   Engines without scroll-driven animations (Safari before 26, Firefox before 159) skip
    this block and take the --sky-scroll fallback further down instead. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
