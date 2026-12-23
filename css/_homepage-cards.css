@@ -658,7 +658,7 @@
 .contact-form textarea {
   width: 100%;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--field-border);
   background: rgba(0, 0, 0, 0.3);
   color: rgba(255, 255, 255, 0.92);
   /* Form controls do not inherit type by default: without this the fields fall
@@ -666,12 +666,12 @@
      whenever a field under 16px takes focus. */
   font: inherit;
   padding: 10px 12px;
-  outline: none;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: rgba(var(--accent-rgb), 0.55);
+  outline: var(--focus-outline-fallback);
+  border-color: rgba(var(--accent-rgb), 0.9);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
 }
 
@@ -762,7 +762,7 @@
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.1),
     0 0 18px rgba(var(--accent-rgb), 0.22);
-  outline: none;
+  outline: var(--focus-outline-fallback);
 }
 
 /* Make the top media band feel clickable (it IS an <a>) */

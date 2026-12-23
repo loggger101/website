@@ -67,15 +67,15 @@
   flex: 1;
   min-width: 140px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--field-border);
   background: rgba(0, 0, 0, 0.3);
   color: rgba(255, 255, 255, 0.92);
   padding: 8px 12px;
   font: inherit;
-  outline: none;
 }
 .bj-input:focus {
-  border-color: rgba(var(--bj-accent), 0.55);
+  outline: var(--focus-outline-fallback);
+  border-color: rgba(var(--bj-accent), 0.9);
   box-shadow: 0 0 0 3px rgba(var(--bj-accent), 0.18);
 }
 
@@ -137,7 +137,7 @@
 .source-viewer > summary:focus-visible {
   border-color: rgba(var(--src-accent), 0.55);
   box-shadow: 0 0 0 3px rgba(var(--src-accent), 0.15);
-  outline: none;
+  outline: var(--focus-outline-fallback);
 }
 .source-viewer__body {
   margin-top: 10px;
@@ -192,17 +192,17 @@
 .etc-field select {
   width: 100%;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--field-border);
   background: rgba(0, 0, 0, 0.3);
   color: rgba(255, 255, 255, 0.92);
   padding: 8px 10px;
   font: inherit;
-  outline: none;
 }
 
 .etc-field input:focus,
 .etc-field select:focus {
-  border-color: rgba(var(--etc-accent), 0.55);
+  outline: var(--focus-outline-fallback);
+  border-color: rgba(var(--etc-accent), 0.9);
   box-shadow: 0 0 0 3px rgba(var(--etc-accent), 0.18);
 }
 

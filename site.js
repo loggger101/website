@@ -201,6 +201,44 @@
     });
   }
 
+  // Keep a link readable inside a sideways-scrolling row without yanking the row
+  // about: only scroll once the link has drifted into an end zone, and then only
+  // far enough to seat it clear of one. (Re-centring every time, which is what
+  // the section row used to do, slid it sideways continuously while the reader
+  // was scrolling.)
+  function revealInRow(row, link) {
+    if (row.scrollWidth <= row.clientWidth) return;
+
+    // Comfort margin at each end, matched to the width of the rows' fade ramps
+    // so a link never rests half-dissolved.
+    var EDGE = 40;
+    var box = link.getBoundingClientRect();
+    var left = box.left - row.getBoundingClientRect().left;
+    var right = left + box.width;
+    var target;
+
+    if (left < EDGE) target = row.scrollLeft + left - EDGE;
+    else if (right > row.clientWidth - EDGE)
+      target = row.scrollLeft + right - row.clientWidth + EDGE;
+    else return;
+
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left: Math.max(0, target), behavior: reduce ? "auto" : "smooth" });
+  }
+
+  // Tabbing to a link the row has cut off should bring it into view, but browsers
+  // leave the row alone when a sliver of the link already shows, which on a phone
+  // put the focus ring almost wholly off-screen. :focus-visible keeps this to the
+  // keyboard: scrolling on a press would slide the link out from under the
+  // pointer before the click landed.
+  function setUpRowFocusReveal() {
+    document.querySelectorAll(".site-nav__menu, .section-nav").forEach(function (row) {
+      row.addEventListener("focusin", function (e) {
+        if (e.target.matches(":focus-visible")) revealInRow(row, e.target);
+      });
+    });
+  }
+
   // Project subpages carry a sticky .section-nav pill row. Highlight the pill
   // for whichever section is currently under the reading line, keep that pill
   // inside the (horizontally scrolling) bar, and flag whether the bar is
@@ -221,34 +259,9 @@
     });
     if (items.length < 2) return;
 
-    var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var siteNav = document.querySelector(".site-nav");
     var current = null;
     var queued = false;
-
-    // Comfort margin at each end of the scrolling row, matched to the width of
-    // the bar's fade ramps so a pill never rests half-dissolved.
-    var EDGE = 40;
-
-    // Keep the active pill readable without yanking the row on every section
-    // change: only scroll once the pill has drifted into an end zone, and then
-    // only far enough to seat it clear of one. (Re-centring on every change,
-    // which is what this used to do, slid the row sideways continuously while
-    // the reader was scrolling.)
-    function revealPill(link) {
-      if (nav.scrollWidth <= nav.clientWidth) return;
-
-      var left = link.offsetLeft - nav.scrollLeft;
-      var right = left + link.offsetWidth;
-      var target;
-
-      if (left < EDGE) target = link.offsetLeft - EDGE;
-      else if (right > nav.clientWidth - EDGE)
-        target = link.offsetLeft + link.offsetWidth - nav.clientWidth + EDGE;
-      else return;
-
-      nav.scrollTo({ left: Math.max(0, target), behavior: smooth ? "smooth" : "auto" });
-    }
 
     function refresh() {
       queued = false;
@@ -284,7 +297,7 @@
       // "location" rather than "page": these anchors point within this page.
       active.link.setAttribute("aria-current", "location");
       current = active;
-      revealPill(active.link);
+      revealInRow(nav, active.link);
     }
 
     function schedule() {
@@ -495,6 +508,7 @@
     safeCall(setUpScrollableRegions);
     safeCall(setUpProjectIconVisitedState);
     safeCall(markSubpageVisited);
+    safeCall(setUpRowFocusReveal);
     safeCall(setUpSectionNavSpy);
     safeCall(setUpSkyParallax);
   });
