@@ -58,6 +58,8 @@
 
 .site-title {
   margin: 0;
+  /* As a flex item it would otherwise grow to fit its longest word. */
+  max-width: 100%;
   /* Extra line-height + bottom padding keep glyph descenders (g, y) inside
      the gradient's painted area — background-clip: text clips to the text
      box, so a tight line-height would shear the tails off. */
@@ -113,6 +115,11 @@
 .section h2 {
   font-size: var(--fs-xl);
   margin-bottom: 0.5rem;
+}
+/* The reset zeroes paragraph margins, so consecutive ones would run together.
+   Same gap .section-intro leaves below itself. */
+.section > p + p {
+  margin-top: 0.9rem;
 }
 
 .projects-grid {

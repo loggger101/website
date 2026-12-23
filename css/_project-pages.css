@@ -13,6 +13,9 @@
 .project-page--green {
   --accent-rgb: 30, 158, 150;
 }
+.project-page--rose {
+  --accent-rgb: 244, 114, 182;
+}
 .project-page--amber {
   --accent-rgb: 246, 173, 85;
 }

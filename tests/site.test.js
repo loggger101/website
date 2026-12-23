@@ -1,7 +1,8 @@
-/* tests/site.test.js — site.js run against a stand-in DOM. Covers two things no
+/* tests/site.test.js — site.js run against a stand-in DOM. Covers three things no
    page load shows: the homepage coming back from the browser's back/forward
-   cache, which runs no DOMContentLoaded handler, and keyboard focus landing on
-   a link that has scrolled out of its row.
+   cache, which runs no DOMContentLoaded handler; keyboard focus landing on a
+   link that has scrolled out of its row; and the contact form, which must not be
+   tried against the real endpoint.
 
    Run with: `node --test tests/*.test.js`
    No npm install needed — this uses Node's built-in test runner. */
@@ -113,4 +114,122 @@ test("link rows: tabbing to a cut-off link scrolls it clear of the row's edge", 
 // pointer before the click completed.
 test("link rows: a pointer press does not scroll the row", () => {
   assert.deepEqual(focusInRow(190, false), []);
+});
+
+// The contact form, with fetch() and the clock under the test's control.
+function loadForm({ trap = "" } = {}) {
+  const requests = [];
+  const status = { textContent: "" };
+  const button = {
+    disabled: false,
+    attributes: {},
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    },
+  };
+  let submit;
+  let resets = 0;
+  const form = {
+    querySelector: (selector) =>
+      ({
+        ".form-status": status,
+        'button[type="submit"]': button,
+        '[name="url"]': { value: trap },
+      })[selector],
+    addEventListener: (type, fn) => (submit = fn),
+    reset: () => resets++,
+  };
+  let now = 0;
+  const onDocument = {};
+  const window = {
+    CSS: { supports: () => true },
+    addEventListener() {},
+    clearTimeout() {},
+    setTimeout: () => 1,
+  };
+  const document = {
+    body: { dataset: {} },
+    getElementById: (id) => (id === "contact-form" ? form : null),
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: (type, fn) => (onDocument[type] = fn),
+  };
+  const fetch = (url) =>
+    new Promise((resolve, reject) =>
+      requests.push({ url, reply: (ok) => resolve({ ok }), drop: reject }),
+    );
+  vm.runInNewContext(SOURCE, {
+    window,
+    document,
+    console,
+    fetch,
+    atob,
+    FormData: class {},
+    Date: { now: () => now },
+  });
+  onDocument.DOMContentLoaded();
+  return {
+    requests,
+    status,
+    button,
+    resets: () => resets,
+    wait: (ms) => (now += ms),
+    press: () => submit({ preventDefault() {} }),
+    settle: () => new Promise((resolve) => setImmediate(resolve)),
+  };
+}
+
+test("contact form: a sent message is confirmed and clears the form", async () => {
+  const page = loadForm();
+  page.wait(5000);
+  page.press();
+  assert.equal(page.status.textContent, "Sending…");
+  assert.match(page.requests[0].url, /^https:\/\/formspree\.io\/f\/\w+$/);
+  page.requests[0].reply(true);
+  await page.settle();
+  assert.match(page.status.textContent, /^Sent!/);
+  assert.equal(page.resets(), 1);
+});
+
+test("contact form: a failed send keeps the message, says so, and can be sent again", async () => {
+  for (const fail of [
+    (request) => request.reply(false),
+    (request) => request.drop(new Error("offline")),
+  ]) {
+    const page = loadForm();
+    page.wait(5000);
+    page.press();
+    // Really disabling the button would throw keyboard focus off it.
+    assert.equal(page.button.disabled, false);
+    fail(page.requests[0]);
+    await page.settle();
+    assert.match(page.status.textContent, /^Send failed/);
+    assert.equal(page.resets(), 0);
+    page.press();
+    assert.equal(page.requests.length, 2);
+  }
+});
+
+test("contact form: pressing Send again while sending does not send twice", () => {
+  const page = loadForm();
+  page.wait(5000);
+  page.press();
+  page.press();
+  assert.equal(page.requests.length, 1);
+  assert.equal(page.button.attributes["aria-disabled"], "true");
+});
+
+test("contact form: nothing is sent for a filled trap field or an instant submit", () => {
+  const trapped = loadForm({ trap: "https://spam.example" });
+  trapped.wait(5000);
+  trapped.press();
+  assert.equal(trapped.requests.length, 0);
+
+  const instant = loadForm();
+  instant.wait(500);
+  instant.press();
+  assert.equal(instant.requests.length, 0);
+  instant.wait(5000);
+  instant.press();
+  assert.equal(instant.requests.length, 1);
 });

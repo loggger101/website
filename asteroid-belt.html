@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Asteroid Belt Compositional Gradient | Logan M Edwards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/_base.css" />
+    <link rel="stylesheet" href="css/_motion.css" />
+    <link rel="stylesheet" href="css/_layout.css" />
+    <link rel="stylesheet" href="css/_nav.css" />
+    <link rel="stylesheet" href="css/_homepage-cards.css" />
+    <link rel="stylesheet" href="css/_minis.css" />
+    <link rel="stylesheet" href="css/_project-pages.css" />
+    <link rel="stylesheet" href="css/_print.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" sizes="32x32" type="image/png" href="favicon-32.png" />
+    <link rel="icon" sizes="16x16" type="image/png" href="favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="canonical" href="https://www.loganmedwardsastrophy.com/asteroid-belt.html" />
+    <link rel="preconnect" href="https://gc.zgo.at" crossorigin />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Did the snow line sort the asteroid belt? Correcting 161,659 classified asteroids for bias favors carbon-rich bodies arriving from beyond Jupiter."
+    />
+    <meta property="og:title" content="Asteroid Belt Compositional Gradient | Logan M Edwards" />
+    <meta
+      property="og:description"
+      content="Research paper testing whether the snow line sorted the asteroid belt, using 161,659 classified asteroids corrected for collisional families and brightness bias."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Logan M Edwards" />
+    <meta property="og:url" content="https://www.loganmedwardsastrophy.com/asteroid-belt.html" />
+    <meta property="og:image" content="https://www.loganmedwardsastrophy.com/og-belt.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Star-field card: Asteroid Belt: research paper, 161,659 asteroids, with a rose comet glyph."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Asteroid Belt Compositional Gradient | Logan M Edwards" />
+    <meta
+      name="twitter:description"
+      content="Research paper testing whether the snow line sorted the asteroid belt, using 161,659 classified asteroids corrected for collisional families and brightness bias."
+    />
+    <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/og-belt.jpg" />
+    <meta name="author" content="Logan M Edwards" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://loganmedwardsastrophy.goatcounter.com; font-src 'self'; connect-src 'self' https://formspree.io https://loganmedwardsastrophy.goatcounter.com; form-action https://formspree.io; base-uri 'self'"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "name": "Constraints on the Origin of the Asteroid Belt's Compositional Gradient from Debiased Taxonomic Data",
+        "headline": "Constraints on the Origin of the Asteroid Belt's Compositional Gradient from Debiased Taxonomic Data",
+        "description": "Tests whether the main asteroid belt changes sharply from S-types to C-types at the nebular snow line, using 161,659 asteroids with a published taxonomy, corrected for collisional families and brightness bias. The results favor implantation of carbonaceous bodies from beyond Jupiter.",
+        "author": { "@type": "Person", "name": "Logan M Edwards", "url": "https://www.loganmedwardsastrophy.com/" },
+        "url": "https://www.loganmedwardsastrophy.com/asteroid-belt.html",
+        "sameAs": "https://github.com/loggger101/asteroid-belt-gradient",
+        "image": "https://www.loganmedwardsastrophy.com/og-belt.jpg",
+        "keywords": [
+          "asteroid belt",
+          "planet formation",
+          "snow line",
+          "asteroid taxonomy",
+          "collisional families",
+          "Python"
+        ]
+      }
+    </script>
+    <script
+      async
+      crossorigin="anonymous"
+      data-goatcounter="https://loganmedwardsastrophy.goatcounter.com/count"
+      integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+      src="https://gc.zgo.at/count.v5.js"
+    ></script>
+    <script defer src="site.js"></script>
+  </head>
+  <body data-mark-visited="asteroid-belt" class="project-page project-page--rose">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Primary">
+      <div class="container site-nav__inner">
+        <a class="site-nav__brand" href="index.html#top">Logan M Edwards</a>
+        <ul class="site-nav__menu" role="list">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#coursework">Coursework</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <header class="site-header" id="top">
+      <div class="container header-content">
+        <h1 class="site-title">Asteroid Belt Compositional Gradient</h1>
+        <p class="site-tagline">Project page • Logan M Edwards</p>
+        <p class="header-back"><a class="btn btn-sm btn-ghost" href="index.html">← Back</a></p>
+      </div>
+    </header>
+    <main class="container" id="main">
+      <nav class="section-nav" aria-label="Sections on this page">
+        <a href="#summary">Summary</a>
+        <a href="#question">Question</a>
+        <a href="#sample">Sample</a>
+        <a href="#corrections">Corrections</a>
+        <a href="#results">Results</a>
+        <a href="#meaning">Interpretation</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#links">Links</a>
+      </nav>
+      <aside class="tl-dr" id="summary" aria-label="Project summary at a glance">
+        <p class="tl-dr__label">At a glance</p>
+        <ul class="metrics-grid metrics-grid--compact" role="list">
+          <li class="metric">
+            <span class="metric__value">161,659</span>
+            <span class="metric__label">Classified asteroids</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">2.84 au</span>
+            <span class="metric__label">S/C crossover, uncorrected</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">2.41–2.47 au</span>
+            <span class="metric__label">S/C crossover, corrected</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">1.4–1.5 au</span>
+            <span class="metric__label">Width of the transition</span>
+          </li>
+        </ul>
+        <p class="tl-dr__line">
+          A single-author research paper on why the inner asteroid belt is mostly rocky and the outer belt mostly
+          carbon-rich. The uncorrected data put the change close to the solar system's snow line. After correcting for
+          collisional families and brightness bias, the change sits closer to the Sun and is spread over more than the
+          width of the belt, which favors carbon-rich asteroids having arrived from beyond Jupiter.
+        </p>
+      </aside>
+      <section class="section" id="question">
+        <h2>Question</h2>
+        <p class="section-intro">
+          The full title is
+          <cite
+            >Constraints on the Origin of the Asteroid Belt's Compositional Gradient from Debiased Taxonomic Data</cite
+          >
+          (2026). If asteroids formed where they are now, the main belt should change sharply from dry S-types to
+          hydrated C-types at the snow line, the distance from the young Sun where water ice could condense, near 2.7
+          au. The paper tests that prediction.
+        </p>
+      </section>
+      <section class="section" id="sample">
+        <h2>Sample</h2>
+        <p class="section-intro">
+          The data are one frozen release of my <a href="asteroid-catalog.html">Asteroid Catalog</a>, which has a
+          spectral type for almost every main-belt body. Those labels come from three routes, and only published
+          taxonomy can test the question.
+        </p>
+        <div class="results-tableWrap" data-region-label="Main-belt labels by source, scrollable table">
+          <table class="results-table">
+            <caption>
+              Main-belt labels by source
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Label comes from</th>
+                <th scope="col">Asteroids</th>
+                <th scope="col">Used</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Published taxonomy, mostly SkyMapper and SDSS colors</td>
+                <td>161,659</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>A measured albedo</td>
+                <td>80,359</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>An albedo assumed from distance</td>
+                <td>1,201,743</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="project-figure">
+          <img
+            class="project-figure__img"
+            src="assets/projects/belt/assumed_labels.webp"
+            alt="Line chart of the C-type fraction against distance from the Sun. Labels assumed from distance jump from 0 to 1 at 2.5 au. Published taxonomy rises gradually from about 0.2 at 2.1 au to about 0.8 at 3.2 au."
+            width="993"
+            height="690"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Labels assumed from distance (orange) return the step they were built from. They are 83% of the main belt,
+            so using them would have produced the gradient by construction. Dotted lines mark orbital resonances with
+            Jupiter.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="section" id="corrections">
+        <h2>Corrections</h2>
+        <p class="section-intro">Two effects distort a raw count of S-types and C-types.</p>
+        <ul class="contact-list" role="list">
+          <li>
+            <strong>Collisional families.</strong> When a large asteroid is broken up, its fragments share its type and
+            can outnumber everything around them. Each family is collapsed to a single body with its most common class,
+            so every disrupted parent counts once.
+          </li>
+          <li>
+            <strong>Brightness bias.</strong> C-types are dark, so a sample limited by brightness favors S-types. I
+            limited the samples by diameter instead, in two ways that rest on different assumptions: every body at least
+            53 km across, a size range where at least 95% are classified, and every classified body at least 10 km
+            across, weighted by the inverse of how complete the classification is at its brightness.
+          </li>
+          <li>
+            <strong>A check without taxonomy.</strong> Measured albedos do not depend on the spectral labels, and they
+            show the same gradient.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="results">
+        <h2>Results</h2>
+        <p class="section-intro">
+          Both corrected samples give a higher carbon-rich share than the raw count in every zone, by 0.14 to 0.37. Each
+          value is C/(S+C), the share of C-types among S-types and C-types; the two corrected samples are named by their
+          minimum diameter.
+        </p>
+        <div class="results-tableWrap" data-region-label="Carbon-rich fraction by zone, scrollable table">
+          <table class="results-table">
+            <caption>
+              C-type share by zone
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Zone</th>
+                <th scope="col">au</th>
+                <th scope="col">Raw</th>
+                <th scope="col">≥ 10 km</th>
+                <th scope="col">≥ 53 km</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inner</td>
+                <td>2.1–2.5</td>
+                <td>0.25</td>
+                <td>0.53</td>
+                <td>0.39</td>
+              </tr>
+              <tr>
+                <td>Middle</td>
+                <td>2.5–2.82</td>
+                <td>0.35</td>
+                <td>0.63</td>
+                <td>0.69</td>
+              </tr>
+              <tr>
+                <td>Pristine</td>
+                <td>2.82–2.96</td>
+                <td>0.40</td>
+                <td>0.77</td>
+                <td>0.70</td>
+              </tr>
+              <tr>
+                <td>Outer</td>
+                <td>2.96–3.3</td>
+                <td>0.70</td>
+                <td>0.90</td>
+                <td>0.89</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="project-figure">
+          <img
+            class="project-figure__img"
+            src="assets/projects/belt/crossover_fits.webp"
+            alt="Fitted probability that an asteroid is a C-type against distance from the Sun. The raw curve crosses 0.5 at 2.84 au, outside the snow line at 2.67 au. Three corrected curves lie close together and cross 0.5 between 2.41 and 2.47 au, inside the snow line."
+            width="993"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Logistic fits to the raw sample and three corrected ones, with each crossover and its 16–84% interval below.
+            "Background" leaves family members out altogether, and gives the 2.41 au end of the range.
+          </figcaption>
+        </figure>
+        <ul class="contact-list" role="list">
+          <li>
+            <strong>Size matters in the inner belt.</strong> Bodies over 100 km there are mostly S-type, but between
+            about 10 and 100 km roughly half are carbon-rich.
+          </li>
+          <li>
+            <strong>The orbits look alike.</strong> S-types and C-types show no significant difference in orbital
+            eccentricity or inclination in any zone, apart from one outer-belt inclination difference that is no longer
+            significant once likely family members are removed.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="meaning">
+        <h2>Interpretation</h2>
+        <p class="section-intro">
+          A fixed snow line would make a sharp change, so the width of the transition rules it out. A snow line that
+          moved inward could broaden the change, but it could not give inner-disk material the isotopic signature that
+          C-types are thought to carry. The results favor carbon-rich bodies having been implanted from beyond Jupiter.
+          They cannot say which way it happened: the Grand Tack, an initially empty belt, and models that deplete the
+          belt without a migrating Jupiter all remain possible.
+        </p>
+      </section>
+      <section class="section" id="limitations">
+        <h2>Limitations</h2>
+        <ul class="contact-list" role="list">
+          <li>
+            <strong>Most classes come from colors.</strong> Survey colors are coarser than spectra, so the analysis
+            stays at the level of broad groups.
+          </li>
+          <li>
+            <strong>Few large bodies in two zones.</strong> Only 38 S-types and C-types in the inner belt and 30 in the
+            pristine zone pass the 53 km limit, so those two shares are uncertain by about 0.08 either way.
+          </li>
+          <li>
+            <strong>Many diameters are estimates.</strong> 62% of the classified bodies are sized from brightness and an
+            albedo typical of their class, which blurs the size limits.
+          </li>
+          <li>
+            <strong>Family lists are incomplete.</strong> Very old families have spread too far to identify, and their
+            fragments count here as separate bodies.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="reproduce">
+        <h2>Reproduce it</h2>
+        <p class="section-intro">
+          The analysis is a Python package. One command downloads its two public inputs, the catalog release and the
+          Nesvorný family catalog from NASA's Planetary Data System, and checks their checksums. A second rebuilds every
+          figure and every number the paper takes from the data in about a minute and a half. The tests compare the
+          paper's tables and text with those results, and they run on Linux and Windows for every change.
+        </p>
+      </section>
+      <section class="section" id="links">
+        <h2>Links</h2>
+        <p class="section-intro">
+          The code, the results and the paper's LaTeX source are public. Figures on this page are from release
+          <code>v2.6.7</code>, which reads catalog release <code>data-2026-09-29c</code>.
+        </p>
+        <p>
+          <a
+            class="btn btn-sm"
+            href="https://github.com/loggger101/asteroid-belt-gradient"
+            rel="noopener"
+            target="_blank"
+            >View on GitHub</a
+          >
+          <a
+            class="btn btn-sm btn-ghost"
+            href="https://github.com/loggger101/asteroid-belt-gradient/tree/main/paper"
+            rel="noopener"
+            target="_blank"
+            >Paper source (LaTeX)</a
+          >
+          <a
+            class="btn btn-sm btn-ghost"
+            href="https://github.com/loggger101/asteroid-belt-gradient/blob/main/results/summary.json"
+            rel="noopener"
+            target="_blank"
+            >Results file (JSON)</a
+          >
+        </p>
+      </section>
+      <nav class="next-project" aria-label="Next project">
+        <a class="next-project__card" href="aspire-cures.html">
+          <span class="next-project__label">Next project</span>
+          <span class="next-project__title">AspireCURES Website →</span>
+        </a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <nav aria-label="Site navigation" class="footer-nav">
+          <a href="index.html#about">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#resume">Resume</a>
+          <a href="index.html#coursework">Coursework</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="#top">Top</a>
+        </nav>
+        <p class="footer-copy">© Logan M Edwards</p>
+      </div>
+    </footer>
+  </body>
+</html>

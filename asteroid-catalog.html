@@ -23,7 +23,7 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="A merged, provenance-tagged catalog of about 1.6 million known asteroids: JPL SBDB, SsODNet, NEOWISE, AKARI, MP3C and Gaia cross-matched body by body, held to physical limits, and published as frozen releases."
+      content="A merged, provenance-tagged catalog of about 1.6 million known asteroids, cross-matched body by body from six public sources and published as frozen releases."
     />
     <meta property="og:title" content="Asteroid Catalog Project | Logan M Edwards" />
     <meta
@@ -138,7 +138,8 @@
           population statistics or target selection, so I split it out as its own Python package. Each build is
           published as a frozen release: a gzipped CSV and a Parquet file of the same rows, plus a manifest with
           checksums. A result can name the exact release it used, which matters because JPL adds bodies every day and no
-          two live builds are the same length. My asteroid-belt paper analysis runs on one of these releases.
+          two live builds are the same length. My <a href="asteroid-belt.html">asteroid belt paper</a> runs on one of
+          these releases.
         </p>
       </section>
       <section class="section" id="pipeline">

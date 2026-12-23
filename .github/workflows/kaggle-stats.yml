@@ -17,6 +17,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       # Set these in your repo:
       # Settings → Secrets and variables → Actions → New repository secret
