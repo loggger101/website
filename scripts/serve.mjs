@@ -113,7 +113,7 @@ const server = createServer(async (req, res) => {
 
 server.on("error", (err) => {
   if (err.code === "EADDRINUSE") {
-    console.error(`Port ${PORT} is already in use. Try: node scripts/serve.mjs --port 8001`);
+    console.error(`Port ${PORT} is already in use. Try: node scripts/serve.mjs --port ${PORT + 1}`);
     process.exit(1);
   }
   throw err;

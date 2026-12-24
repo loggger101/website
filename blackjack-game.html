@@ -55,10 +55,12 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Simple Blackjack Game",
         "description": "Playable in-browser blackjack mini-project with the original Python source available for download. Button-driven hit/stand, double-down, insurance, and a 3:2 natural blackjack payout against a virtual dealer.",
         "applicationCategory": "GameApplication",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
         "operatingSystem": "Cross-platform",
         "author": { "@type": "Person", "name": "Logan M Edwards", "url": "https://www.loganmedwardsastrophy.com/" },
         "url": "https://www.loganmedwardsastrophy.com/blackjack-game.html",
@@ -104,7 +106,7 @@
         <a href="#highlights">Highlights</a>
         <a href="#source">Source</a>
       </nav>
-      <aside class="tl-dr" id="summary" aria-label="Project summary at a glance">
+      <section class="tl-dr" id="summary" aria-label="Project summary at a glance">
         <p class="tl-dr__label">At a glance</p>
         <ul class="metrics-grid metrics-grid--compact" role="list">
           <li class="metric">
@@ -124,7 +126,7 @@
           Browser blackjack against a virtual dealer with hit, stand, double-down, and insurance. Original Colab Python
           kept verbatim below.
         </p>
-      </aside>
+      </section>
       <section class="section" id="overview">
         <h2>Overview</h2>
         <p class="section-intro">
@@ -157,7 +159,7 @@
       <section class="section" id="highlights">
         <h2>Key highlights</h2>
         <p class="section-intro">Features and learning objectives explored in this project.</p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>Uses Python lists and dictionaries to model a standard 52-card deck.</li>
           <li>
             Plays in the browser with button-driven hit, stand, double-down, and insurance flows; the original Python

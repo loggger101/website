@@ -110,7 +110,7 @@
         <a href="#limitations">Limitations</a>
         <a href="#links">Links</a>
       </nav>
-      <aside class="tl-dr" id="summary" aria-label="Project summary at a glance">
+      <section class="tl-dr" id="summary" aria-label="Project summary at a glance">
         <p class="tl-dr__label">At a glance</p>
         <ul class="metrics-grid metrics-grid--compact" role="list">
           <li class="metric">
@@ -134,7 +134,7 @@
           YOLO segmentation front-end + multi-output CNN classifier for aerial target ID. Full methodology, error
           analysis, and live demo below.
         </p>
-      </aside>
+      </section>
       <section class="section" id="overview">
         <h2>Overview</h2>
         <p class="section-intro">
@@ -152,7 +152,7 @@
       <section class="section" id="pipeline">
         <h2>Pipeline</h2>
         <p class="section-intro">Three modular stages, each independently upgradable.</p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>
             <strong>Dataset builder</strong>: pulls images from multiple KaggleHub sources, reorganizes them into a
             single <code>images/</code> directory and a unified <code>metadata.csv</code>, hash-dedupes, and aliases
@@ -192,7 +192,7 @@
           shrinking spatial resolution. The final feature map is flattened into a 256-unit dense layer with dropout,
           which feeds both heads:
         </p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li><strong>Fine head</strong>: an 11-way softmax over the canonical fine classes.</li>
           <li>
             <strong>Coarse head</strong>: a three-way softmax over the validity categories, read from the same shared
@@ -381,7 +381,7 @@
       <section class="section" id="errors">
         <h2>Error analysis</h2>
         <p class="section-intro">Confusion matrices and qualitative review highlight three recurring failure modes.</p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>
             <strong>Borderline crops</strong>: segmentation masks that mix target and background pixels. When background
             dominates the crop, the classifier defaults to an invalid label even when part of a target is visible.
@@ -412,7 +412,7 @@
           size, and normalized identically to training. Only the coarse head is consulted in the live overlay: the
           operational question is "valid target?", and the three-way decision is fast and easy to render:
         </p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li><strong>valid</strong>: green overlay, labeled with a track ID and the coarse-head confidence.</li>
           <li><strong>invalid_nontarget</strong>: red overlay, signaling a real object that is not the target.</li>
           <li><strong>invalid_background</strong>: suppressed entirely.</li>
@@ -459,7 +459,7 @@
       </section>
       <section class="section" id="limitations">
         <h2>Limitations &amp; future work</h2>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>
             <strong>Data coverage</strong>: performance is bounded by the diversity of the unified training set. Drone
             altitude, camera angle, lighting, and environmental context all affect generalization.

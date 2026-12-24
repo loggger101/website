@@ -93,6 +93,21 @@ test("ortega: short exposures keep two significant figures instead of showing 0 
   assert.equal(formatSeconds(810.51), "811 s");
 });
 
+// A German browser wrote 2,044 seconds as "2.044 s", which on an English page,
+// beside "0.45 s", reads as two seconds.
+test("ortega: numbers are written the English way in every country", () => {
+  const original = Number.prototype.toLocaleString;
+  Number.prototype.toLocaleString = function (locale = "de-DE", options) {
+    return original.call(this, locale, options);
+  };
+  try {
+    assert.equal((2044).toLocaleString(), "2.044", "the stand-in is not German");
+    assert.equal(formatSeconds(2044.4), "2,044 s");
+  } finally {
+    Number.prototype.toLocaleString = original;
+  }
+});
+
 test("ortega: durations and short times change unit at the right second", () => {
   assert.equal(formatDuration(59), "59 sec");
   assert.equal(formatDuration(60), "1 min 0 sec");
@@ -202,7 +217,8 @@ function openCalculator(values) {
     for (const [name, value] of Object.entries(restored)) elements[name].value = value;
     listeners.pageshow?.();
   };
-  return { shown, writes, type, comeBackWith };
+  const pressEnter = (event) => listeners.submit(event);
+  return { shown, writes, type, comeBackWith, pressEnter };
 }
 
 test("ortega page: the default result is filled in on load, and typing updates it", () => {
@@ -228,6 +244,12 @@ test("ortega page: coming back shows the answer for the values the browser kept"
   assert.notDeepEqual(shown, typed);
   comeBackWith({ mag: "12", filter: "B" });
   assert.deepEqual(shown, typed);
+});
+
+test("ortega page: Enter in a box does not load the page again and lose what was typed", () => {
+  let stayed = false;
+  openCalculator().pressEnter({ preventDefault: () => (stayed = true) });
+  assert.ok(stayed);
 });
 
 // The answer is a live region: writing the same text again can be read out again.

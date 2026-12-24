@@ -119,7 +119,7 @@
         <a href="#limitations">Limitations</a>
         <a href="#links">Links</a>
       </nav>
-      <aside class="tl-dr" id="summary" aria-label="Project summary at a glance">
+      <section class="tl-dr" id="summary" aria-label="Project summary at a glance">
         <p class="tl-dr__label">At a glance</p>
         <ul class="metrics-grid metrics-grid--compact" role="list">
           <li class="metric">
@@ -143,7 +143,7 @@
           Multi-task CNN over Pan-STARRS RGB cutouts for spectral letter (B/A/F/G/K/M) and subclass digit. Full
           pipeline, results, and error analysis below.
         </p>
-      </aside>
+      </section>
       <section class="section" id="overview">
         <h2>Overview</h2>
         <p class="section-intro">
@@ -161,7 +161,7 @@
       <section class="section" id="pipeline">
         <h2>Pipeline</h2>
         <p class="section-intro">Three independent stages: catalog ingestion, image builder, and classifier.</p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>
             <strong>Catalog ingestion</strong>: programmatic queries against Gaia DR3, HIPPARCOS, PS1, and WISE assemble
             a unified metadata table (coordinates, magnitudes, colors, effective-temperature hints, spectral types where
@@ -265,7 +265,7 @@
           unseen-star check under Results measures how far the headline holds.
         </p>
         <h3 class="subsection-title">Quality gates</h3>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>Minimum peak intensity and peak-to-background ratio.</li>
           <li>Maximum centroid offset from frame center.</li>
           <li>Maximum fraction of saturated pixels.</li>
@@ -279,7 +279,7 @@
           Four <em>Conv → BatchNorm → ReLU</em> blocks (32 → 64 → 128 → 256 channels) feed global average pooling and a
           shared dense layer. Three softmax heads sit on top:
         </p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li><strong>Letter head</strong>: softmax over the present spectral letters.</li>
           <li>
             <strong>Combined head</strong>: softmax over <code>letter × 10 + subclass</code>, letting the model learn
@@ -390,7 +390,7 @@
           Confusion concentrates at decision boundaries that are physically adjacent: the model is learning a smooth
           temperature sequence rather than memorizing class identities.
         </p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>
             <strong>Letter confusion</strong> is dominated by A/F, F/G, and G/K pairs, neighboring colors in the H–R
             diagram.
@@ -431,7 +431,7 @@
       </section>
       <section class="section" id="limitations">
         <h2>Limitations &amp; future work</h2>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>
             <strong>RGB-only inputs</strong>: spectral subclass boundaries are intrinsically fuzzy in three-band
             photometry and are confused further by interstellar reddening.

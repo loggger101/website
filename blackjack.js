@@ -1,7 +1,7 @@
 /* blackjack.js — port of blackjack.py to vanilla JS for the mini-project page.
-   Preserves the original's flow exactly: same dealer-on-hit quirk, same
-   snarky strings, same insurance / double-down / natural-blackjack rules,
-   same bet-validation gauntlet.
+   Plays exactly as the original does: same dealer-on-hit quirk, same insurance
+   / double-down / natural-blackjack rules, same bet-validation gauntlet, and
+   the same snarky lines, four of them with the spelling corrected.
 
    The pure card model (makeDeck, shuffle, handTotal, fmtHand) is also
    exported via module.exports when loaded under Node so
@@ -108,7 +108,6 @@
     playerHand: [],
     dealerHand: [],
     insurance: 0,
-    phase: "welcome",
   };
 
   // ---------------------------------------------------------------
@@ -119,7 +118,6 @@
     div.className = "bj-line";
     div.textContent = text;
     logEl.appendChild(div);
-    logEl.scrollTop = logEl.scrollHeight;
   }
 
   function divider() {
@@ -127,8 +125,20 @@
     div.className = "bj-divider";
     div.setAttribute("aria-hidden", "true");
     logEl.appendChild(div);
-    logEl.scrollTop = logEl.scrollHeight;
   }
+
+  // Keep the newest line in view. Watching the log, rather than scrolling as each
+  // line is added, also covers a page translator, which rewrites lines afterwards
+  // and makes them longer.
+  new MutationObserver(function () {
+    logEl.scrollTop = logEl.scrollHeight;
+  }).observe(logEl, { childList: true, characterData: true, subtree: true });
+
+  // Every press moves focus to the next button, so Enter held down would press that
+  // too, and play on until the game was over.
+  controlsEl.addEventListener("keydown", function (e) {
+    if (e.repeat && e.key === "Enter") e.preventDefault();
+  });
 
   function setStatus(text) {
     statusEl.textContent = text || "";
@@ -197,7 +207,6 @@
   // On page load nobody has asked for the game yet, and focusing it scrolled
   // phones straight past the introduction.
   function showWelcome(firstLoad) {
-    state.phase = "welcome";
     logEl.innerHTML = "";
     refreshStatus();
     appendLine("Welcome to the Casino!");
@@ -211,7 +220,7 @@
       function () {
         // Matches the Python: the elif is logically always true, so the
         // game proceeds either way after this snark.
-        appendLine("We Dont Need Your Permission");
+        appendLine("We Don't Need Your Permission");
         divider();
         startBetting();
       },
@@ -224,7 +233,6 @@
       showGameOver();
       return;
     }
-    state.phase = "betting";
     state.bet = 0;
     state.deck = shuffle(makeDeck());
     state.playerHand = [];
@@ -264,7 +272,7 @@
   }
 
   function handleNegativeBet(amount) {
-    appendLine("We've got a Theif!!!");
+    appendLine("We've got a Thief!!!");
     var outcome = Math.floor(Math.random() * 2);
     if (outcome === 0) {
       state.cash += amount;
@@ -288,7 +296,7 @@
         startBetting();
       },
       function () {
-        appendLine("Then go leach off of someone else you freeloader!");
+        appendLine("Then go leech off of someone else you freeloader!");
         showGameOver();
       },
     );
@@ -313,7 +321,6 @@
   }
 
   function offerInsurance() {
-    state.phase = "insurance";
     appendLine("Dealer has an Ace!");
     appendLine("Would you like Insurance?");
     makeYesNo(
@@ -338,7 +345,6 @@
   function offerDoubleDown() {
     // Original: only offered when no insurance AND cash >= bet*2.
     if (state.cash >= state.bet * 2 && state.insurance === 0) {
-      state.phase = "doubledown";
       appendLine("Would you like to double down?");
       makeYesNo(
         function () {
@@ -358,7 +364,6 @@
   }
 
   function askHitStand() {
-    state.phase = "playerTurn";
     appendLine("Would you like to hit or stand?");
     clearControls();
     var hit = makeButton("Hit", onHit);
@@ -424,7 +429,6 @@
   }
 
   function resolveRound() {
-    state.phase = "resolving";
     clearControls();
     var pNum = handTotal(state.playerHand);
     var dNum = handTotal(state.dealerHand);
@@ -451,7 +455,7 @@
     } else if ((dNum > pNum && !dealerBust) || (playerBust && !dealerBust)) {
       if (state.insurance === 1) {
         appendLine("Dealer Wins!");
-        appendLine("But you have insurace so you dont have to worry about it");
+        appendLine("But you have insurance so you don't have to worry about it");
       } else {
         appendLine("Dealer Wins!");
         state.cash -= state.bet;
@@ -485,7 +489,6 @@
   }
 
   function showGameOver() {
-    state.phase = "gameover";
     clearControls();
     var btn = makeButton("Start over", function () {
       state.cash = 1000;

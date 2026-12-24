@@ -81,12 +81,13 @@
   var YEAR = 365 * 86400;
 
   // Whole seconds match the Python, but they turn every bright star into "0 s".
-  // Short exposures keep two significant figures instead.
+  // Short exposures keep two significant figures instead. Always "en": left to the
+  // browser, a German one writes 2,044 as "2.044", which reads as two seconds.
   function formatSeconds(s) {
     if (s > YEAR) return "Over a year";
     if (s < 0.001) return "< 0.001 s";
     if (s < 10) return Number(s.toPrecision(2)) + " s";
-    return Math.round(s).toLocaleString() + " s";
+    return Math.round(s).toLocaleString("en") + " s";
   }
 
   // Expose pure logic for Node tests. Browser builds skip this and continue

@@ -100,15 +100,11 @@
   --accent-rgb: 163, 230, 53;
 }
 
-/* Hidden honeypot field on the contact form (visually offscreen,
-   skipped by AT, never reachable via Tab). Formspree drops any
-   submission where this field is filled in. */
+/* The contact form's two trap fields, which only a bot should fill. Not displayed,
+   rather than moved off the screen: Chrome's autofill reached them there, put the
+   sender's email in both and left the real Email box empty. */
 .honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
+  display: none;
 }
 
 /* Browsers' default grey is 4.1:1 on the dark fields, under the 4.5:1 AA floor. */

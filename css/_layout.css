@@ -69,7 +69,9 @@
      the gradient's painted area — background-clip: text clips to the text
      box, so a tight line-height would shear the tails off. */
   padding-bottom: 0.16em;
-  font-size: clamp(2.15rem, 5.5vw, 2.9rem);
+  /* The vw in the minimum only counts with the browser's text size turned up on a
+     phone, where 2.15rem alone splits long words: "Catalogu / ing". */
+  font-size: clamp(min(2.15rem, 10.75vw), 5.5vw, 2.9rem);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -165,12 +167,19 @@
 .btn:active {
   transform: translateY(1px) scale(0.99);
 }
+/* High contrast drops the background, which is all a solid button has: Send was
+   bare text there. Ghost buttons have a border already. */
+@media (forced-colors: active) {
+  .btn {
+    border: 1px solid;
+  }
+}
 
-.contact-list {
+.plain-list {
   list-style: none;
   margin-top: 0.5rem;
 }
-.contact-list li {
+.plain-list li {
   margin-bottom: 0.3rem;
 }
 

@@ -271,6 +271,13 @@
   border-color: rgba(var(--accent-rgb, 99, 179, 237), 0.5);
   color: #fff;
 }
+/* High contrast drops that tint, but keeps a system color. */
+@media (forced-colors: active) {
+  .section-nav a.is-current {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
 
 /* Smooth-scroll for in-page anchors, with reduced-motion guard. */
 @media (prefers-reduced-motion: no-preference) {

@@ -388,10 +388,10 @@ body::after {
 /* =========================================================
    SCROLL PARALLAX FALLBACK (no scroll-driven animations)
    =========================================================
-   Firefox has no animation-timeline yet, so the block above never applies
-   there and the sky would go back to being a static wallpaper. Here the same
-   offsets are driven by --sky-scroll, a 0..1 progress value that site.js
-   writes on <html> from a passive scroll listener.
+   Safari before 26 and Firefox before 159 have no animation-timeline, so the
+   block above never applies there and the sky would go back to being a static
+   wallpaper. Here the same offsets are driven by --sky-scroll, a 0..1 progress
+   value that site.js writes on <html> from a passive scroll listener.
 
    Registering the property matters for more than tidiness. It gives a real
    initial value, so the calc() below stays valid — and therefore the layers

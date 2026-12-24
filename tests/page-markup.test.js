@@ -187,6 +187,17 @@ test("every page's search data is valid and describes its own page", () => {
     assert.ok(names.includes(data.name), `${page}: "${data.name}" is not the name of this page`);
     assert.equal(data.headline ?? data.name, data.name, `${page}: headline`);
     if (page !== "index.html") assert.equal(data.image, metaOf(page)["og:image"], page);
+    // schema.org gives each of these to one type only.
+    const only = {
+      browserRequirements: "WebApplication",
+      codeRepository: "SoftwareSourceCode",
+      programmingLanguage: "SoftwareSourceCode",
+    };
+    for (const [key, type] of Object.entries(only)) {
+      if (key in data) assert.equal(data["@type"], type, `${page}: ${key}`);
+    }
+    const runsHere = /<script defer src="(?!site\.js)[^"]+\.js"/.test(html[page]);
+    assert.equal(data["@type"] === "WebApplication", runsHere, `${page}: "${data["@type"]}"`);
     // Two pages with one of these in common: a copy that was not finished.
     for (const key of ["name", "description", "sameAs", "codeRepository", "keywords"]) {
       if (!data[key]) continue;
@@ -230,7 +241,7 @@ test("a share card gives the same figures as its page", () => {
   for (const [, file, subtitle] of cards) {
     if (file === "og.jpg") continue;
     const page = indexable.find((name) => metaOf(name)["og:image"] === SITE + file);
-    const glance = /<aside class="tl-dr"[\s\S]*?<\/aside>/.exec(html[page])[0];
+    const glance = /<section class="tl-dr"[\s\S]*?<\/section>/.exec(html[page])[0];
     const values = [...glance.matchAll(/metric__value">([^<]*)/g)].map((m) => m[1].trim());
     // Not the 1 of "top-1".
     for (const figure of subtitle.match(/(?<![\w{-])\d[\d,.]*[%k]?/g)) {
@@ -280,7 +291,7 @@ test("the section row lists every section, in page order", () => {
     const main = html[page].slice(html[page].indexOf("<main"));
     const row = /<nav class="section-nav"[\s\S]*?<\/nav>/.exec(main);
     assert.ok(row, `${page} has no section row`);
-    const parts = [...main.matchAll(/<(?:aside|section)\b[^>]*\sid="([^"]+)"/g)];
+    const parts = [...main.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)];
     assert.deepEqual(
       linksIn(row[0]).map((link) => link[1]),
       parts.map((part) => `#${part[1]}`),
@@ -298,8 +309,31 @@ test("every table names itself and its columns to a screen reader", () => {
       wraps.every((wrap) => wrap["data-region-label"]),
       `${page} has a table with no name`,
     );
+    // The box's name is only read out while the table overflows. The rest of the
+    // time the caption is the only one there is.
+    for (const [table] of html[page].matchAll(/<table\b[\s\S]*?<\/table>/g)) {
+      assert.match(table, /^<table[^>]*>\s*<caption>\s*\w/, `${page} has a table with no caption`);
+    }
     for (const cell of tags(html[page], "th")) {
       assert.match(cell.scope ?? "", /^(col|row)$/, `${page} has a <th> with no scope`);
+    }
+  }
+});
+
+// Firefox's reader view drops a box whose class or id has one of these words in
+// it as page furniture. Every list here was once a "contact-list", and it showed
+// "Limitations" with nothing under it. An <aside> goes too, whatever it is called.
+test("a reader view keeps what a project page says", () => {
+  const furniture =
+    /-ad-|banner|breadcrumbs|combx|comment|community|contact|disqus|extra|foot|gdpr|header|hidden|legends|masthead|media|menu|meta|outbrain|pager|pagination|popup|promo|related|remark|replies|rss|scroll|share|shopping|shoutbox|sidebar|skyscraper|social|sponsor|supplemental|tags|widget/i;
+  for (const page of projects) {
+    const main = /<main\b[\s\S]*<\/main>/.exec(html[page])[0];
+    assert.doesNotMatch(main, /<aside\b/, `${page}: <aside> would be dropped`);
+    for (const name of ["section", "div", "ul", "ol", "li", "p", "figure", "table"]) {
+      for (const tag of tags(main, name)) {
+        const names = `${tag.class ?? ""} ${tag.id ?? ""}`;
+        assert.doesNotMatch(names, furniture, `${page}: <${name}> would be dropped`);
+      }
     }
   }
 });
@@ -326,6 +360,49 @@ test("a project goes by one name wherever it is linked", () => {
   const main = html["index.html"].split('<ul class="mini-projects-grid"')[0];
   for (const page of projects.filter((page) => main.includes(`href="${page}"`))) {
     assert.equal(listed.get(`/${page}`), headingOf(page), `404.html should list ${page}`);
+  }
+});
+
+// Moved off the screen, the trap fields still looked like fields to Chrome's
+// autofill, which put the sender's email in them. It skips what is not displayed.
+test("autofill cannot reach the contact form's trap fields", () => {
+  const form = /<form id="contact-form"[\s\S]*?<\/form>/.exec(html["index.html"])[0];
+  const unlabelled = tags(form.replace(/<label[\s\S]*?<\/label>/g, ""), "input");
+  assert.equal(unlabelled.length, 2);
+  for (const field of unlabelled) assert.equal(field.class, "honeypot", field.name);
+  const [, rule] = /^\.honeypot \{([^}]*)\}/m.exec(read("css/_base.css"));
+  assert.match(rule, /display: none;/, ".honeypot can be filled in by a browser");
+});
+
+// A copied page's words get rewritten. An address behind a button does not show,
+// and an old chart still loads.
+test("a project's buttons, homepage card and charts are its own", () => {
+  const reposIn = (links) =>
+    links
+      .map((a) =>
+        /^https:\/\/(?:github\.com|www\.kaggle\.com\/datasets)\/\w+\/[\w.-]+/.exec(a.href),
+      )
+      .filter(Boolean)
+      .map(([repo]) => repo);
+  const cards = html["index.html"].match(
+    /<li class="(?:mini-)?project-card\b[\s\S]*?\n {10}<\/li>/g,
+  );
+  assert.equal(cards.length, projects.length);
+
+  const owner = new Map();
+  for (const page of projects) {
+    const repos = reposIn(tags(html[page], "a").filter((a) => /\bbtn\b/.test(a.class)));
+    const folders = html[page].match(/assets\/projects\/[\w-]+/g) ?? [];
+    for (const thing of new Set([...repos, ...folders])) {
+      assert.ok(!owner.has(thing), `${page} and ${owner.get(thing)} both use ${thing}`);
+      owner.set(thing, page);
+    }
+    const data = JSON.parse(/ld\+json">([\s\S]*?)<\/script>/.exec(html[page])[1]);
+    const card = cards.find((c) => c.includes(`href="${page}"`));
+    const named = [data.sameAs, data.codeRepository].filter(Boolean);
+    for (const repo of [...named, ...reposIn(tags(card, "a"))]) {
+      assert.ok(repos.includes(repo), `no button on ${page} leads to ${repo}`);
+    }
   }
 });
 

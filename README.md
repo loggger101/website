@@ -39,13 +39,13 @@ node --test tests/*.test.js
 
 | File | Checks |
 |---|---|
-| `tests/blackjack.test.js` | `blackjack.js`: the deck, hand totals, and every way a round, a bet or a game can end, played on a rigged deck through a stand-in DOM |
-| `tests/ortega.test.js` | `ortega-exposure.js`: its tables match `ortega-exposure.py`, its answers reach the requested signal-to-noise for every filter and lunar age, and the page explains inputs it cannot use |
+| `tests/blackjack.test.js` | `blackjack.js`: the deck, hand totals, and every way a round, a bet or a game can end, played on a rigged deck through a stand-in DOM. Also that the game says what `blackjack.py` says, apart from four corrected spellings |
+| `tests/ortega.test.js` | `ortega-exposure.js`: its tables match `ortega-exposure.py`, its answers reach the requested signal-to-noise for every filter and lunar age and are written the same way in every country, and the page explains inputs it cannot use |
 | `tests/css-links.test.js` | Every page links the full `css/` stylesheet, in order |
 | `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` and `ortega-exposure.html` still matches `blackjack.py` and `ortega-exposure.py`, reporting the first line that drifted, and each page names the packages its script needs |
 | `tests/site.test.js` | `site.js` through a stand-in DOM: new-tab links, Kaggle counts, visited project icons, the section row, link rows and wide tables under the keyboard, the sky fallback, and the contact form (nothing is really sent) |
-| `tests/serve.test.js` | `scripts/serve.mjs` answers as GitHub Pages does, with the right status and file type, survives malformed addresses, and says so when its port is taken |
-| `tests/readme.test.js` | Every file, link, CSS class, function, font size and accent color this README names still exists and still has the value given here, and no two projects share a color |
+| `tests/serve.test.js` | `scripts/serve.mjs` answers as GitHub Pages does, with the right status and file type, survives malformed addresses, cannot be reached from the network, and suggests another port when its own is taken |
+| `tests/readme.test.js` | Every file, link, CSS class, function, font size and accent color this README names still exists and still has the value given here, no two projects share a color, every page with figures from another repo has a row saying [where they are](#figures-from-other-repos), and no words are lost when GitHub shows the file |
 | `tests/page-markup.test.js` | What each page needs of its own, listed below |
 | `tests/site-integrity.test.js` | How the pages fit together, listed below |
 
@@ -53,25 +53,31 @@ node --test tests/*.test.js
 
 - The menu, footer menu, icons, theme colors, `site.js` and skip link are there, and the same as everywhere else.
 - The share card and the JSON-LD block name that page, not the one it was copied from, and only `404.html` is hidden from search engines. No two pages share a description, keywords or a repo link in their JSON-LD.
+- A page that runs a tool or game of its own is a `WebApplication` in its JSON-LD, and no other page is.
 - `scripts/generate-og-card.ps1` has a variant for every share image, and each figure on a card is a rounding of one in its page's "At a glance" box.
 - Every tag is closed in order, there is one `<h1>`, and no heading level is skipped.
 - Every image and video has a description and its real width and height.
-- The section row lists every section in order, and every table has a name and column scopes for screen readers.
+- The section row lists every section in order, and every table has a caption, a name for when it scrolls, and column scopes for screen readers.
 - A project's card, its "Next project" link and its `404.html` entry use the name a visitor sees.
+- The buttons on a project's page lead to its own repo and dataset, the ones its card and JSON-LD name, and no two projects share a chart folder.
+- A browser's autofill cannot reach the contact form's two hidden trap fields.
 - The contact form, the calculator and the game each say so, in one message, when their script never arrives or is switched off.
 - The calculator announces its answer together with the answer's name.
+- Nothing on a project page has a tag, class or id that makes a browser's reader view drop it.
 - There are no em-dashes in the prose and no links over plain `http`.
 
 `tests/site-integrity.test.js` holds the pages to these:
 
 - Every local link, image, video and `og:image` points at a file that exists, every `#anchor` names a real id, and no page repeats an id.
 - Every page carries the same content security policy and the same version-pinned analytics tag.
-- `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL.
+- `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL and with a `<lastmod>` date.
 - Each homepage card matches its page's accent and slug and has an SVG icon of its own, and the "Next project" links follow the homepage order.
-- Headline figures match the tables, counts and files behind them.
+- Headline figures match the tables, counts and files behind them, and one given twice on a page is the same both times. A figure that is only in another repo cannot be checked here.
 - Every title (60 characters) and description (160) is unique and short enough for a search result to show whole.
 - Links on a page that read the same go to the same place.
 - Every box that scrolls can be reached and scrolled by keyboard. A new one fails the test until it is given a way in.
+- A page title is held to the width of the window, so its words stay whole when a phone's text size is turned up.
+- In high contrast, where backgrounds are dropped, a button keeps a border and the current section keeps its highlight.
 - No stylesheet uses `outline: none`, every box that scrolls on screen opens up in print, and every video prints as a still.
 - Animations that never end only move, scale or fade.
 - A symbol drawn by a stylesheet carries an empty alt text, so screen readers skip it.
@@ -120,7 +126,7 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 | `css/_motion.css` | The four [sky layers](#sky-layers), their drift and their scroll parallax |
 | `css/_layout.css` | Container, site header, footer, sections, buttons |
 | `css/_nav.css` | Skip link, sticky primary nav, About skills chip row |
-| `css/_homepage-cards.css` | Project icons and their twinkle, main and mini cards, Kaggle stats, contact form |
+| `css/_homepage-cards.css` | Project icons and their twinkle, main and mini cards, Kaggle stats, coursework, resume buttons, contact form, footer menu and links |
 | `css/_minis.css` | Blackjack and Ortega widgets, and the source viewers under them |
 | `css/_project-pages.css` | Metric grid, results table, sticky section nav, TL;DR, next-project card, figures and videos |
 | `css/_print.css` | [Print rules](#print) |
@@ -160,12 +166,12 @@ Charts are lossless WebP, about a third the size of the PNGs they were converted
 
 Several files have to agree about a project. The tests notice when a step from 1 to 7 is left out. They cannot see a card and its accent row that are both in the wrong place, or a figure with no source.
 
-1. **Page.** Copy the newest page of the same kind. Update the title, description, canonical URL, every `og:` and `twitter:` tag, and the JSON-LD block.
+1. **Page.** Copy the newest page of the same kind. Update the title, description, canonical URL, every `og:` and `twitter:` tag, the JSON-LD block, and the buttons under Links. Its charts go in a folder of their own under `assets/projects/`.
 2. **Accent.** Pick an unused color, define both classes, and add them to the table under [Per-card accent colors](#per-card-accent-colors), in homepage order.
 3. **Body tag.** Set `class="project-page project-page--<accent>"` and `data-mark-visited="<slug>"`.
 4. **Card.** Add it at the **top** of its homepage grid, with the matching accent class, `data-project="<slug>"` and an [inline SVG icon](#project-icons).
 5. **Order.** Point the page's "Next project" link at the project that used to be first, and the oldest page's link at the new one. See [Project order](#project-order).
-6. **Listings.** Add the page to `sitemap.xml`, to [Pages](#pages) above and, for a main project, to `404.html`.
+6. **Listings.** Add the page to `sitemap.xml` with any `<lastmod>` date, which a workflow then corrects, to [Pages](#pages) above and, for a main project, to `404.html`.
 7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1` and a place in [Assets and documents](#assets-and-documents). Look at the result: a title over about 18 characters runs off the edge without a warning. Mini projects use `og.jpg`.
 8. **Figures.** If the numbers come from another repo, name the release on the page. See [Figures from other repos](#figures-from-other-repos).
 
@@ -177,15 +183,17 @@ Both homepage grids list projects newest first, and each detail page's "Next pro
 
 ### Figures from other repos
 
-The pages listed under [Pages](#pages) quote numbers that change in other repos, and nothing here notices when they do. To refresh one, read every figure on the page again at its source, then update the release named in the page's Links section. A figure that is also on the page's share card has to be changed in `scripts/generate-og-card.ps1` and the card made again.
+These pages quote numbers from other repos, and nothing here notices when one changes there. To refresh a page, read every figure on it again at its source, those inside sentences too, then update the release named in its Links section, if it names one. A figure that is also on the page's share card has to be changed in `scripts/generate-og-card.ps1` and the card made again.
 
 | Page | Where its figures are |
 |---|---|
 | AspireCURES | Its lines of code are every line of the HTML, CSS, JavaScript, Perl, shell and config files on the main branch of that site's own repo. Research data and documentation are left out |
 | Asteroid belt paper | Its [results file](https://github.com/loggger101/asteroid-belt-gradient/blob/main/results/summary.json). The two charts are in the same repo's `figures/` folder |
-| Asteroid catalog | The notes on the newest [data release](https://github.com/loggger101/AsteroidCatalog/releases). The number of releases counts only those tagged `data-` |
-| General Research library | Row counts of the CSV files at the top of [its repo](https://github.com/loggger101/General_Research): sources by tier, hosted full texts, and revision candidates, open and closed together. The round is the newest in its research log |
+| Asteroid catalog | The notes on the newest [data release](https://github.com/loggger101/AsteroidCatalog/releases). The number of releases counts only those tagged `data-`. The mistakes its highlights mention are in that repo's README |
+| Drone target model | The README and `results/` folder of [its repo](https://github.com/loggger101/drone-target-id). They describe finished training runs, so they change only if the model is trained again |
+| General Research library | Row counts of the CSV files at the top of [its repo](https://github.com/loggger101/General_Research): sources by tier, hosted full texts, and revision candidates, open and closed together. The applied ones are the closed rows with that status. The domains are its numbered folders, and the round is the newest in its research log |
 | spacecost | The tables in its `reference/` folder and its README, at the newest [tag](https://github.com/loggger101/spacecost/tags). Its Releases page lags far behind its tags |
+| Star cataloguing model | The README and `results/` folder of [its repo](https://github.com/loggger101/star-spectral-classifier), which describe a finished training run too |
 
 ### Stylesheets
 
@@ -283,7 +291,7 @@ Four fixed layers sit behind the content: galaxy, far stars, mid and near stars,
 - **Depth.** Their z-index range, 4 to 7, is load-bearing. `body` has an opaque `background-color` and is a positioned sibling, so a layer below 4 risks painting behind it and never being seen, while content sits at 10.
 - **Two motions, two properties.** The drift animates `transform` and the scroll parallax animates `translate`, because two animations on the same property do not blend: the later one just wins.
 - **Drift alternates.** A `normal` infinite animation snaps from its end value back to the start each cycle, which showed as the whole star field jumping 60px every 44 seconds. Translating by exactly one tile would hide the wrap but needs 1500px of overscan, so the layers drift back the way they came, with `ease-in-out` bringing velocity to zero at the turn.
-- **Parallax fallback.** Engines without `animation-timeline` (Firefox) take a `@supports not` branch driven by `--sky-scroll`, which `site.js` publishes. Both sides feature-detect on the same query, so exactly one is ever live.
+- **Parallax fallback.** Engines without `animation-timeline` (Safari before 26, Firefox before 159) take a `@supports not` branch driven by `--sky-scroll`, which `site.js` publishes. Both sides feature-detect on the same query, so exactly one is ever live.
 - **Dimmer behind text.** The galaxy's bright core would drop links to 1.9:1 contrast on a tablet, so `html::before` starts with a dark gradient over the reading column. The layer blends with `screen`, where black adds nothing, so the shade dims the galaxy and nothing else. The sky is fixed and any line can scroll over any part of it, so contrast has to hold against the brightest patch, not the average. Contrast checkers do not see the sky at all: measure from a screenshot.
 - **Text first.** Every layer is held at `visibility: hidden` for its first frame and then faded in, so text paints without waiting for the sky to rasterize. That took the homepage's first contentful paint from about 1050ms to 600ms in Chrome. It has to be visibility, because an opacity-0 layer is still rasterized, and the reveal leads every animation list because a shorthand replaces the whole list.
 
@@ -300,21 +308,34 @@ Three things to know before editing it. The `.site-title` glyphs are painted by 
 
 ### Playable mini projects
 
-`blackjack.py` and `ortega-exposure.py` each exist in three places: the file, the copy inlined in the page for search engines and readers, and the JavaScript port. Change the Python first, then the inlined copy, then the port. `tests/inline-sync.test.js` compares the first two. `tests/ortega.test.js` reads its expected tables from the Python; the blackjack rounds are written out by hand, so a rule changed in `blackjack.py` needs its round in `tests/blackjack.test.js` changed too.
+`blackjack.py` and `ortega-exposure.py` each exist in three places: the file, the copy inlined in the page for search engines and readers, and the JavaScript port. Change the Python first, then the inlined copy, then the port. `tests/inline-sync.test.js` compares the first two. `tests/ortega.test.js` reads its expected tables from the Python; the blackjack rounds are written out by hand, two whole games among them line by line as the Python printed them, so a rule changed in `blackjack.py` needs its rounds in `tests/blackjack.test.js` changed too. That file also checks each fixed line the game can say against the Python's `print` calls.
+
+Both scripts are the originals, and their pages say so, so leave the spelling in them alone. The game shows four lines of `blackjack.py` with the spelling corrected, and the test lists which. If a rule in one ever has to change, change what its page says about it too.
+
+### Contact form
+
+`setUpContactForm()` in `site.js` sends the message to Formspree. A message that goes missing leaves no trace on either side, so one rule comes before keeping spam out: **never say "Sent!" unless Formspree accepted the message, and never clear the boxes otherwise.** Words typed while a message is on its way stay too, since they did not go with it.
+
+- **Trap fields.** Two hidden inputs, `_gotcha` and `url`, catch bots that fill in everything. If either is filled, the script empties both and asks for a second press of Send. Formspree drops any message that arrives with `_gotcha` filled and does not say so.
+- **`.honeypot` has to be `display: none`.** When the traps were only moved off the screen, Chrome's autofill put the visitor's email in both and left the real Email box empty. The form then said "Sent!", cleared the message and sent nothing.
+- **Two time limits.** A send within `MIN_FILL_MS` of the page loading is refused, because only a bot is that fast. A send with no answer after `MAX_SEND_MS` is given up, because a stalled connection otherwise leaves Send dead for minutes.
+- **Changing the form service** means changing the address in `site.js` and the content security policy on every page, which names Formspree twice.
+
+After changing the form, fill it in once with Chrome's autofill, starting from the Name box: starting from the Email box hides the bug above. The tests use a stand-in page, so they cannot see what a browser's autofill does.
 
 ### Resume and CV dates
 
-The homepage's `#resume` section offers two PDFs, and neither "Updated <Month Year>" line is written by hand. `.github/workflows/update-resume-date.yml` rewrites each one from the date of the last commit to the PDF it describes.
+The homepage's `#resume` section offers two PDFs, and neither `Updated <Month Year>` line is written by hand. `.github/workflows/update-resume-date.yml` rewrites each one from the date of the last commit to the PDF it describes.
 
 - **Replace a PDF in place.** Both filenames are intentionally undated, so every existing link keeps working and the date updates itself.
 - **Pairing is by `data-doc`.** `<p class="resume-updated" data-doc="cv">` is matched to `Logan_Edwards_CV.pdf` through the `DOCS` map in that workflow, so the two lines cannot take each other's date.
-- **To add a third document,** drop the PDF in the root, add a `data-doc` line beside its buttons, then add one row to `DOCS` and one path to the workflow's `paths:` filter. The workflow fails if a key matches no tag, or more than one.
+- **To add a third document,** drop the PDF in the root, list it under [Assets and documents](#assets-and-documents), add a `data-doc` line beside its buttons, then add one row to `DOCS` and one path to the workflow's `paths:` filter. The workflow fails if a key matches no tag, or more than one.
 
 That bot commit changes `index.html`, and GitHub starts no push-triggered workflow for commits made with `GITHUB_TOKEN`, so `update-sitemap.yml` also listens for this workflow finishing. Otherwise the homepage's `<lastmod>` would lag behind.
 
 ### Kaggle stats
 
-`.github/workflows/kaggle-stats.yml` runs every 6 hours and writes `data/kaggle_stats.json`, which the homepage reads via `fetch()`. A run that finds the same numbers leaves the file untouched, so it makes no commit and no deploy; `updatedAt` is therefore the last time a number changed, and nothing on the site reads it. If Kaggle's response is missing a count, the workflow fails and leaves the file alone rather than writing a 0.
+`.github/workflows/kaggle-stats.yml` runs every 6 hours and writes `data/kaggle_stats.json`, which the homepage reads via `fetch()`. A run that finds the same numbers leaves the file untouched, so it makes no commit and no deploy; `updatedAt` is therefore the last time a number changed, and nothing on the site reads it. If Kaggle's response is missing a count, or gives 0 for one that was higher, the workflow fails and leaves the file alone rather than writing a 0.
 
 ### Analytics
 

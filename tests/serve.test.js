@@ -10,6 +10,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const http = require("node:http");
+const net = require("node:net");
+const os = require("node:os");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 
@@ -83,5 +85,30 @@ test("serve.mjs says so when its port is taken", async (t) => {
   second.stderr.on("data", (chunk) => (message += chunk));
   const code = await new Promise((resolve) => second.on("close", resolve));
   assert.equal(code, 1);
-  assert.match(message, new RegExp(`^Port ${port} is already in use\\. Try: .*--port \\d+\\s*$`));
+  const free = new RegExp(`^Port ${port} is already in use\\. Try: .*--port (\\d+)\\s*$`).exec(
+    message,
+  );
+  assert.ok(free, message);
+  assert.equal(Number(free[1]), port + 1, "it should suggest the next port, not a fixed one");
+});
+
+// It serves the whole folder, .git included, so nobody else on the network may
+// reach it.
+test("serve.mjs answers this computer only", async (t) => {
+  const { child, port } = await start();
+  t.after(() => child.kill());
+
+  const connects = (host) =>
+    new Promise((resolve) => {
+      const socket = net.connect({ host, port, timeout: 500 });
+      const done = (answer) => () => (socket.destroy(), resolve(answer));
+      socket.on("connect", done(true)).on("error", done(false)).on("timeout", done(false));
+    });
+  assert.ok(await connects("localhost"));
+  const outside = Object.values(os.networkInterfaces())
+    .flat()
+    .filter((address) => address.family === "IPv4" && !address.internal);
+  for (const { address } of outside) {
+    assert.equal(await connects(address), false, "reachable from the network");
+  }
 });
