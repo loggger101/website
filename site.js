@@ -130,11 +130,23 @@
 
     // Time-trap: bots submit near-instantly. Require a few seconds of dwell
     // between page load and send — trivial for a human filling four fields.
-    var loadedAt = Date.now();
+    // Not Date.now(): a clock set back mid-visit would refuse everyone.
+    var loadedAt = performance.now();
     var MIN_FILL_MS = 3000;
+
+    // On a stalled connection a browser can wait for minutes, and until it gives
+    // up Send does nothing. Stop while the message is still there to send again.
+    var MAX_SEND_MS = 30000;
 
     var clearTimer = 0;
     var sending = false;
+
+    // Whether anything was typed since Send was pressed: clearing the form after
+    // a slow send would erase words that never went.
+    var edited = false;
+    form.addEventListener("input", function () {
+      edited = true;
+    });
 
     // Every new message cancels the pending clear, so a timer left over from an
     // earlier send can't blank the "Sending…" of the next one.
@@ -156,31 +168,47 @@
       e.preventDefault();
       if (sending) return;
 
-      // Honeypot #2: hidden "url" field. Real users never see it; bots that
-      // fill every field trip it. Feign success so the bot doesn't learn.
-      var trap = form.querySelector('[name="url"]');
-      if (trap && trap.value) {
-        setStatus("Sent! I’ll reply soon.");
-        form.reset();
+      // The trap fields: nobody sees them, and bots that fill every field fill
+      // these too. A bot posts once and is stopped here. Whoever filled them by
+      // accident, through an autofill tool, keeps their message and sends it with
+      // a second press, so never say "Sent!" here.
+      var trapped = false;
+      form.querySelectorAll(".honeypot").forEach(function (trap) {
+        if (trap.value) trapped = true;
+        trap.value = "";
+      });
+      if (trapped) {
+        setStatus("Not sent yet. Please press Send again.");
         return;
       }
 
       // Time-trap: drop implausibly fast submissions.
-      if (Date.now() - loadedAt < MIN_FILL_MS) {
+      if (performance.now() - loadedAt < MIN_FILL_MS) {
         setStatus("Please take a moment, then send again.");
         return;
       }
 
       setSending(true);
+      edited = false;
       setStatus("Sending…");
+
+      var attempt = new AbortController();
+      var limit = window.setTimeout(function () {
+        attempt.abort();
+      }, MAX_SEND_MS);
 
       fetch(ENDPOINT, {
         method: "POST",
+        signal: attempt.signal,
         body: new FormData(form),
         headers: { Accept: "application/json" },
       })
         .then(function (r) {
           if (!r.ok) throw new Error("send failed");
+          if (edited) {
+            setStatus("Sent, but without what you typed after pressing Send. It is still here.");
+            return;
+          }
           setStatus("Sent! I’ll reply soon.", 6000);
           form.reset();
         })
@@ -192,6 +220,7 @@
           );
         })
         .finally(function () {
+          window.clearTimeout(limit);
           setSending(false);
         });
     });
@@ -406,7 +435,7 @@
   // the same localStorage keys when a user lands on a subpage directly.
   function setUpProjectIconVisitedState() {
     function applyVisitedState(link) {
-      var id = link.dataset.project || "unknown";
+      var id = link.dataset.project;
       var key = "projectIconUsed:" + id;
       var used = false;
       try {
@@ -423,7 +452,7 @@
       link.addEventListener(
         "click",
         function () {
-          var id = link.dataset.project || "unknown";
+          var id = link.dataset.project;
           try {
             localStorage.setItem("projectIconUsed:" + id, "1");
           } catch (e) {}

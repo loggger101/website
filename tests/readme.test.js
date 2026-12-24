@@ -51,6 +51,16 @@ test("links in the docs lead somewhere", () => {
   }
 });
 
+// GitHub reads <Month Year> as an HTML tag it does not know and drops it, so the
+// words vanish from the page while the source still looks right.
+test("nothing in the docs disappears when GitHub shows them", () => {
+  for (const doc of DOCS) {
+    const text = prose(doc).replace(/`[^`\n]+`/g, "");
+    const tags = [...text.matchAll(/<(?!https?:\/\/)[a-z/][^>]*>/gi)].map((m) => m[0]);
+    assert.deepEqual(tags, [], `${doc}: put these in backticks`);
+  }
+});
+
 test("files the docs name exist", () => {
   const folders = ["", ".github/workflows/"];
   for (const doc of DOCS) {
@@ -86,6 +96,22 @@ test("README lists every page, stylesheet, script, test and share card", () => {
   );
 });
 
+// A page with a button to a repo of its own quotes figures from there. Without a
+// row in that table, whoever refreshes them has to go looking for each one.
+test("README says where the figures from other repos come from", () => {
+  const section = /^### Figures from other repos\n([\s\S]*?)^### /m.exec(readme)[1];
+  const elsewhere =
+    /class="btn[^>]*href="(https:\/\/github\.com\/loggger101\/(?!website")[\w-]+)"/g;
+  let found = 0;
+  for (const page of list("").filter((file) => file.endsWith(".html"))) {
+    for (const [, repo] of read(page).matchAll(elsewhere)) {
+      found++;
+      assert.ok(section.includes(repo), `${page} quotes ${repo}, which has no row`);
+    }
+  }
+  assert.ok(found > 3, "found too few repo buttons to be reading the pages correctly");
+});
+
 test("classes, variables and functions README names exist", () => {
   const siteJs = read("site.js");
   const spans = codeSpans("README.md");
@@ -103,6 +129,11 @@ test("classes, variables and functions README names exist", () => {
   assert.ok(functions.length > 3, "found too few function names to be reading README correctly");
   for (const name of functions) {
     assert.ok(siteJs.includes(`function ${name.slice(0, -2)}(`), `site.js has no ${name}`);
+  }
+  const limits = spans.filter((s) => /^[A-Z_]+_MS$/.test(s));
+  assert.ok(limits.length > 1, "found too few time limits to be reading README correctly");
+  for (const name of limits) {
+    assert.ok(siteJs.includes(`var ${name} = `), `site.js has no ${name}`);
   }
 });
 

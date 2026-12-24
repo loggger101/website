@@ -1,7 +1,8 @@
 /* tests/blackjack.test.js — tests for the Python→JS port in blackjack.js.
    Covers the card model (deck, shuffle, and Aces switching from 11 to 1) and
    the game itself: each way a round can end, insurance, doubling down, and
-   the bets the table refuses, played through the real buttons.
+   the bets the table refuses, played through the real buttons. Also that the
+   game says what blackjack.py says.
 
    Run with: `node --test tests/*.test.js`
    No npm install needed — this uses Node's built-in test runner. */
@@ -173,6 +174,7 @@ function fakeElement() {
   return {
     children: [],
     listeners: {},
+    attributes: {},
     set innerHTML(_) {
       this.children = [];
     },
@@ -180,7 +182,9 @@ function fakeElement() {
       this.children.push(child);
       return child;
     },
-    setAttribute() {},
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    },
     addEventListener(type, fn) {
       this.listeners[type] = fn;
     },
@@ -221,8 +225,14 @@ function openTable(random) {
   fakeElement.focused = null;
   const rigged = Object.create(Math);
   rigged.random = () => (random.length ? random.shift() : 0.5);
+  const watching = [];
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "blackjack.js"), "utf8"), {
     Math: rigged,
+    MutationObserver: class {
+      constructor(changed) {
+        this.observe = (box, what) => watching.push({ changed, box, what });
+      }
+    },
     document: {
       getElementById: () => ({ querySelector: (sel) => parts[sel] }),
       createElement: fakeElement,
@@ -241,11 +251,21 @@ function openTable(random) {
     bet(amount) {
       const form = controls.children[0];
       form.children[0].value = String(amount);
-      form.listeners.submit({ preventDefault() {} });
+      let stayed = false;
+      form.listeners.submit({ preventDefault: () => (stayed = true) });
+      assert.ok(stayed, "the browser would load the page again, and the game with it");
       checkLog();
     },
+    log,
+    controls,
+    watching,
     get lines() {
       return log.children.map((c) => c.textContent);
+    },
+    // Every line a visitor reads, in order, with --- for the rule between parts.
+    get transcript() {
+      const show = { "bj-line": (el) => el.textContent, "bj-divider": () => "---" };
+      return log.children.map((el) => show[el.className](el)).join("\n");
     },
     get buttons() {
       return controls.children.map((b) => b.textContent);
@@ -412,6 +432,195 @@ test("game: the balance carries into the next round, and running out ends it", (
   assert.equal(table.balance, 1000);
 });
 
+const lines = (text) => text.trim().replace(/^ +/gm, "");
+
+// Both games below were played in blackjack.py with the same cards and answers,
+// and it printed these lines, apart from the spelling and the rules between parts.
+test("game: three rounds read as the original prints them", () => {
+  const table = openTable([
+    ...rigShuffle(deal("10 5 / 2 3 / 4 3 King")),
+    ...rigShuffle(deal("5 Ace / 10 9 / 4")),
+    ...rigShuffle(deal("10 Ace / 10 9")),
+  ]);
+  table.press("Yes");
+  table.bet(100);
+  ["No", "Hit", "Hit", "Stand", "Yes"].forEach(table.press);
+  assert.equal(table.status, "Balance: $1100", "the last bet is over");
+  table.bet(100);
+  ["Yes", "Stand", "Yes"].forEach(table.press);
+  table.bet(100);
+  ["No", "Yes"].forEach(table.press);
+  assert.match(table.status, /^Balance: \$1050 .* Bet: \$200$/);
+  ["Stand", "No"].forEach(table.press);
+  assert.equal(
+    table.transcript,
+    lines(`
+      Welcome to the Casino!
+      Would you like to play a game?
+      Good Choice
+      ---
+      Our game shall begin!
+      Your current balance is: $1000
+      How much would you like to bet?
+      Dealer's hand: ['5 of Spades'] And Unknown
+      Player's hand: ['2 of Spades', '3 of Spades']
+      Player's total: 5
+      Would you like to double down?
+      Your call
+      Would you like to hit or stand?
+      Player's hand: ['2 of Spades', '3 of Spades', '4 of Spades']
+      Player's total: 9
+      Dealer Hits
+      Dealer's hand: ['5 of Spades', '3 of Clubs'] and Unknown
+      Would you like to hit or stand?
+      Player's hand: ['2 of Spades', '3 of Spades', '4 of Spades', 'King of Spades']
+      Player's total: 19
+      Dealer stands
+      Dealer's hand: ['5 of Spades', '3 of Clubs'] and Unknown
+      Would you like to hit or stand?
+      Your call
+      Dealer stands
+      Dealer's hand: ['5 of Spades', '3 of Clubs'] and Unknown
+      Player's hand: ['2 of Spades', '3 of Spades', '4 of Spades', 'King of Spades']
+      Player's total: 19
+      ---
+      Your cards: ['2 of Spades', '3 of Spades', '4 of Spades', 'King of Spades']
+      Dealer's cards: ['10 of Spades', '5 of Spades', '3 of Clubs']
+      Your Score: 19
+      Dealer's Score: 18
+      Player Wins!
+      You Won $100!!
+      Your current balance is: $1100
+      Would you like to play again?
+      Good Choice
+      ---
+      Our game shall begin!
+      Your current balance is: $1100
+      How much would you like to bet?
+      Dealer's hand: ['Ace of Spades'] And Unknown
+      Player's hand: ['10 of Spades', '9 of Spades']
+      Player's total: 19
+      Dealer has an Ace!
+      Would you like Insurance?
+      You have paid $50 for insurance.
+      Would you like to hit or stand?
+      Your call
+      Dealer's hand: ['Ace of Spades', '4 of Spades'] and Unknown
+      ---
+      Your cards: ['10 of Spades', '9 of Spades']
+      Dealer's cards: ['5 of Spades', 'Ace of Spades', '4 of Spades']
+      Your Score: 19
+      Dealer's Score: 20
+      Dealer Wins!
+      But you have insurance so you don't have to worry about it
+      Your current balance is: $1050
+      Would you like to play again?
+      Good Choice
+      ---
+      Our game shall begin!
+      Your current balance is: $1050
+      How much would you like to bet?
+      Dealer's hand: ['Ace of Spades'] And Unknown
+      Player's hand: ['10 of Clubs', '9 of Spades']
+      Player's total: 19
+      Dealer has an Ace!
+      Would you like Insurance?
+      You have chosen not to take insurance.
+      Would you like to double down?
+      Your new bet is $200
+      Would you like to hit or stand?
+      Your call
+      Dealer stands
+      Dealer's hand: ['Ace of Spades'] and Unknown
+      Player's hand: ['10 of Clubs', '9 of Spades']
+      Player's total: 19
+      ---
+      Your cards: ['10 of Clubs', '9 of Spades']
+      Dealer's cards: ['10 of Spades', 'Ace of Spades']
+      Your Score: 19
+      Dealer's Score: 21
+      Dealer Wins!
+      You Lost $200, Better Luck Next Time Bud
+      Your current balance is: $850
+      Would you like to play again?
+      Well goodbye for now.`),
+  );
+});
+
+test("game: a thief's visit reads as the original prints it, and starting over wipes it", () => {
+  const table = openTable([...rigShuffle([]), 0.49, ...rigShuffle([]), 0.51]);
+  table.press("Yes");
+  table.bet(-100);
+  table.press("Yes");
+  table.bet(-1100);
+  assert.equal(
+    table.transcript,
+    lines(`
+      Welcome to the Casino!
+      Would you like to play a game?
+      Good Choice
+      ---
+      Our game shall begin!
+      Your current balance is: $1000
+      How much would you like to bet?
+      We've got a Thief!!!
+      You've Escaped with Your Life and 100 bucks in cash.
+      Your current balance is: $1100
+      would you like to try again?
+      ---
+      Our game shall begin!
+      Your current balance is: $1100
+      How much would you like to bet?
+      We've got a Thief!!!
+      you've been shot and forced to pay a fine...
+      Your current balance is: $0
+      You are out of money!`),
+  );
+  table.press("Start over");
+  assert.equal(table.transcript, "Welcome to the Casino!\nWould you like to play a game?");
+  assert.equal(table.status, "Balance: $1000");
+});
+
+// Were it to carry over, every later loss would be free.
+test("round: insurance covers the round it was bought for, and no other", () => {
+  const table = openTable([
+    ...rigShuffle(deal("10 Ace / 10 9")),
+    ...rigShuffle(deal("10 9 / 10 8")),
+  ]);
+  table.press("Yes");
+  table.bet(100);
+  ["Yes", "Stand", "Yes"].forEach(table.press);
+  assert.equal(table.balance, 950);
+  table.bet(100);
+  ["No", "Stand"].forEach(table.press);
+  assert.equal(table.balance, 850);
+});
+
+test("bets: the box has a name for screen readers, a number pad, and a button", () => {
+  const table = openTable([]);
+  table.press("Yes");
+  const [form] = table.controls.children;
+  const [box, button] = form.children;
+  assert.equal(box.attributes["aria-label"], "Bet amount");
+  assert.equal(box.inputMode, "numeric");
+  assert.equal(button.textContent, "Place bet");
+});
+
+test("game: saying no at the door starts it anyway, as in the original", () => {
+  const table = openTable(rigShuffle(deal("10 8 / 10 9")));
+  table.press("No");
+  assert.ok(table.lines.includes("We Don't Need Your Permission"));
+  table.bet(100);
+  assert.deepEqual(table.buttons, ["Yes", "No"], "the round should have started");
+});
+
+test("game: saying no to another round ends it", () => {
+  const table = playRound({ draws: deal("10 8 / 10 9"), moves: ["No", "Stand", "No"] });
+  assert.equal(table.lines.at(-1), "Well goodbye for now.");
+  assert.deepEqual(table.buttons, ["Start over"]);
+  assert.equal(table.balance, 1100);
+});
+
 test("bets: the table refuses what the original refuses", () => {
   for (const [bet, reply] of [
     ["", "We don't gamble in variables bud"],
@@ -442,6 +651,44 @@ test("bets: a negative bet is a coin toss between stealing it and being fined", 
   assert.equal(rob(0.51, -100).balance, 900);
   assert.deepEqual(rob(0.51, -100).buttons, ["Yes", "No"]);
   assert.deepEqual(rob(0.51, -1000).buttons, ["Start over"], "a fine can take everything");
+
+  const again = rob(0.49, -100);
+  again.press("Yes");
+  again.bet(1100);
+  assert.match(again.status, /Bet: \$1100$/, "what was stolen can be bet");
+
+  const leaving = rob(0.49, -100);
+  leaving.press("No");
+  assert.equal(leaving.lines.at(-1), "Then go leech off of someone else you freeloader!");
+  assert.deepEqual(leaving.buttons, ["Start over"]);
+});
+
+// A browser that translates the page rewrites each line after the game has added
+// it, usually longer. On a phone that pushed "Dealer Wins!" out of sight.
+test("the log stays at its newest line when a translator makes the lines longer", () => {
+  const { log, watching } = openTable([]);
+  assert.equal(watching.length, 1);
+  const [{ changed, box, what }] = watching;
+  assert.equal(box, log);
+  // Chrome swaps the text for elements of its own, Firefox edits it in place.
+  assert.deepEqual({ ...what }, { childList: true, characterData: true, subtree: true });
+  log.scrollHeight = 500;
+  changed();
+  assert.equal(log.scrollTop, 500);
+});
+
+// Each press moves focus to the next button, so Enter held a moment too long
+// pressed that one as well, and played on until the game was over.
+test("a key held down presses one button, not every button after it", () => {
+  const { controls } = openTable([]);
+  const isStopped = (event) => {
+    let stopped = false;
+    controls.listeners.keydown?.({ ...event, preventDefault: () => (stopped = true) });
+    return stopped;
+  };
+  assert.ok(isStopped({ key: "Enter", repeat: true }));
+  assert.ok(!isStopped({ key: "Enter", repeat: false }), "Enter still has to work");
+  assert.ok(!isStopped({ key: "0", repeat: true }), "a bet can have a row of zeros");
 });
 
 // Taking focus on load scrolled phones past the introduction. Later on, the
@@ -455,4 +702,28 @@ test("focus: the game leaves it alone on load and moves it after a press", () =>
   assert.equal(fakeElement.focused.textContent, "Yes");
   table.press("No");
   assert.equal(fakeElement.focused.textContent, "Hit");
+  ["Stand", "No"].forEach(table.press);
+  assert.equal(fakeElement.focused.textContent, "Start over");
+});
+
+// Lines with a hand or a sum in them are put together differently in each, so
+// only the ones written out whole are compared. The page promises the script as
+// it was written, so its spelling stays, and only the game is corrected.
+test("the game says what blackjack.py says, apart from its spelling", () => {
+  const corrected = {
+    "We Don't Need Your Permission": "We Dont Need Your Permission",
+    "We've got a Thief!!!": "We've got a Theif!!!",
+    "Then go leech off of someone else you freeloader!":
+      "Then go leach off of someone else you freeloader!",
+    "But you have insurance so you don't have to worry about it":
+      "But you have insurace so you dont have to worry about it",
+  };
+  const read = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+  const said = [...read("blackjack.js").matchAll(/appendLine\("([^"]+)"\)/g)].map((m) => m[1]);
+  const script = [...read("blackjack.py").matchAll(/print\((["'])(.+?)\1\)/g)].map((m) => m[2]);
+  assert.ok(said.length > 25, `only ${said.length} lines found`);
+  assert.deepEqual(
+    said.filter((line) => !script.includes(corrected[line] ?? line)),
+    [],
+  );
 });

@@ -7,7 +7,6 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  text-decoration: none;
 
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -249,8 +248,6 @@
 
 .project-body {
   transition: opacity 120ms ease;
-  opacity: 1;
-  visibility: visible;
 }
 
 /* The overlay swap is keyed to the media band link, NOT to :focus-within on
@@ -458,13 +455,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-top: 0.65rem;
-}
-
-/* When tags sit in the mediaTop row alongside the icon, align right and drop top margin */
-.mini-project-card__mediaTop .mini-tags {
-  margin-top: 0;
-  justify-content: flex-end;
+  justify-content: flex-end; /* they share a row with the icon */
 }
 
 /* A phone with enlarged text: beside the icon, a tag is wider than the space
@@ -729,74 +720,55 @@
   margin: 0;
 }
 
-.footer-social .contact-pill {
-  --brand: 255, 255, 255;
-  font-size: var(--fs-xs);
-  padding: 6px 12px;
-  border-color: rgba(var(--brand), 0.3);
-  background: rgba(var(--brand), 0.08);
-}
-
-.footer-social .contact-pill__icon {
-  color: rgb(var(--brand));
-}
-
-.footer-social .contact-pill:hover,
-.footer-social .contact-pill:focus-visible {
-  border-color: rgba(var(--brand), 0.7);
-  background: rgba(var(--brand), 0.16);
-  box-shadow:
-    0 0 0 1px rgba(var(--brand), 0.25),
-    0 4px 18px rgba(var(--brand), 0.3);
-}
-
-.contact-pill__icon {
-  flex-shrink: 0;
-}
-
-/* Per-brand accent colors — icon tint + hover glow.
-   Scoped under .footer-social so they match the specificity of the
-   .footer-social .contact-pill fallback above and win on source order. */
-.footer-social .contact-pill--linkedin {
-  --brand: 10, 102, 194;
-}
-.footer-social .contact-pill--sistershope {
-  --brand: 209, 66, 161;
-}
-.footer-social .contact-pill--aspirecures {
-  --brand: 30, 158, 150;
-}
-.footer-social .contact-pill--github {
-  --brand: 235, 240, 246;
-}
-.footer-social .contact-pill--kaggle {
-  --brand: 32, 190, 255;
-}
-
 .contact-pill {
+  --brand: 255, 255, 255; /* for a pill with no brand color below */
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
+  font-size: var(--fs-xs);
   text-decoration: none;
   color: rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(var(--brand), 0.08);
+  border: 1px solid rgba(var(--brand), 0.3);
   transition:
     transform 160ms ease,
     border-color 160ms ease,
     box-shadow 160ms ease;
 }
 
+.contact-pill__icon {
+  flex-shrink: 0;
+  color: rgb(var(--brand));
+}
+
 .contact-pill:hover,
 .contact-pill:focus-visible {
   transform: translateY(-1px);
-  border-color: rgba(var(--accent-rgb), 0.55);
+  border-color: rgba(var(--brand), 0.7);
+  background: rgba(var(--brand), 0.16);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 0 18px rgba(var(--accent-rgb), 0.22);
+    0 0 0 1px rgba(var(--brand), 0.25),
+    0 4px 18px rgba(var(--brand), 0.3);
   outline: var(--focus-outline-fallback);
+}
+
+/* Per-brand accent colors: icon tint and hover glow. */
+.contact-pill--linkedin {
+  --brand: 10, 102, 194;
+}
+.contact-pill--sistershope {
+  --brand: 209, 66, 161;
+}
+.contact-pill--aspirecures {
+  --brand: 30, 158, 150;
+}
+.contact-pill--github {
+  --brand: 235, 240, 246;
+}
+.contact-pill--kaggle {
+  --brand: 32, 190, 255;
 }
 
 /* Make the top media band feel clickable (it IS an <a>) */

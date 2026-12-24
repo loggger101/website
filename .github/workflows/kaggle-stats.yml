@@ -130,6 +130,16 @@ jobs:
           except (FileNotFoundError, json.JSONDecodeError):
               previous = None
 
+          # A total does not go back to nothing, so a 0 after a higher number is a
+          # mistake. One stood on the homepage for a day and a half in January 2026.
+          # A smaller fall is let through: Kaggle may correct a count, and refusing
+          # that would leave this job failing for good.
+          for slug, stats in out["datasets"].items():
+              for name in ("totalViews", "totalDownloads"):
+                  before = ((previous or {}).get(slug) or {}).get(name)
+                  if before and stats[name] == 0:
+                      raise RuntimeError(f"Kaggle gave {name} = 0 for {slug}, which had {before}")
+
           if previous == out["datasets"]:
               print("Stats unchanged; leaving data/kaggle_stats.json as is.")
           else:

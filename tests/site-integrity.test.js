@@ -1,23 +1,7 @@
 /* tests/site-integrity.test.js: the pages hang together.
 
    Codifies the checks every "full pass over the pages" audit used to run by
-   hand, so they hold between audits too:
-
-   - every local href / src / poster / srcset, and every og:image or
-     twitter:image, points at a file that exists in the repo;
-   - every #fragment, same-page or cross-page, names an id on the target page;
-   - no page repeats an id (a duplicate makes anchors land on the first copy);
-   - sitemap.xml lists exactly the pages that exist (all but 404.html), and
-     each page's <link rel="canonical"> is the URL the sitemap gives it;
-   - every page carries the same security policy and pinned analytics tag;
-   - every workflow that pushes commits has the Tests workflow run after it;
-   - no stylesheet removes a focus outline outright;
-   - links on a page that read the same go to the same place;
-   - every box that scrolls on screen is opened up, or left out, in print, and
-     every video prints as a still picture;
-   - animations that never end only move, scale or fade;
-   - a white box has dark text, so a chart that fails to load can be read about;
-   - figures a page states more than once, or counts from this repo, agree.
+   hand, so they hold between audits too. README lists them under Tests.
 
    Adding a project page touches the homepage grid, the "Next project" chain
    and the sitemap; this is what notices when one of those is missed.
@@ -114,6 +98,9 @@ test("integrity: sitemap.xml lists every page, and only those", () => {
     [...files].sort(),
     pages.filter((p) => p !== "404.html"),
   );
+  // The workflow corrects a date that is there, but passes over an entry with none.
+  for (const [entry] of read("sitemap.xml").matchAll(/<url>[^]*?<\/url>/g))
+    assert.match(entry, /<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/, "no <lastmod> for the workflow");
 });
 
 test("integrity: each page's canonical URL is its sitemap URL", () => {
@@ -177,25 +164,73 @@ test("no stylesheet removes a focus outline outright", () => {
 // The project figures are refreshed by hand, and a headline number is easy to
 // update without the table it sums, or the other way round.
 test("figures a page repeats agree with each other and with the repo", () => {
-  const metric = (page, label) => {
+  const figure = (page, label) => {
     const m = new RegExp(`metric__value">([^<]+)</span>\\s*<span class="metric__label">${label}`);
     const found = m.exec(html[page]);
     assert.ok(found, `${page} has no "${label}" figure`);
-    return Number(found[1].replace(/[,%M]/g, ""));
+    return found[1];
   };
+  const metric = (page, label) => Number(figure(page, label).replace(/[,%M]/g, ""));
   const column = (page, index) =>
     [...html[page].matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
       .map((row) => [...row[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => cell[1]))
-      .filter((cells) => cells.length)
+      .filter((cells) => cells.length > index)
       .map((cells) => Number(cells[index].replace(/,/g, "")));
   const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);
 
+  // "At a glance" and the results further down give some figures twice.
+  for (const page of pages) {
+    const given = {};
+    const all = /metric__value">([^<]+)<\/span>\s*<span class="metric__label">([^<]+)/g;
+    for (const [, value, label] of html[page].matchAll(all)) {
+      given[label] ??= value;
+      assert.equal(value, given[label], `${page} gives two figures for "${label}"`);
+    }
+  }
+
   const rows = column("spacecost.html", 1);
+  const rowCount = (table) =>
+    Number(new RegExp(`<td>${table}</td>\\s*<td>(\\d+)</td>`).exec(html["spacecost.html"])[1]);
   assert.equal(metric("spacecost.html", "Reference tables"), rows.length);
   assert.equal(metric("spacecost.html", "Rows, each cited"), sum(rows));
+  assert.equal(metric("spacecost.html", "Launch vehicles priced"), rowCount("Launch vehicles"));
+  assert.equal(metric("spacecost.html", "Destinations"), rowCount("Environments"));
 
   const tiers = column("general-research.html", 2);
   assert.equal(metric("general-research.html", "Sources registered"), sum(tiers));
+  const library = html["general-research.html"].replace(/\s+/g, " ");
+  assert.match(
+    library,
+    new RegExp(`${figure("general-research.html", "Research domains")} domains`),
+  );
+  const round = figure("general-research.html", "Research rounds");
+  assert.ok(library.includes(`as of research round ${round}.`), "general-research.html: round");
+
+  // The two classifiers: classes are table rows, and images are what the tables add up to.
+  const tables = (page) =>
+    [...html[page].matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map((m) => m[1].match(/<tr>/g).length);
+  assert.equal(
+    figure("drone-target.html", "Fine / coarse classes"),
+    tables("drone-target.html").join(" / "),
+  );
+  const [letters] = tables("star-catalog.html");
+  assert.equal(
+    figure("star-catalog.html", "Letter / combined classes").split(" / ")[0],
+    `${letters}`,
+  );
+  const images = metric("star-catalog.html", "Samples used");
+  assert.equal(sum(column("star-catalog.html", 1).slice(0, letters)), images, "before balancing");
+  assert.equal(sum(column("star-catalog.html", 2)), images, "after balancing");
+  assert.equal(sum(column("star-catalog.html", 1).slice(letters)), images, "the three splits");
+  const unseen = figure("star-catalog.html", "Letter top-1, unseen stars");
+  assert.match(html["star-catalog.html"], new RegExp(`it\\s+gets\\s+${unseen}\\s+top-1`));
+
+  const choices = (name) =>
+    new RegExp(`<select[^>]*name="${name}"[\\s\\S]*?</select>`)
+      .exec(html["ortega-exposure.html"])[0]
+      .match(/<option/g).length;
+  assert.equal(metric("ortega-exposure.html", "Johnson–Cousins filters"), choices("filter"));
+  assert.equal(metric("ortega-exposure.html", "Lunar-age tables"), choices("lunarAge"));
 
   const release = /\(([\d,]+) bodies, ([\d,]+) with a measured diameter/.exec(
     html["asteroid-catalog.html"],
@@ -236,18 +271,15 @@ test("figures a page repeats agree with each other and with the repo", () => {
   assert.equal(metric("asteroid-belt.html", "Classified asteroids"), counts[0]);
   const assumed = Math.round((100 * counts[2]) / sum(counts));
   assert.match(html["asteroid-belt.html"], new RegExp(`They are ${assumed}% of the main belt`));
-  const figure = (label) =>
-    new RegExp(`metric__value">([^<]+)</span>\\s*<span class="metric__label">${label}`).exec(
-      html["asteroid-belt.html"],
-    )[1];
   const card = html["index.html"]
     .split('project-card--rose">')[1]
     .split("</li>")[0]
     .replace(/\s+/g, " ");
-  assert.ok(card.includes(`${figure("Classified asteroids")} classified asteroids`));
+  const paper = (label) => figure("asteroid-belt.html", label);
+  assert.ok(card.includes(`${paper("Classified asteroids")} classified asteroids`));
   assert.ok(
     card.includes(
-      `from ${figure("S/C crossover, uncorrected")} to ${figure("S/C crossover, corrected")}`,
+      `from ${paper("S/C crossover, uncorrected")} to ${paper("S/C crossover, corrected")}`,
     ),
   );
 });
@@ -432,8 +464,8 @@ test("a symbol drawn by the stylesheet is not read out", () => {
 // Many iPhones in use know these only by the -webkit- name, and skip the rest
 // without a word. None of the browsers the site is checked in would show it.
 test("what Safari knows by a prefixed name is given that name too", () => {
-  const prefixed = ["backdrop-filter", "background-clip", "mask-image", "text-size-adjust"];
-  prefixed.push("user-select");
+  const prefixed = ["backdrop-filter", "background-clip", "mask-composite", "mask-image"];
+  prefixed.push("text-size-adjust", "user-select");
   const seen = new Set();
   for (const file of fs.readdirSync(path.join(ROOT, "css"))) {
     const css = read(`css/${file}`).replace(/\/\*[\s\S]*?\*\//g, "");
@@ -482,6 +514,27 @@ test("the section row scrolls away in a short window", () => {
       `\\n\\s*${selector.replace(/[.[\]]/g, "\\$&")} \\{\\s*scroll-margin-top: ([^;]+);`,
     ).exec(sheet)?.[1];
   assert.equal(offset(".project-page .tl-dr[id]", short), offset(".tl-dr[id]", css));
+});
+
+// With the text size turned up on a phone, a title sized in rem alone outgrew the
+// screen and broke words: "Catalogu / ing". Past 10.75vw the longest one breaks.
+test("a page title is held to the width of the window", () => {
+  const title = /^\.site-title \{([^}]*)\}/m.exec(read("css/_layout.css"))[1];
+  const cap = /font-size: clamp\(min\([\d.]+rem, ([\d.]+)vw\),/.exec(title)?.[1];
+  assert.ok(Number(cap) <= 10.75, `its smallest size is capped at ${cap}vw`);
+});
+
+// High contrast throws away background colors. A solid button had nothing else, so
+// Send was bare text, and the section being read looked like all the others.
+test("buttons and the current section still show in high contrast", () => {
+  const forced = fs
+    .readdirSync(path.join(ROOT, "css"))
+    .map((file) => read(`css/${file}`).replace(/\/\*[\s\S]*?\*\//g, ""))
+    .flatMap((css) => [...css.matchAll(/@media \(forced-colors: active\) \{([\s\S]*?)\n\}/g)])
+    .map((block) => block[1])
+    .join("\n");
+  assert.match(forced, /^\s*\.btn \{\s*border: 1px solid;/m);
+  assert.match(forced, /^\s*\.section-nav a\.is-current \{\s*background: Highlight;/m);
 });
 
 // When a chart does not load, the browser writes its alt text in the white box

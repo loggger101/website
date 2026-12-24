@@ -56,7 +56,7 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Ortega Telescope Exposure Time Calculator",
         "description": "Interactive in-browser exposure-time calculator for the Ortega telescope, with the original Python source available for download. Solves the SNR quadratic from sky brightness, seeing, target magnitude, and desired SNR.",
         "applicationCategory": "EducationalApplication",
@@ -108,7 +108,7 @@
         <a href="#highlights">Highlights</a>
         <a href="#source">Source</a>
       </nav>
-      <aside class="tl-dr" id="summary" aria-label="Project summary at a glance">
+      <section class="tl-dr" id="summary" aria-label="Project summary at a glance">
         <p class="tl-dr__label">At a glance</p>
         <ul class="metrics-grid metrics-grid--compact" role="list">
           <li class="metric">
@@ -128,7 +128,7 @@
           Field-ready exposure-time calculator. Derives integration time from sky brightness, seeing, target magnitude,
           and target SNR. Try it below, or download the original Python source.
         </p>
-      </aside>
+      </section>
       <section class="section" id="overview">
         <h2>Overview</h2>
         <p class="section-intro">
@@ -215,7 +215,7 @@
       <section class="section" id="highlights">
         <h2>Key highlights</h2>
         <p class="section-intro">A quick snapshot of the most important features and design goals.</p>
-        <ul class="contact-list" role="list">
+        <ul class="plain-list" role="list">
           <li>Implements standard photometric exposure formulas with customizable parameters.</li>
           <li>Accounts for seeing, sky background, atmospheric extinction at airmass 1, and detector read noise.</li>
           <li>Outputs one recommended exposure time, along with the sky and star count rates behind it.</li>

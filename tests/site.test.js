@@ -118,9 +118,10 @@ test("link rows: a pointer press does not scroll the row", () => {
 });
 
 // The contact form, with fetch() and the clock under the test's control.
-function loadForm({ trap = "" } = {}) {
+function loadForm({ traps = [] } = {}) {
   const requests = [];
-  const timers = [];
+  const timers = new Map();
+  let lastTimer = 0;
   const status = { textContent: "If this message stays, the script failed to load." };
   const button = {
     disabled: false,
@@ -129,25 +130,26 @@ function loadForm({ trap = "" } = {}) {
       this.attributes[name] = value;
     },
   };
-  let submit;
+  const onForm = {};
   let resets = 0;
   const form = {
     querySelector: (selector) =>
       ({
         ".form-status": status,
         'button[type="submit"]': button,
-        '[name="url"]': { value: trap },
       })[selector],
-    addEventListener: (type, fn) => (submit = fn),
+    querySelectorAll: (selector) => (selector === ".honeypot" ? traps : []),
+    addEventListener: (type, fn) => (onForm[type] = fn),
     reset: () => resets++,
   };
   let now = 1e12; // not 0, or a time measured from the wrong start still looks right
+  let correction = 0;
   const onDocument = {};
   const window = {
     CSS: { supports: () => true },
     addEventListener() {},
-    clearTimeout() {},
-    setTimeout: (fn, ms) => timers.push({ fn, ms }),
+    clearTimeout: (id) => timers.delete(id),
+    setTimeout: (fn, ms) => (timers.set(++lastTimer, { fn, ms }), lastTimer),
   };
   const document = {
     body: { dataset: {} },
@@ -156,28 +158,37 @@ function loadForm({ trap = "" } = {}) {
     querySelectorAll: () => [],
     addEventListener: (type, fn) => (onDocument[type] = fn),
   };
-  const fetch = (url) =>
-    new Promise((resolve, reject) =>
-      requests.push({ url, reply: (ok) => resolve({ ok }), drop: reject }),
-    );
+  const fetch = (url, { signal }) =>
+    new Promise((resolve, reject) => {
+      requests.push({ url, reply: (ok) => resolve({ ok }), drop: reject });
+      signal?.addEventListener("abort", () => reject(signal.reason));
+    });
   vm.runInNewContext(SOURCE, {
     window,
     document,
     console,
     fetch,
+    AbortController,
     atob,
     FormData: class {},
-    Date: { now: () => now },
+    performance: { now: () => now },
+    Date: { now: () => now + correction },
   });
   onDocument.DOMContentLoaded();
   return {
     requests,
-    timers,
+    timers: () => [...timers.values()],
     status,
     button,
     resets: () => resets,
     wait: (ms) => (now += ms),
-    press: () => submit({ preventDefault() {} }),
+    correctClock: (ms) => (correction += ms),
+    press() {
+      let stayed = false;
+      onForm.submit({ preventDefault: () => (stayed = true) });
+      assert.ok(stayed, "the browser would leave the page for the form service's own");
+    },
+    type: () => onForm.input?.(),
     settle: () => new Promise((resolve) => setImmediate(resolve)),
   };
 }
@@ -217,6 +228,45 @@ test("contact form: a failed send keeps the message, says so, and can be sent ag
   }
 });
 
+// On a stalled connection a browser can wait for minutes. All that time the form
+// said "Sending…" and Send did nothing, and a reload would have lost the message.
+test("contact form: a send with no answer gives up and can be sent again", async () => {
+  const page = loadForm();
+  page.wait(5000);
+  page.press();
+  const [limit, ...others] = page.timers();
+  assert.equal(others.length, 0);
+  assert.equal(limit?.ms, 30000);
+  limit.fn();
+  await page.settle();
+  assert.match(page.status.textContent, /^Send failed/);
+  assert.equal(page.button.attributes["aria-disabled"], "false");
+  assert.equal(page.resets(), 0);
+  page.press();
+  assert.equal(page.requests.length, 2);
+});
+
+// A slow send can take seconds, and a second thought typed meanwhile was erased
+// along with the message that had gone.
+test("contact form: words typed while a message is sending are kept", async () => {
+  const page = loadForm();
+  page.wait(5000);
+  page.type();
+  page.press();
+  page.type();
+  page.requests[0].reply(true);
+  await page.settle();
+  assert.equal(page.resets(), 0, "the new words were erased");
+  assert.match(page.status.textContent, /^Sent, but without/);
+  assert.deepEqual(page.timers(), [], "this has to stay up");
+
+  // They go with the next message, which then clears the form as usual.
+  page.press();
+  page.requests[1].reply(true);
+  await page.settle();
+  assert.equal(page.resets(), 1);
+});
+
 test("contact form: pressing Send again while sending does not send twice", () => {
   const page = loadForm();
   page.wait(5000);
@@ -226,12 +276,24 @@ test("contact form: pressing Send again while sending does not send twice", () =
   assert.equal(page.button.attributes["aria-disabled"], "true");
 });
 
-test("contact form: nothing is sent for a filled trap field or an instant submit", () => {
-  const trapped = loadForm({ trap: "https://spam.example" });
-  trapped.wait(5000);
-  trapped.press();
-  assert.equal(trapped.requests.length, 0);
+// Chrome's autofill once put the sender's email in both trap fields. The form
+// then said "Sent!", erased the message and sent nothing.
+test("contact form: a filled trap field holds a message back without losing it", () => {
+  for (const filled of [0, 1]) {
+    const traps = [{ value: "" }, { value: "" }];
+    traps[filled].value = "person@example.com";
+    const page = loadForm({ traps });
+    page.wait(5000);
+    page.press();
+    assert.equal(page.requests.length, 0);
+    assert.match(page.status.textContent, /^Not sent yet/);
+    assert.equal(page.resets(), 0, "the message was erased");
+    page.press();
+    assert.equal(page.requests.length, 1, "a second press should send it");
+  }
+});
 
+test("contact form: nothing is sent for an instant submit", () => {
   const instant = loadForm();
   instant.wait(500);
   instant.press();
@@ -239,6 +301,16 @@ test("contact form: nothing is sent for a filled trap field or an instant submit
   instant.wait(5000);
   instant.press();
   assert.equal(instant.requests.length, 1);
+});
+
+// A laptop can correct its clock while the page is open. Set back an hour, every
+// press of Send looked too early for the next hour.
+test("contact form: a clock set back does not hold a message up", () => {
+  const page = loadForm();
+  page.wait(5000);
+  page.correctClock(-3600000);
+  page.press();
+  assert.equal(page.requests.length, 1);
 });
 
 // Waiting is measured from the page load, and the confirmation is the only
@@ -255,14 +327,28 @@ test("contact form: three seconds is long enough, and only success clears itself
 
   page.requests[0].reply(false);
   await page.settle();
-  assert.equal(page.timers.length, 0, "a failure stays up");
+  assert.deepEqual(page.timers(), [], "a failure stays up");
   page.press();
   page.requests[1].reply(true);
   await page.settle();
-  assert.equal(page.timers.length, 1);
-  assert.equal(page.timers[0].ms, 6000);
-  page.timers[0].fn();
+  const [clear, ...others] = page.timers();
+  assert.equal(others.length, 0);
+  assert.equal(clear.ms, 6000);
+  clear.fn();
   assert.equal(page.status.textContent, "");
+});
+
+test("contact form: the wiping of one Sent! never wipes the failure of the next message", async () => {
+  const page = loadForm();
+  page.wait(5000);
+  page.press();
+  page.requests[0].reply(true);
+  await page.settle();
+  page.press();
+  page.requests[1].reply(false);
+  await page.settle();
+  assert.match(page.status.textContent, /^Send failed/);
+  assert.deepEqual(page.timers(), []);
 });
 
 // ---------------------------------------------------------------
@@ -324,6 +410,7 @@ function openPage({ all = {}, one = {}, ids = {}, body = {}, root = {}, win = {}
     window,
     stored,
     fire: (type) => onWindow[type](),
+    fireOnDocument: (type) => onDocument[type](),
     frame() {
       const due = frames.splice(0);
       due.forEach((fn) => fn());
@@ -410,18 +497,21 @@ test("Kaggle stats: a file that is missing or unreadable says so instead of load
    down and sticks under the 60px site header; the sections start at 300, 900
    and 1500, so the last can never scroll up as far as the row. A jump to a
    section stops with it 68 + 52 = 120px down the window. */
-function openProjectPage(clientHeight = 800) {
+function openProjectPage(clientHeight = 800, rowWidth = 400) {
   const root = { scrollTop: 0, clientHeight, scrollHeight: 2000 };
+  const slides = [];
   const rect = (top, height = 0) => ({ left: 0, width: 80, top, bottom: top + height });
-  const links = ["one", "two", "three"].map((id) =>
-    element({ href: `#${id}` }, { getBoundingClientRect: () => rect(0) }),
+  const links = ["one", "two", "three"].map((id, i) =>
+    element({ href: `#${id}` }, { getBoundingClientRect: () => ({ ...rect(0), left: i * 200 }) }),
   );
   const section = (top) => ({ getBoundingClientRect: () => rect(top - root.scrollTop) });
   const nav = element(
     {},
     {
       clientWidth: 400,
-      scrollWidth: 400,
+      scrollWidth: rowWidth,
+      scrollLeft: 0,
+      scrollTo: (to) => slides.push(to.left),
       querySelectorAll: () => links,
       getBoundingClientRect: () => rect(Math.max(60, 200 - root.scrollTop), 40),
     },
@@ -438,9 +528,10 @@ function openProjectPage(clientHeight = 800) {
   return {
     nav,
     page,
-    scrollTo(y) {
+    slides,
+    scrollTo(y, tell = () => page.fire("scroll")) {
       root.scrollTop = y;
-      page.fire("scroll");
+      tell();
       page.frame();
     },
     current() {
@@ -500,6 +591,28 @@ test("section row: a page that fits its window starts on the first section", () 
   assert.equal(openProjectPage(2000).current(), "#one");
 });
 
+// On a phone the row is wider than the screen, so the lit pill can be out of sight.
+test("section row: the marked link is slid into view once, not on every scroll", () => {
+  const { scrollTo, slides } = openProjectPage(800, 600);
+  slides.length = 0; // the first link, on load
+  scrollTo(800);
+  assert.deepEqual(slides, [], "the second link is in view already");
+  scrollTo(1198);
+  assert.deepEqual(slides, [120]); // its right edge, 480, less 400, plus 40 to spare
+  scrollTo(1200);
+  assert.deepEqual(slides, [120]);
+
+  assert.deepEqual(openProjectPage(800, 400).slides, [], "a row that fits stays put");
+});
+
+test("section row: it follows a page scrolled inside <html>, and a turned phone", () => {
+  const { page, scrollTo, current } = openProjectPage();
+  scrollTo(800, () => page.fireOnDocument("scroll"));
+  assert.equal(current(), "#two");
+  scrollTo(1198, () => page.fire("resize"));
+  assert.equal(current(), "#three");
+});
+
 test("section row: its backing shows only once it is stuck under the header", () => {
   const { nav, page, scrollTo } = openProjectPage();
   assert.ok(nav.classList.contains("is-unpinned"));
@@ -543,6 +656,11 @@ test("wide tables: a table that scrolls sideways can be reached by keyboard, oth
   for (const name of ["tabindex", "role", "aria-label"])
     assert.equal(wide.getAttribute(name), null);
   assert.equal(fits.getAttribute("tabindex"), "0");
+
+  fits.clientWidth = 300;
+  page.fire("resize");
+  assert.equal(page.frame(), 1, "and the next resize is not ignored");
+  assert.equal(fits.getAttribute("tabindex"), null);
 });
 
 test("project icons: opening a project, by its icon or directly, marks it visited", () => {
@@ -559,7 +677,7 @@ test("project icons: opening a project, by its icon or directly, marks it visite
   assert.equal(stored.size, 2);
 });
 
-// Firefox has no scroll-driven animations, so site.js moves the sky there.
+// Older Safari and Firefox have no scroll-driven animations, so site.js moves the sky there.
 function openSky({ native = false, reduced = false, scrollHeight = 3000 } = {}) {
   const sky = [];
   const motion = {
