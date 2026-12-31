@@ -172,21 +172,20 @@
         <h2>Landform map</h2>
         <p class="section-intro">
           The classifiers read seven bands: three of color, two of infrared, slope and local relief. Elevation is left
-          out on purpose, because an early map that included it turned out to be mostly an elevation map. Every score is
-          on polygons in whole 15° blocks that the model never saw.
+          out on purpose, because an early map that included it turned out to be mostly an elevation map. Every score
+          here is on polygons in whole 15° blocks that the model never saw.
         </p>
         <div class="results-tableWrap" data-region-label="Held-out accuracy by map, scrollable table">
           <table class="results-table">
             <caption>
-              Held-out accuracy by map
+              Held-out accuracy by map. SVM is a support vector machine.
             </caption>
             <thead>
               <tr>
-                <th scope="col">Classifier</th>
+                <th scope="col">Model</th>
                 <th scope="col">Classes</th>
                 <th scope="col">Polygons</th>
                 <th scope="col">Accuracy</th>
-                <th scope="col">Cohen's κ</th>
               </tr>
             </thead>
             <tbody>
@@ -195,21 +194,18 @@
                 <td>7</td>
                 <td>237</td>
                 <td>87.6%</td>
-                <td>0.844</td>
               </tr>
               <tr>
-                <td>Support vector machine</td>
+                <td>SVM</td>
                 <td>7</td>
                 <td>237</td>
                 <td>39.1%</td>
-                <td>0.288</td>
               </tr>
               <tr>
-                <td>Support vector machine</td>
+                <td>SVM</td>
                 <td>4</td>
                 <td>183</td>
                 <td>73.8%</td>
-                <td>0.583</td>
               </tr>
             </tbody>
           </table>

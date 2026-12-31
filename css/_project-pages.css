@@ -16,6 +16,9 @@
 .project-page--orange {
   --accent-rgb: 251, 113, 60;
 }
+.project-page--emerald {
+  --accent-rgb: 74, 222, 128;
+}
 .project-page--rose {
   --accent-rgb: 244, 114, 182;
 }
@@ -132,6 +135,29 @@
 .results-table--text-2 :is(th, td):nth-child(2),
 .results-table--text-3 :is(th, td):nth-child(3) {
   text-align: left;
+}
+
+/* A bar under each row's label, on a log scale. It is drawn from the figure
+   beside it, so it is hidden from screen readers. SVG because the CSP allows no
+   inline styles, and a width attribute is not one. */
+.ratio-bar {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.ratio-bar__track {
+  fill: rgba(255, 255, 255, 0.06);
+}
+
+.ratio-bar__fill {
+  fill: rgb(var(--accent-rgb));
+}
+
+.ratio-bar line {
+  stroke: #0b1220;
+  stroke-width: 2;
 }
 
 /* The buttons that end a project page. As ordinary inline text they touched

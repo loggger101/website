@@ -315,6 +315,24 @@ test("figures a page repeats agree with each other and with the repo", () => {
   assert.ok(
     cardOf("orange").includes(`${polygons} on held-out polygons but ${points} on random points`),
   );
+
+  // The mining results: each bar is drawn by hand from the number beside it.
+  const mining = html["economicspace.html"];
+  const results = [
+    ...mining.matchAll(/ratio-bar__fill" width="([\d.]+)%"[\s\S]*?<td>([\d.,]+)×<\/td>/g),
+  ].map(([, width, ratio]) => ({ width, ratio: Number(ratio.replace(/,/g, "")), shown: ratio }));
+  assert.equal(metric("economicspace.html", "Delivery destinations"), results.length);
+  for (const { width, ratio, shown } of results) {
+    const drawn = Math.abs(Number(width) - 25 * Math.log10(ratio));
+    assert.ok(drawn < 0.1, `economicspace.html: the bar for ${shown}× is ${width}% wide`);
+  }
+  const best = results.reduce((a, b) => (b.ratio < a.ratio ? b : a));
+  assert.equal(figure("economicspace.html", "Cost over revenue, best case"), `${best.shown}×`);
+  const profitable = results.filter(({ ratio }) => ratio <= 1).length;
+  assert.equal(metric("economicspace.html", "Missions that pay for themselves"), profitable);
+  const earns = `costs ${best.shown} times what it earns`;
+  assert.ok(mining.replace(/\s+/g, " ").includes(earns), "economicspace.html: summary");
+  assert.ok(cardOf("emerald").includes(earns), "index.html: the mining card");
 });
 
 // Adding a project touches its page, its homepage card and its neighbours, and a

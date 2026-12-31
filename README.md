@@ -112,12 +112,12 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 | Path | Purpose |
 |---|---|
 | `index.html` | Homepage: about, projects, experience, resume, coursework, contact |
-| `mars-mosaic.html`, `asteroid-belt.html`, `aspire-cures.html`, `drone-target.html`, `star-catalog.html` | Main project pages |
+| `mars-mosaic.html`, `asteroid-belt.html`, `economicspace.html`, `aspire-cures.html`, `drone-target.html`, `star-catalog.html` | Main project pages |
 | `asteroid-catalog.html`, `general-research.html`, `spacecost.html`, `portfolio-website.html`, `ortega-exposure.html`, `blackjack-game.html` | Mini-project pages |
 | `404.html` | Themed page that GitHub Pages serves for unknown URLs |
 | `sitemap.xml`, `robots.txt` | For search engines. A workflow keeps each page's `<lastmod>` in step with git |
 
-`mars-mosaic.html`, `asteroid-belt.html`, `asteroid-catalog.html`, `general-research.html` and `spacecost.html` describe work that lives in other repos. Their figures are a pinned snapshot, named on each page (release tag, package version or research round), and are [refreshed by hand](#figures-from-other-repos).
+`mars-mosaic.html`, `asteroid-belt.html`, `economicspace.html`, `asteroid-catalog.html`, `general-research.html` and `spacecost.html` describe work that lives in other repos. Their figures are a pinned snapshot, named on each page (release tag, package version, run or research round), and are [refreshed by hand](#figures-from-other-repos).
 
 ### Styles and scripts
 
@@ -143,7 +143,7 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 | `assets/galaxy.webp`, `assets/galaxy.svg`, `assets/stars-*.svg`, `assets/noise.svg` | Star layers, dither noise and the galaxy. `galaxy.webp` is what the sky loads; `galaxy.svg` is the source it is rendered from |
 | `assets/projects/` | Charts and videos for the project pages, one folder per project |
 | `data/kaggle_stats.json` | [Dataset stats](#kaggle-stats), written by a workflow |
-| `assets/share/og.jpg`, `assets/share/og-aspire.jpg`, `assets/share/og-belt.jpg`, `assets/share/og-drone.jpg`, `assets/share/og-mars.jpg`, `assets/share/og-star.jpg` | 1200×630 share cards. Main project pages have their own; every other page uses `assets/share/og.jpg` |
+| `assets/share/og.jpg`, `assets/share/og-aspire.jpg`, `assets/share/og-belt.jpg`, `assets/share/og-drone.jpg`, `assets/share/og-mars.jpg`, `assets/share/og-mining.jpg`, `assets/share/og-star.jpg` | 1200×630 share cards. Main project pages have their own; every other page uses `assets/share/og.jpg` |
 | `assets/icons/favicon.svg`, `assets/icons/favicon-16.png`, `assets/icons/favicon-32.png`, `assets/icons/apple-touch-icon.png`, `assets/icons/android-chrome-192.png`, `assets/icons/android-chrome-512.png`, `site.webmanifest` | Icons for tabs and home screens |
 
 Charts are lossless WebP, about a third the size of the PNGs they were converted from, with identical pixels. The four Mars mosaics are a JPEG: they are photographs in all but name, and a lossless copy is over twice the size. The inline drone demo ships as both WebM/VP9 and MP4: the `<source>` order hands most browsers the smaller WebM and leaves MP4 as the fallback.
@@ -155,7 +155,7 @@ Charts are lossless WebP, about a third the size of the PNGs they were converted
 | `scripts/serve.mjs` | [Preview server](#local-development) |
 | `scripts/render-galaxy.mjs` | Bakes `assets/galaxy.svg` to `assets/galaxy.webp` through headless Chrome. See [Sky layers](#sky-layers) |
 | `scripts/generate-starfield.mjs` | Regenerates `assets/stars-far.svg`, `assets/stars-mid.svg` and `assets/stars-near.svg` |
-| `scripts/generate-og-card.ps1` | Regenerates the share cards: `-Variant default`, `drone`, `star`, `aspire`, `belt`, `mars` or `all` |
+| `scripts/generate-og-card.ps1` | Regenerates the share cards: `-Variant default`, `drone`, `star`, `aspire`, `belt`, `mars`, `mining` or `all` |
 | `tests/` | The [test suite](#tests) |
 | `.github/workflows/` | Kaggle stats, sitemap dates, resume and CV dates, tests, formatting. Every job stops after 10 minutes. Node jobs use `node-version: "lts/*"`, so they cannot strand on an end-of-life Node the way a pinned `"20"` did |
 | `.prettierrc.json`, `.prettierignore` | 2-space indent, 100 columns (120 for HTML); skips `data/kaggle_stats.json` and binary files |
@@ -173,7 +173,7 @@ Several files have to agree about a project. The tests notice when a step from 1
 4. **Card.** Add it at the **top** of its homepage grid, with the matching accent class, `data-project="<slug>"` and an [inline SVG icon](#project-icons).
 5. **Order.** Point the page's "Next project" link at the project that used to be first, and the oldest page's link at the new one. See [Project order](#project-order).
 6. **Listings.** Add the page to `sitemap.xml` with any `<lastmod>` date, which a workflow then corrects, to [Pages](#pages) above and, for a main project, to `404.html`.
-7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1` and a place in [Assets and documents](#assets-and-documents). Look at the result: a title over about 18 characters runs off the edge without a warning. Mini projects use `assets/share/og.jpg`.
+7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1` and a place in [Assets and documents](#assets-and-documents). Look at the result: a title over about 17 characters, or a line under it over about 40, runs off the edge without a warning. Mini projects use `assets/share/og.jpg`.
 8. **Figures.** If the numbers come from another repo, name the release on the page. See [Figures from other repos](#figures-from-other-repos).
 
 ## Conventions
@@ -193,6 +193,7 @@ These pages quote numbers from other repos, and nothing here notices when one ch
 | Asteroid catalog | The notes on the newest [data release](https://github.com/loggger101/AsteroidCatalog/releases). The number of releases counts only those tagged `data-`. The mistakes its highlights mention are in that repo's README |
 | Drone target model | The README and `results/` folder of [its repo](https://github.com/loggger101/drone-target-id). They describe finished training runs, so they change only if the model is trained again |
 | Mars Global Mosaic | The README and `docs/contributions.md` of [its repo](https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data), which is finished. The lava-tube share is in the table on map sheet 17c. The two pictures are cut from sheets 08 and 17c in its `Mars Project/Global60/layouts/` folder |
+| Asteroid mining pipeline | The results table is the newest `runs/*/record.json` in [spaceruns](https://github.com/loggger101/spaceruns) with all eight destinations: `best_obj`, `median_obj` and `rows_out` of each. The rest is in the README of [economicspace](https://github.com/loggger101/economicspace) ("Every destination at this release") and in [spacemission](https://github.com/loggger101/spacemission)'s `MODEL.md` ("What the model does not capture"). The bars are widths in the page: 25% for each factor of ten, and a test checks them against the table |
 | General Research library | Row counts of the CSV files at the top of [its repo](https://github.com/loggger101/General_Research): sources by tier, hosted full texts, and revision candidates, open and closed together. The applied ones are the closed rows with that status. The domains are its numbered folders, and the round is the newest in its research log |
 | spacecost | The tables in its `reference/` folder and its README, at the newest [tag](https://github.com/loggger101/spacecost/tags). Its Releases page lags far behind its tags |
 | Star cataloguing model | The README and `results/` folder of [its repo](https://github.com/loggger101/star-spectral-classifier), which describe a finished training run too |
@@ -211,6 +212,7 @@ Each project carries one accent. A class sets `--accent-rgb`, which the styleshe
 |---|---|---|
 | `.project-card--orange` / `.project-page--orange` | Mars Global Mosaic | `251,113,60` |
 | `.project-card--rose` / `.project-page--rose` | Asteroid belt paper | `244,114,182` |
+| `.project-card--emerald` / `.project-page--emerald` | Asteroid mining pipeline | `74,222,128` |
 | `.project-card--green` / `.project-page--green` | AspireCURES website | `30,158,150` |
 | `.project-card--teal` / `.project-page--teal` | Drone target identification | `34,211,238` |
 | `.project-card--blue` / `.project-page--blue` | Star cataloguing | `99,179,237` |

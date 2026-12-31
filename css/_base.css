@@ -81,6 +81,9 @@
 .project-card--orange {
   --accent-rgb: 251, 113, 60;
 }
+.project-card--emerald {
+  --accent-rgb: 74, 222, 128;
+}
 .project-card--rose {
   --accent-rgb: 244, 114, 182;
 }
