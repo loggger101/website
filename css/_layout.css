@@ -87,20 +87,6 @@
   font-size: var(--fs-md);
   letter-spacing: 0.02em;
 }
-/* Homepage only: what I do, and the three things a visitor came for. */
-.hero-lead {
-  max-width: 38rem;
-  margin-top: 0.75rem;
-  color: #dbe4f0;
-  font-size: var(--fs-lg);
-  line-height: 1.5;
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1rem;
-}
 /* Wrapper for the "← All projects" / "← Home" button in subpage headers. */
 .header-back {
   color: #a0aec0;
