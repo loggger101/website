@@ -13,6 +13,9 @@
 .project-page--green {
   --accent-rgb: 30, 158, 150;
 }
+.project-page--orange {
+  --accent-rgb: 251, 113, 60;
+}
 .project-page--rose {
   --accent-rgb: 244, 114, 182;
 }
@@ -428,6 +431,12 @@
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
+}
+
+/* Text that goes on after a figure: the intro's own margin pulls it up, for the
+   heading it normally follows. */
+.project-figure + .section-intro {
+  margin-top: 1rem;
 }
 
 .project-figure__img {

@@ -295,16 +295,25 @@ test("figures a page repeats agree with each other and with the repo", () => {
   assert.equal(metric("asteroid-belt.html", "Classified asteroids"), counts[0]);
   const assumed = Math.round((100 * counts[2]) / sum(counts));
   assert.match(html["asteroid-belt.html"], new RegExp(`They are ${assumed}% of the main belt`));
-  const card = html["index.html"]
-    .split('project-card--rose">')[1]
-    .split("</li>")[0]
-    .replace(/\s+/g, " ");
+  const cardOf = (accent) =>
+    html["index.html"].split(`project-card--${accent}">`)[1].split("</li>")[0].replace(/\s+/g, " ");
+  const card = cardOf("rose");
   const paper = (label) => figure("asteroid-belt.html", label);
   assert.ok(card.includes(`${paper("Classified asteroids")} classified asteroids`));
   assert.ok(
     card.includes(
       `from ${paper("S/C crossover, uncorrected")} to ${paper("S/C crossover, corrected")}`,
     ),
+  );
+
+  // One Mars map scored two ways. The lower score must not be the one left out.
+  const mars = (label) => figure("mars-mosaic.html", label);
+  const [polygons, points] = [mars("Accuracy on held-out polygons"), mars("Accuracy on random")];
+  assert.match(html["mars-mosaic.html"], new RegExp(`the lead map\\)</td>[\\s\\S]*?>${polygons}<`));
+  const limits = html["mars-mosaic.html"].split('id="limitations"')[1].replace(/\s+/g, " ");
+  assert.ok(limits.includes(`the U-Net's map scores ${points}`), "mars-mosaic.html: limitations");
+  assert.ok(
+    cardOf("orange").includes(`${polygons} on held-out polygons but ${points} on random points`),
   );
 });
 

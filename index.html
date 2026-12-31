@@ -165,6 +165,52 @@
         <h2>Projects</h2>
         <p class="section-intro">Selected projects with links to pages, datasets, and technical writeups.</p>
         <ul class="projects-grid" role="list">
+          <!-- Mars Global Mosaic -->
+          <li class="project-card project-card--enhanced project-card--orange">
+            <a aria-label="Open Mars Global Mosaic page" class="project-card__media" href="mars-mosaic.html">
+              <div class="project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="mars-mosaic"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <circle cx="12" cy="12" r="8.8" />
+                    <path d="M5.6 13.2c2.1-1.2 3.6.4 5.6-.2s3.5-1.5 7-.4" />
+                    <circle cx="9.2" cy="8.1" r="1.4" />
+                    <circle class="fill" cx="14.6" cy="16.6" r="1" /></svg
+                ></span>
+                <div class="project-badges">
+                  <span class="tag">Remote Sensing</span>
+                  <span class="tag">GIS</span>
+                  <span class="tag">Deep Learning</span>
+                </div>
+              </div>
+              <h3>Mars Global Mosaic</h3>
+              <p class="project-subtitle">Mapping landforms in color, infrared and topography</p>
+            </a>
+            <div class="project-card__content">
+              <p>
+                Four mosaics of Mars put on one 200 m grid and sorted into seven landforms. The U-Net's map scores 87.6%
+                on held-out polygons but 49.6% on random points, and I report both.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> ArcGIS Pro, ArcPy, GDAL, Python, U-Net, SVM</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data"
+                  aria-label="GitHub: Mars Global Mosaic"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+                <a
+                  class="link-chip link-chip--ghost"
+                  href="https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data/blob/main/Mars%20Remote%20Sensing%20Project/Deliverables/Final/paper/mars_global_mosaic.pdf"
+                  aria-label="Paper: Mars Global Mosaic"
+                  rel="noopener"
+                  target="_blank"
+                  >Paper</a
+                >
+              </div>
+            </div>
+          </li>
           <!-- Asteroid Belt Compositional Gradient -->
           <li class="project-card project-card--enhanced project-card--rose">
             <a
@@ -189,7 +235,7 @@
               <p class="project-subtitle">Testing whether the snow line sorted the asteroid belt</p>
             </a>
             <div class="project-card__content">
-              <p class="project-body">
+              <p>
                 Single-author paper on 161,659 classified asteroids. Correcting for collisional families and brightness
                 bias moves the change from rocky to carbon-rich asteroids inward, from 2.84 au to 2.41–2.47 au. That
                 favors the carbon-rich ones having arrived from beyond Jupiter.
@@ -233,7 +279,7 @@
               <p class="project-subtitle">Patient–researcher clinical trial matching platform</p>
             </a>
             <div class="project-card__content">
-              <p class="project-body">
+              <p>
                 I designed, built, and maintain the site that connects patients with clinical trials, research studies,
                 and specialists for rare white matter diseases and other neurodegenerative conditions: nine disease
                 programs, serverless registration, and a research feed.
@@ -270,7 +316,7 @@
               <p class="project-subtitle">Object detection and live target classification</p>
             </a>
             <div class="project-card__content">
-              <p class="project-body">
+              <p>
                 YOLO cuts the objects out of aerial video, then a CNN with two heads decides what each one is and
                 whether it is a valid target. On 27,362 held-out images it picks the right one of 11 classes 87.1% of
                 the time.
@@ -327,7 +373,7 @@
               <p class="project-subtitle">Spectral classification and stellar type prediction</p>
             </a>
             <div class="project-card__content">
-              <p class="project-body">
+              <p>
                 A CNN that reads a star's spectral type from a Pan-STARRS color image, without a spectrum. It gets the
                 letter right 84.3% of the time on its own test images, and 82.3% on 6,944 bright stars from a separate
                 set.

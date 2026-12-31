@@ -9,6 +9,7 @@
 #   star     -> og-star.jpg     Star Cataloguing project card (blue accent)
 #   aspire   -> og-aspire.jpg   AspireCURES Website project card (teal accent)
 #   belt     -> og-belt.jpg     Asteroid Belt Gradient paper card (rose accent)
+#   mars     -> og-mars.jpg     Mars Global Mosaic project card (orange accent)
 #
 # JPEG is used instead of PNG because the card is gradient-heavy with no
 # transparency — q=88 gives a 3-4x size reduction over PNG with no visible
@@ -20,14 +21,15 @@
 #   .\scripts\generate-og-card.ps1 -Variant star
 #   .\scripts\generate-og-card.ps1 -Variant aspire
 #   .\scripts\generate-og-card.ps1 -Variant belt
-#   .\scripts\generate-og-card.ps1 -Variant all     # regenerate all five
+#   .\scripts\generate-og-card.ps1 -Variant mars
+#   .\scripts\generate-og-card.ps1 -Variant all     # regenerate them all
 #
 # If you tweak any of the values (size, gradient stops, fonts, copy), keep
 # the dimensions at 1200x630 to stay inside the OG / Twitter
 # "summary_large_image" recommended aspect ratio.
 
 param(
-  [ValidateSet('default','drone','star','aspire','belt','all')]
+  [ValidateSet('default','drone','star','aspire','belt','mars','all')]
   [string] $Variant = 'default'
 )
 
@@ -89,6 +91,17 @@ $variants = @{
     GlyphY     = 200
     Title      = 'Asteroid Belt'
     Subtitle   = 'Research paper  {0}  161,659 asteroids'
+  }
+  'mars' = @{
+    Out        = 'og-mars.jpg'
+    AccentRgb  = @(251, 113, 60)   # orange, matches .project-card--orange
+    GlowRgb    = @(251, 113, 60)
+    Glyph      = [char]0x2642      # astronomers' symbol for Mars
+    GlyphSize  = 240
+    GlyphX     = 100
+    GlyphY     = 185
+    Title      = 'Mars Mosaic'
+    Subtitle   = 'Four mosaics, one map  {0}  87% of the planet'
   }
 }
 
@@ -267,7 +280,7 @@ function New-OgCard {
 # Resolve the repo-root path relative to this script.
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot '..')
 
-$toRender = if ($Variant -eq 'all') { @('default','drone','star','aspire','belt') } else { @($Variant) }
+$toRender = if ($Variant -eq 'all') { @('default','drone','star','aspire','belt','mars') } else { @($Variant) }
 foreach ($v in $toRender) {
   New-OgCard -Cfg $variants[$v] -RepoRoot $repoRoot
 }
