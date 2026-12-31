@@ -4,7 +4,7 @@
    - Contact form Formspree submission
    - Wide tables and rows of links under the keyboard
    - Project icon "visited" twinkle state via localStorage
-   - The lit pill in a project page's section row
+   - The lit link for the section being read: section row, or the homepage menu
    - Sky parallax for browsers without scroll-driven animations
 */
 
@@ -272,12 +272,16 @@
   // inside the (horizontally scrolling) bar, and flag whether the bar is
   // currently pinned so it can drop its frosted tray while it is not.
   //
+  // The homepage has no such row: there the site menu lists the page's sections
+  // and gets the same highlight. Everywhere else the menu leads to other pages,
+  // so it has no #links to light.
+  //
   // Deliberately position-based rather than IntersectionObserver: sections here
   // vary wildly in height and several are shorter than the viewport, so "last
   // section whose top has passed the line" gives a stable answer where an
   // observer band would leave gaps.
   function setUpSectionNavSpy() {
-    var nav = document.querySelector(".section-nav");
+    var nav = document.querySelector(".section-nav") || document.querySelector(".site-nav__menu");
     if (!nav) return;
 
     var items = [];
@@ -430,9 +434,8 @@
     } catch (e) {}
   }
 
-  // Track which project icons the user has already opened so the twinkle
-  // animation stops being noise. markSubpageVisited() (called below) writes
-  // the same localStorage keys when a user lands on a subpage directly.
+  // An icon twinkles until its project has been opened. The project's own page
+  // writes that down, in markSubpageVisited(), however the reader got there.
   function setUpProjectIconVisitedState() {
     function applyVisitedState(link) {
       var id = link.dataset.project;
@@ -449,17 +452,6 @@
     links.forEach(function (link) {
       if (!link.dataset.project) return;
       applyVisitedState(link);
-      link.addEventListener(
-        "click",
-        function () {
-          var id = link.dataset.project;
-          try {
-            localStorage.setItem("projectIconUsed:" + id, "1");
-          } catch (e) {}
-          applyVisitedState(link);
-        },
-        { passive: true },
-      );
     });
 
     // Back from a project page usually restores this one from the browser's

@@ -109,6 +109,7 @@
         <ul class="site-nav__menu" role="list">
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#resume">Resume</a></li>
           <li><a href="#coursework">Coursework</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -119,6 +120,15 @@
       <div class="container header-content">
         <h1 class="site-title">Logan M Edwards</h1>
         <p class="site-tagline">Astronomy &amp; Astrophysics • Planetary Science</p>
+        <p class="hero-lead">
+          Florida Tech undergraduate, graduating May 2027. I study asteroids, Mars and stars with deep learning and
+          statistics, and I build the web platforms of two rare-disease organizations.
+        </p>
+        <p class="hero-actions">
+          <a class="btn" href="#projects">See projects</a>
+          <a class="btn btn-ghost" href="Logan_Edwards_Resume_ATS.pdf" rel="noopener" target="_blank">Resume (PDF)</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </p>
       </div>
     </header>
     <main class="container" id="main">
@@ -134,17 +144,21 @@
         <p>
           Alongside my studies, I serve as Chief Technology Officer of AspireCURES and Vice President of Database
           Management at the Sisters' Hope Foundation, where I build and maintain the web platforms and patient databases
-          that connect families affected by rare neurological diseases with clinical trials and research. This site
-          collects my projects, resume, and contact information. Please feel free to reach out.
+          that connect families affected by rare neurological diseases with clinical trials and research.
         </p>
         <ul class="skills" aria-label="Core skills and tools" role="list">
           <li>Python</li>
           <li>PyTorch</li>
           <li>TensorFlow / Keras</li>
           <li>Computer Vision</li>
-          <li>Deep Learning</li>
+          <li>Statistics</li>
+          <li>Photometry</li>
+          <li>Orbital Mechanics</li>
+          <li>ArcGIS Pro / GDAL</li>
+          <li>LaTeX</li>
           <li>HTML / CSS / JS</li>
           <li>Cloudflare</li>
+          <li>Docker</li>
         </ul>
       </section>
       <section class="section" id="projects">
@@ -177,11 +191,10 @@
             <div class="project-card__content">
               <p class="project-body">
                 Single-author paper on 161,659 classified asteroids. Correcting for collisional families and brightness
-                bias moves the change from rocky to carbon-rich asteroids inward, from 2.84 au to 2.41–2.47 au.
+                bias moves the change from rocky to carbon-rich asteroids inward, from 2.84 au to 2.41–2.47 au. That
+                favors the carbon-rich ones having arrived from beyond Jupiter.
               </p>
-              <p class="project-tech project-body">
-                <strong>Tech:</strong> Python, NumPy, SciPy, pandas, Matplotlib, LaTeX
-              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, NumPy, SciPy, pandas, Matplotlib, LaTeX</p>
               <div aria-label="Project links" class="project-actions-row" role="group">
                 <a
                   class="link-chip"
@@ -199,34 +212,6 @@
                   target="_blank"
                   >Paper source</a
                 >
-              </div>
-              <!-- Hover / focus overlay (CONTENT AREA ONLY) -->
-              <div aria-hidden="true" class="project-card__overlay">
-                <div class="overlay-box">
-                  <p class="overlay-label">Quick view</p>
-                  <p class="overlay-text">
-                    The corrected gradient is too gradual for a fixed snow line, and favors carbon-rich asteroids having
-                    arrived from beyond Jupiter.
-                  </p>
-                  <div class="overlay-actions">
-                    <a
-                      class="btn btn-sm"
-                      tabindex="-1"
-                      href="https://github.com/loggger101/asteroid-belt-gradient"
-                      rel="noopener"
-                      target="_blank"
-                      >View on GitHub</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://github.com/loggger101/asteroid-belt-gradient/tree/main/paper"
-                      rel="noopener"
-                      target="_blank"
-                      >Paper source</a
-                    >
-                  </div>
-                </div>
               </div>
             </div>
           </li>
@@ -249,35 +234,15 @@
             </a>
             <div class="project-card__content">
               <p class="project-body">
-                Designed, built, and maintain the public website for AspireCURES, connecting patients with clinical
-                trials, research studies, and specialists for rare white matter diseases and other neurodegenerative
-                conditions.
+                I designed, built, and maintain the site that connects patients with clinical trials, research studies,
+                and specialists for rare white matter diseases and other neurodegenerative conditions: nine disease
+                programs, serverless registration, and a research feed.
               </p>
-              <p class="project-tech project-body">
+              <p class="project-tech">
                 <strong>Tech:</strong> HTML/CSS/JS, Cloudflare Pages + Functions, Zoho CRM, GitHub Actions
               </p>
               <div aria-label="Project links" class="project-actions-row" role="group">
                 <a class="link-chip" href="https://www.aspirecures.com/" rel="noopener" target="_blank">Live site</a>
-              </div>
-              <!-- Hover / focus overlay (CONTENT AREA ONLY) -->
-              <div aria-hidden="true" class="project-card__overlay">
-                <div class="overlay-box">
-                  <p class="overlay-label">Quick view</p>
-                  <p class="overlay-text">
-                    Launch build, Squarespace-to-Cloudflare replatform, serverless registration, and a research feed
-                    across nine disease programs.
-                  </p>
-                  <div class="overlay-actions">
-                    <a
-                      class="btn btn-sm"
-                      tabindex="-1"
-                      href="https://www.aspirecures.com/"
-                      rel="noopener"
-                      target="_blank"
-                      >Visit aspirecures.com</a
-                    >
-                  </div>
-                </div>
               </div>
             </div>
           </li>
@@ -306,10 +271,11 @@
             </a>
             <div class="project-card__content">
               <p class="project-body">
-                YOLO-based live detection + custom multi-output CNN classifier pipeline to distinguish valid targets
-                from background and non-target objects in aerial imagery/video.
+                YOLO cuts the objects out of aerial video, then a CNN with two heads decides what each one is and
+                whether it is a valid target. On 27,362 held-out images it picks the right one of 11 classes 87.1% of
+                the time.
               </p>
-              <p class="project-tech project-body"><strong>Tech:</strong> Python, YOLO, Keras/TensorFlow, OpenCV</p>
+              <p class="project-tech"><strong>Tech:</strong> Python, YOLO, Keras/TensorFlow, OpenCV</p>
               <div aria-label="Project links" class="project-actions-row" role="group">
                 <a
                   class="link-chip"
@@ -337,41 +303,6 @@
                 >
                 <span class="kaggle-stats" data-kaggle-dataset="loggger/fpv-images"></span>
               </div>
-              <!-- Hover / focus overlay (CONTENT AREA ONLY) -->
-              <div aria-hidden="true" class="project-card__overlay">
-                <div class="overlay-box">
-                  <p class="overlay-label">Quick view</p>
-                  <p class="overlay-text">
-                    Real-time detection + classifier workflow to separate valid targets from background/non-targets.
-                  </p>
-                  <div class="overlay-actions">
-                    <a
-                      class="btn btn-sm"
-                      tabindex="-1"
-                      href="https://www.kaggle.com/datasets/loggger/fpv-images"
-                      rel="noopener"
-                      target="_blank"
-                      >View on Kaggle</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://github.com/loggger101/drone-target-id"
-                      rel="noopener"
-                      target="_blank"
-                      >View on GitHub</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://docs.google.com/document/d/1U_3uNBDcOX55h1ZSNn_pcUpBKPVT5tdFH6aje8d4m5E/edit?usp=drive_link"
-                      rel="noopener"
-                      target="_blank"
-                      >Report / Writeup</a
-                    >
-                  </div>
-                </div>
-              </div>
             </div>
           </li>
           <!-- Star Cataloguing -->
@@ -397,10 +328,11 @@
             </a>
             <div class="project-card__content">
               <p class="project-body">
-                CNN pipeline to catalog and classify stars by spectral type using standardized survey images and
-                metadata from sources like Gaia and Pan-STARRS with implementations for several others.
+                A CNN that reads a star's spectral type from a Pan-STARRS color image, without a spectrum. It gets the
+                letter right 84.3% of the time on its own test images, and 82.3% on 6,944 bright stars from a separate
+                set.
               </p>
-              <p class="project-tech project-body"><strong>Tech:</strong> Python, TensorFlow, Gaia, Pan-STARRS</p>
+              <p class="project-tech"><strong>Tech:</strong> Python, TensorFlow, Gaia, Pan-STARRS</p>
               <div aria-label="Project links" class="project-actions-row" role="group">
                 <a
                   class="link-chip"
@@ -427,39 +359,6 @@
                   >Writeup</a
                 >
                 <span class="kaggle-stats" data-kaggle-dataset="loggger/star-image-bundles"></span>
-              </div>
-              <!-- Hover / focus overlay (CONTENT AREA ONLY) -->
-              <div aria-hidden="true" class="project-card__overlay">
-                <div class="overlay-box">
-                  <p class="overlay-label">Quick view</p>
-                  <p class="overlay-text">Catalog + image pipeline for stellar spectral type.</p>
-                  <div class="overlay-actions">
-                    <a
-                      class="btn btn-sm"
-                      tabindex="-1"
-                      href="https://www.kaggle.com/datasets/loggger/star-image-bundles"
-                      rel="noopener"
-                      target="_blank"
-                      >View on Kaggle</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://github.com/loggger101/star-spectral-classifier"
-                      rel="noopener"
-                      target="_blank"
-                      >View on GitHub</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://docs.google.com/document/d/1FZcBY3jxwTOmFkYY4g2otr7JUMC5jZKCfW_FAmLeRCM/edit?usp=drive_link"
-                      rel="noopener"
-                      target="_blank"
-                      >Report / Writeup</a
-                    >
-                  </div>
-                </div>
               </div>
             </div>
           </li>
@@ -623,6 +522,50 @@
           </li>
         </ul>
       </section>
+      <section class="section" id="experience">
+        <h2>Experience &amp; Education</h2>
+        <ul class="timeline" role="list">
+          <li class="timeline__item">
+            <p class="timeline__dates">Aug 2025 – Present</p>
+            <div>
+              <h3>Chief Technology Officer</h3>
+              <p class="timeline__place">AspireCURES</p>
+              <p>
+                I direct all web development and technical operations. I led the move from Squarespace to Cloudflare
+                Pages, and maintain serverless patient registration and a research feed across nine disease programs.
+              </p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__dates">May 2025 – Present</p>
+            <div>
+              <h3>Vice President of Database Management</h3>
+              <p class="timeline__place">Sisters' Hope Foundation</p>
+              <p>
+                I manage the patient database of a global rare-disease nonprofit, and moved its 167-page website from
+                Squarespace to Cloudflare Pages. I started here as an intern in June 2021 and became Program Support
+                Associate in June 2024.
+              </p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__dates">Aug 2024 – May 2027 (expected)</p>
+            <div>
+              <h3>B.S. in Astronomy &amp; Astrophysics</h3>
+              <p class="timeline__place">Florida Institute of Technology</p>
+              <p>Second major in Planetary Science and a minor in Sustainability.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__dates">Jun – Aug 2025</p>
+            <div>
+              <h3>Study Abroad</h3>
+              <p class="timeline__place">University of Oxford</p>
+              <p>Differential equations, and scientific and technical communication.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
       <section class="section" id="resume">
         <h2>Resume &amp; CV</h2>
         <div class="doc-set">
@@ -742,6 +685,7 @@
         <nav aria-label="Site navigation" class="footer-nav">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
           <a href="#resume">Resume</a>
           <a href="#coursework">Coursework</a>
           <a href="#contact">Contact</a>

@@ -161,6 +161,30 @@ test("no stylesheet removes a focus outline outright", () => {
   }
 });
 
+// A card's link is its band, with an ::after stretched over the rest. Each of these
+// on the band makes it the box the ::after is measured from, and the lower half of
+// the card stops working. A filter on hover did it only under the pointer.
+test("the whole of a homepage card opens its project", () => {
+  const css = read("css/_homepage-cards.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selectors, body]) => ({
+    selectors: selectors.split(",").map((s) => s.trim()),
+    body,
+  }));
+  for (const band of [".project-card__media", ".mini-project-card__media"]) {
+    const stretched = rules.find((rule) => rule.selectors.includes(`${band}::after`));
+    assert.match(stretched?.body ?? "", /position: absolute;\s*inset: 0;/, band);
+    for (const { selectors, body } of rules) {
+      if (!selectors.some((s) => s.replace(/:(hover|focus-visible|focus)$/, "").endsWith(band)))
+        continue;
+      assert.doesNotMatch(
+        body,
+        /(^|[\s;])(position|transform|translate|scale|rotate|perspective|filter|backdrop-filter|contain|will-change):/,
+        selectors.join(", "),
+      );
+    }
+  }
+});
+
 // The project figures are refreshed by hand, and a headline number is easy to
 // update without the table it sums, or the other way round.
 test("figures a page repeats agree with each other and with the repo", () => {
@@ -535,6 +559,7 @@ test("buttons and the current section still show in high contrast", () => {
     .join("\n");
   assert.match(forced, /^\s*\.btn \{\s*border: 1px solid;/m);
   assert.match(forced, /^\s*\.section-nav a\.is-current \{\s*background: Highlight;/m);
+  assert.match(forced, /^\s*\.site-nav__menu a::after \{\s*background: Highlight;/m);
 });
 
 // When a chart does not load, the browser writes its alt text in the white box
@@ -581,8 +606,6 @@ test("links on a page that read the same go to the same place", () => {
   for (const page of pages) {
     const places = new Map();
     for (const [, attributes, content] of html[page].matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a\s*>/g)) {
-      // The hover panels repeat their card's links, hidden from screen readers.
-      if (/tabindex="-1"/.test(attributes)) continue;
       const text = content
         .replace(/<[^>]*>/g, " ")
         .replace(/\s+/g, " ")

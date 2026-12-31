@@ -166,12 +166,21 @@
   transition: transform 200ms ease;
 }
 .site-nav__menu a:hover,
-.site-nav__menu a:focus-visible {
+.site-nav__menu a:focus-visible,
+.site-nav__menu a.is-current {
   color: #fff;
 }
+/* .is-current is the homepage section being read (setUpSectionNavSpy). */
 .site-nav__menu a:hover::after,
-.site-nav__menu a:focus-visible::after {
+.site-nav__menu a:focus-visible::after,
+.site-nav__menu a.is-current::after {
   transform: scaleX(1);
+}
+/* High contrast drops gradients, and the underline is nothing else. */
+@media (forced-colors: active) {
+  .site-nav__menu a::after {
+    background: Highlight;
+  }
 }
 .site-nav__menu a:focus-visible {
   outline: 2px solid rgba(109, 177, 240, 0.55);

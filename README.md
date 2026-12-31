@@ -75,6 +75,7 @@ node --test tests/*.test.js
 - Headline figures match the tables, counts and files behind them, and one given twice on a page is the same both times. A figure that is only in another repo cannot be checked here.
 - Every title (60 characters) and description (160) is unique and short enough for a search result to show whole.
 - Links on a page that read the same go to the same place.
+- The whole of a homepage card opens its project, not only the band at its top.
 - Every box that scrolls can be reached and scrolled by keyboard. A new one fails the test until it is given a way in.
 - A page title is held to the width of the window, so its words stay whole when a phone's text size is turned up.
 - In high contrast, where backgrounds are dropped, a button keeps a border and the current section keeps its highlight.
@@ -110,7 +111,7 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Homepage: about, projects, resume, coursework, contact |
+| `index.html` | Homepage: about, projects, experience, resume, coursework, contact |
 | `asteroid-belt.html`, `aspire-cures.html`, `drone-target.html`, `star-catalog.html` | Main project pages |
 | `asteroid-catalog.html`, `general-research.html`, `spacecost.html`, `portfolio-website.html`, `ortega-exposure.html`, `blackjack-game.html` | Mini-project pages |
 | `404.html` | Themed page that GitHub Pages serves for unknown URLs |
@@ -126,7 +127,7 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 | `css/_motion.css` | The four [sky layers](#sky-layers), their drift and their scroll parallax |
 | `css/_layout.css` | Container, site header, footer, sections, buttons |
 | `css/_nav.css` | Skip link, sticky primary nav, About skills chip row |
-| `css/_homepage-cards.css` | Project icons and their twinkle, main and mini cards, Kaggle stats, coursework, resume buttons, contact form, footer menu and links |
+| `css/_homepage-cards.css` | Project icons and their twinkle, main and mini cards, Kaggle stats, experience timeline, coursework, resume buttons, contact form, footer menu and links |
 | `css/_minis.css` | Blackjack and Ortega widgets, and the source viewers under them |
 | `css/_project-pages.css` | Metric grid, results table, sticky section nav, TL;DR, next-project card, figures and videos |
 | `css/_print.css` | [Print rules](#print) |
@@ -228,14 +229,17 @@ Each icon on a homepage card is an inline SVG line drawing (`<svg class="project
 
 Draw a new one on the same 24-unit grid as outlines only, with `class="fill"` reserved for small solid details. Stroke width, caps and color all come from `.project-icon` in `css/_homepage-cards.css`, and hover tints it with the card's accent.
 
-An icon twinkles until the visitor has seen that project. Two things write the `projectIconUsed:<slug>` flag to localStorage:
-
-1. **A click on the homepage:** `setUpProjectIconVisitedState()` in `js/site.js`, using the icon's `data-project`.
-2. **A direct visit to the page:** `markSubpageVisited()`, using the `data-mark-visited` on its `<body>`.
-
-Both attributes must hold the same slug. The icon then picks up `.is-visited` on the next homepage visit.
+An icon twinkles until the visitor has seen that project. The project's page writes a `projectIconUsed:<slug>` flag to localStorage when it opens (`markSubpageVisited()` in `js/site.js`, from the `data-mark-visited` on its `<body>`), and the homepage reads it (`setUpProjectIconVisitedState()`, from the icon's `data-project`). Both attributes must hold the same slug.
 
 An animation that never ends, like this one, may only change `transform`, `translate`, `rotate`, `scale` or `opacity`, which the graphics chip handles by itself. The twinkle used to change `box-shadow` too, which kept the processor of a simulated phone 60% busy on an idle homepage; fading in a second glow instead looks the same and brought that to 0.4%.
+
+### Homepage cards
+
+Everything a card has to say is on it. Main cards used to swap their text for a "Quick view" panel under the pointer, which hid the description and the links from anyone who moved toward them.
+
+The band at the top of a card is its one link, and `.project-card__media::after` stretches that link over the whole card, with the chips lifted above it. That works only while the card is the box the `::after` is measured from. A `position`, `transform` or `filter` on the band takes over that role, and the lower half of the card stops answering clicks.
+
+The main cards give a result, not only a description. Each figure on one is on that project's page too, so change both. The experience entries come from the [resume and CV](#resume-and-cv-dates).
 
 ### Type scale
 
@@ -243,7 +247,7 @@ An animation that never ends, like this one, may only change `transform`, `trans
 
 | Token | Size | Typical use |
 |---|---|---|
-| `--fs-2xs` | `0.78rem` | Uppercase eyebrow labels: `.tag`, `.tl-dr__label`, `.overlay-label` |
+| `--fs-2xs` | `0.78rem` | Uppercase eyebrow labels: `.tag`, `.tl-dr__label` |
 | `--fs-xs` | `0.84rem` | Fine print: metric labels and hints, footer, `.section-nav` pills, form labels |
 | `--fs-sm` | `0.92rem` | The workhorse. Most body and UI text, tables, chips, small buttons |
 | `--fs-md` | `1rem` | Buttons, section intros, card headings, tagline |
@@ -265,6 +269,8 @@ In a `.results-table`, every column after the first is right-aligned, which line
 `--site-nav-h` (in `css/_base.css`) is the height of the sticky primary nav, and `.site-nav` sets `height` from it rather than deriving height from padding. The project pages' `.section-nav` pins at `top: var(--site-nav-h)` so the two bars stack flush. If the primary nav ever grows a row, change the variable, not the padding.
 
 `.section-nav` styles the **pinned** look by default: a frosted tray, with the same tint and blur as `.site-nav` so the pair reads as one bar. The tint is `--bar-bg` in `css/_base.css`, which turns solid where the browser cannot blur or the visitor has turned transparency off. `setUpSectionNavSpy()` in `js/site.js` adds `.is-unpinned` while the bar is still traveling with the page, which strips the tray back to a bare chip row, and adds `.has-spy` one frame after the first state settles so the cross-fade never runs on page load. That default direction is deliberate: with JS off the tray stays on, and body copy never scrolls visibly behind the pills.
+
+The homepage has no section row. Its sections are what the primary menu lists, so there `setUpSectionNavSpy()` lights the menu's own links instead.
 
 The lit pill is the section a jump would land on. `js/site.js` works that height out from `scroll-padding-top` (`css/_base.css`) and `scroll-margin-top` (`css/_project-pages.css`), so either can change without a matching edit in the script.
 

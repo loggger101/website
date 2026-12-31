@@ -57,8 +57,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.35rem;
-  padding-top: 3.25rem;
-  padding-bottom: 3.5rem;
+  padding-top: 2.75rem;
+  padding-bottom: 1.5rem;
 }
 
 .site-title {
@@ -86,6 +86,20 @@
   color: #aeb9cc;
   font-size: var(--fs-md);
   letter-spacing: 0.02em;
+}
+/* Homepage only: what I do, and the three things a visitor came for. */
+.hero-lead {
+  max-width: 38rem;
+  margin-top: 0.75rem;
+  color: #dbe4f0;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
 }
 /* Wrapper for the "← Back" / "← Home" button in subpage headers. */
 .header-back {
@@ -173,6 +187,21 @@
   .btn {
     border: 1px solid;
   }
+}
+
+.btn.btn-sm {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+}
+
+.btn.btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.btn.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .plain-list {
