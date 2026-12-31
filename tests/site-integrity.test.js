@@ -346,6 +346,12 @@ test("homepage cards agree with their pages, and next links follow the grids", (
       [...half.matchAll(CARD)].map(([, accent, page, slug]) => ({ accent, page, slug })),
     );
   assert.equal(grids.length, 2, "index.html should have a main grid and a mini grid");
+  // README, "Project order": these two stay on top, and a new project goes in below them.
+  assert.deepEqual(
+    grids[0].slice(0, 2).map(({ page }) => page),
+    ["aspire-cures.html", "economicspace.html"],
+    "the main grid should open with its two pinned projects",
+  );
   for (const { page } of grids.flat()) {
     const back = /class="header-back"><a[^>]*href="([^"]+)"[^>]*>([^<]+)</.exec(html[page]);
     assert.deepEqual(back?.slice(1), ["index.html#projects", "← All projects"], `${page}: back`);

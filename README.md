@@ -72,7 +72,7 @@ node --test tests/*.test.js
 - Every local link, image, video and `og:image` points at a file that exists, every `#anchor` names a real id, and no page repeats an id.
 - Every page carries the same content security policy and the same version-pinned analytics tag.
 - `sitemap.xml` lists exactly the pages that exist (all but `404.html`), each under its `<link rel="canonical">` URL and with a `<lastmod>` date.
-- Each homepage card matches its page's accent and slug and has an SVG icon of its own, and the "Next project" links follow the homepage order.
+- Each homepage card matches its page's accent and slug and has an SVG icon of its own, and the "Next project" links follow the homepage order. The main grid opens with its two pinned projects.
 - Headline figures match the tables, counts and files behind them, and one given twice on a page is the same both times. A figure that is only in another repo cannot be checked here.
 - Every title (60 characters) and description (160) is unique and short enough for a search result to show whole.
 - Links on a page that read the same go to the same place.
@@ -113,7 +113,7 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 | Path | Purpose |
 |---|---|
 | `index.html` | Homepage: about, projects, experience, resume, coursework, contact |
-| `mars-mosaic.html`, `asteroid-belt.html`, `economicspace.html`, `aspire-cures.html`, `drone-target.html`, `star-catalog.html` | Main project pages |
+| `aspire-cures.html`, `economicspace.html`, `mars-mosaic.html`, `asteroid-belt.html`, `drone-target.html`, `star-catalog.html` | Main project pages |
 | `spacesheet.html`, `spacevalue.html`, `samebytes.html`, `quietqueue.html`, `quietlaunch.html`, `satellite-space-flight.html`, `asteroid-catalog.html`, `general-research.html`, `spacecost.html`, `portfolio-website.html`, `ortega-exposure.html`, `blackjack-game.html` | Mini-project pages |
 | `404.html` | Themed page that GitHub Pages serves for unknown URLs |
 | `sitemap.xml`, `robots.txt` | For search engines. A workflow keeps each page's `<lastmod>` in step with git |
@@ -171,8 +171,8 @@ Several files have to agree about a project. The tests notice when a step from 1
 1. **Page.** Copy the newest page of the same kind. Update the title, description, canonical URL, every `og:` and `twitter:` tag, the JSON-LD block, and the buttons under Links. Its charts go in a folder of their own under `assets/projects/`.
 2. **Accent.** Pick an unused color, define both classes, and add them to the table under [Per-card accent colors](#per-card-accent-colors), in homepage order.
 3. **Body tag.** Set `class="project-page project-page--<accent>"` and `data-mark-visited="<slug>"`.
-4. **Card.** Add it at the **top** of its homepage grid, with the matching accent class, `data-project="<slug>"` and an [inline SVG icon](#project-icons). Every card, main or mini, has a one-line subtitle, a Tech line and at least one link under its text. A mini card is a third of the page wide, so keep its subtitle under about 35 characters and its tags to two short ones, or the bands along a row stop lining up.
-5. **Order.** Point the page's "Next project" link at the project that used to be first, and the oldest page's link at the new one. See [Project order](#project-order).
+4. **Card.** Add it at the **top** of the mini grid, or **third** in the main one, below the two projects [pinned there](#project-order), with the matching accent class, `data-project="<slug>"` and an [inline SVG icon](#project-icons). Every card, main or mini, has a one-line subtitle, a Tech line and at least one link under its text. A mini card is a third of the page wide, so keep its subtitle under about 35 characters and its tags to two short ones, or the bands along a row stop lining up.
+5. **Order.** Point the page's "Next project" link at the project now below it. Point the link that used to lead there at the new page: the oldest mini project's, or the mining pipeline's. See [Project order](#project-order).
 6. **Listings.** Add the page to `sitemap.xml` with any `<lastmod>` date, which a workflow then corrects, to [Pages](#pages) above and, for a main project, to `404.html`.
 7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1` and a place in [Assets and documents](#assets-and-documents). Look at the result: a title over about 17 characters, or a line under it over about 40, runs off the edge without a warning. Mini projects use `assets/share/og.jpg`.
 8. **Figures.** If the numbers come from another repo, name the release on the page. See [Figures from other repos](#figures-from-other-repos).
@@ -181,7 +181,9 @@ Several files have to agree about a project. The tests notice when a step from 1
 
 ### Project order
 
-Both homepage grids list projects newest first, and each detail page's "Next project" card follows that order, looping from the oldest back to the newest. The table under [Per-card accent colors](#per-card-accent-colors) lists every project in that order too.
+The main grid always opens with the AspireCURES website, then the asteroid mining pipeline, whatever is added later. Every other project, main or mini, is listed newest first.
+
+Each detail page's "Next project" card follows its grid, looping from the last project back to the first. The table under [Per-card accent colors](#per-card-accent-colors) lists every project in that order too.
 
 ### Figures from other repos
 
@@ -217,10 +219,10 @@ Each project carries one accent. A class sets `--accent-rgb`, which the styleshe
 
 | Class | Used by | Color |
 |---|---|---|
+| `.project-card--green` / `.project-page--green` | AspireCURES website | `30,158,150` |
+| `.project-card--emerald` / `.project-page--emerald` | Asteroid mining pipeline | `74,222,128` |
 | `.project-card--orange` / `.project-page--orange` | Mars Global Mosaic | `251,113,60` |
 | `.project-card--rose` / `.project-page--rose` | Asteroid belt paper | `244,114,182` |
-| `.project-card--emerald` / `.project-page--emerald` | Asteroid mining pipeline | `74,222,128` |
-| `.project-card--green` / `.project-page--green` | AspireCURES website | `30,158,150` |
 | `.project-card--teal` / `.project-page--teal` | Drone target identification | `34,211,238` |
 | `.project-card--blue` / `.project-page--blue` | Star cataloguing | `99,179,237` |
 | `.mini-project-card--silver` / `.project-page--silver` | spacesheet | `203,213,225` |
