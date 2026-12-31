@@ -280,7 +280,7 @@
   font-size: var(--fs-md);
   line-height: 1.55;
   margin: -0.15rem 0 0.9rem;
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 
 .subsection-title {
@@ -293,7 +293,7 @@
   font-size: var(--fs-sm);
   line-height: 1.55;
   margin: 0.35rem 0 0.85rem;
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 
 /* Experience & education: dates in a column of their own beside the entry, or

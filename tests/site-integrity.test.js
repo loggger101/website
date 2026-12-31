@@ -346,6 +346,10 @@ test("homepage cards agree with their pages, and next links follow the grids", (
       [...half.matchAll(CARD)].map(([, accent, page, slug]) => ({ accent, page, slug })),
     );
   assert.equal(grids.length, 2, "index.html should have a main grid and a mini grid");
+  for (const { page } of grids.flat()) {
+    const back = /class="header-back"><a[^>]*href="([^"]+)"[^>]*>([^<]+)</.exec(html[page]);
+    assert.deepEqual(back?.slice(1), ["index.html#projects", "← All projects"], `${page}: back`);
+  }
   const css = fs.readFileSync(path.join(ROOT, "css", "_project-pages.css"), "utf8");
   const listed = [];
 

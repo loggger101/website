@@ -93,7 +93,7 @@
       <div class="container header-content">
         <h1 class="site-title">Asteroid Catalog</h1>
         <p class="site-tagline">Mini project page • Logan M Edwards</p>
-        <p class="header-back"><a class="btn btn-sm btn-ghost" href="index.html">← Back</a></p>
+        <p class="header-back"><a class="btn btn-sm btn-ghost" href="index.html#projects">← All projects</a></p>
       </div>
     </header>
     <main class="container" id="main">
@@ -120,7 +120,7 @@
             <span class="metric__label">With a measured diameter</span>
           </li>
           <li class="metric">
-            <span class="metric__value">13</span>
+            <span class="metric__value">14</span>
             <span class="metric__label">Frozen data releases</span>
           </li>
         </ul>
@@ -133,14 +133,14 @@
       <section class="section" id="overview">
         <h2>Overview</h2>
         <p class="section-intro">
-          This started as the first stage of <code>economicspace</code>, my asteroid-mining profitability pipeline,
-          which needs to know what every asteroid is, how big it is, and what it is made of. Nothing in the catalog
-          knows what a mine is, though, and a merged asteroid table with honest provenance is useful to anyone doing
-          population statistics or target selection, so I split it out as its own Python package. Each build is
-          published as a frozen release: a gzipped CSV and a Parquet file of the same rows, plus a manifest with
-          checksums. A result can name the exact release it used, which matters because JPL adds bodies every day and no
-          two live builds are the same length. My <a href="asteroid-belt.html">asteroid belt paper</a> runs on one of
-          these releases.
+          This started as the first stage of <a href="economicspace.html"><code>economicspace</code></a
+          >, my asteroid-mining profitability pipeline, which needs to know what every asteroid is, how big it is, and
+          what it is made of. Nothing in the catalog knows what a mine is, though, and a merged asteroid table with
+          honest provenance is useful to anyone doing population statistics or target selection, so I split it out as
+          its own Python package. Each build is published as a frozen release: a gzipped CSV and a Parquet file of the
+          same rows, plus a manifest with checksums. A result can name the exact release it used, which matters because
+          JPL adds bodies every day and no two live builds are the same length. My
+          <a href="asteroid-belt.html">asteroid belt paper</a> runs on one of these releases.
         </p>
       </section>
       <section class="section" id="pipeline">
@@ -222,7 +222,7 @@
         <h2>Links</h2>
         <p class="section-intro">
           The package, its tests and every release are public. Figures on this page are from release
-          <code>data-2026-12-03</code> (1,596,882 bodies, 149,717 with a measured diameter, data contract 1.13.0).
+          <code>data-2026-12-03b</code> (1,596,882 bodies, 149,717 with a measured diameter, data contract 1.13.0).
           Values taken from Gaia are licensed for non-commercial use only (CC BY-NC).
         </p>
         <p class="link-actions">

@@ -264,9 +264,15 @@ The steps are tight at the bottom (about 1.09x apart) because nearly all UI text
 
 Two kinds of declaration deliberately stay outside the scale. `.site-title` keeps a fluid `clamp()`. A few use `em`, because they size against the text they sit inside rather than against the page: `.site-nav__brand::before`, `.source-viewer > summary::before`, inline `.section code`, and the printed link addresses. Converting those to tokens would decouple them from the text they belong to.
 
+### Text width
+
+Paragraphs, `.plain-list` and the section intros stop at `--measure` in `css/_base.css`, `40rem`, about 85 characters. Tables, figures and card grids use the full column. A paragraph directly inside a `.section` gets this without a class.
+
 ### Tables
 
 In a `.results-table`, every column after the first is right-aligned, which lines up figures. If the second or third column holds words instead, add `.results-table--text-2` or `.results-table--text-3` to the table to left-align that one.
+
+The mining page puts a `.ratio-bar` under each row's label: an inline SVG whose width attribute is the figure, because the content security policy allows no inline styles.
 
 ### Sticky nav
 

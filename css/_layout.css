@@ -101,7 +101,7 @@
   gap: 0.6rem;
   margin-top: 1rem;
 }
-/* Wrapper for the "← Back" / "← Home" button in subpage headers. */
+/* Wrapper for the "← All projects" / "← Home" button in subpage headers. */
 .header-back {
   color: #a0aec0;
   font-size: var(--fs-sm);
@@ -136,6 +136,16 @@
 .section h2 {
   font-size: var(--fs-xl);
   margin-bottom: 0.5rem;
+}
+/* Running text keeps to one measure, so a page has one right edge and no line is
+   too long to follow. Tables, figures and grids still use the full column. */
+.section > :where(p, .plain-list) {
+  max-width: var(--measure);
+  color: #cbd5e0;
+  text-wrap: pretty;
+}
+.plain-list strong {
+  color: rgba(255, 255, 255, 0.96);
 }
 /* The reset zeroes paragraph margins, so consecutive ones would run together.
    Same gap .section-intro leaves below itself. */
@@ -209,7 +219,7 @@
   margin-top: 0.5rem;
 }
 .plain-list li {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.6rem;
 }
 
 .site-footer {

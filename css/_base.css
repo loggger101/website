@@ -39,6 +39,8 @@
   --fs-xl: 1.4rem;
   --fs-2xl: 1.6rem;
   --fs-3xl: 2rem;
+  /* The widest a line of running text gets: about 85 characters. */
+  --measure: 40rem;
 
   /* Height of the sticky primary nav. .site-nav pins itself to this so the
      project-page .section-nav can stack flush underneath it, and so anchor
