@@ -1,4 +1,4 @@
-/* tests/blackjack.test.js — tests for the Python→JS port in blackjack.js.
+/* tests/blackjack.test.js — tests for the Python→JS port in js/blackjack.js.
    Covers the card model (deck, shuffle, and Aces switching from 11 to 1) and
    the game itself: each way a round can end, insurance, doubling down, and
    the bets the table refuses, played through the real buttons. Also that the
@@ -15,7 +15,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const { makeDeck, shuffle, handTotal, fmtHand } = require("../blackjack.js");
+const { makeDeck, shuffle, handTotal, fmtHand } = require("../js/blackjack.js");
 
 // ---------------------------------------------------------------
 // Test helpers
@@ -226,7 +226,7 @@ function openTable(random) {
   const rigged = Object.create(Math);
   rigged.random = () => (random.length ? random.shift() : 0.5);
   const watching = [];
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "blackjack.js"), "utf8"), {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "js", "blackjack.js"), "utf8"), {
     Math: rigged,
     MutationObserver: class {
       constructor(changed) {
@@ -719,8 +719,10 @@ test("the game says what blackjack.py says, apart from its spelling", () => {
       "But you have insurace so you dont have to worry about it",
   };
   const read = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
-  const said = [...read("blackjack.js").matchAll(/appendLine\("([^"]+)"\)/g)].map((m) => m[1]);
-  const script = [...read("blackjack.py").matchAll(/print\((["'])(.+?)\1\)/g)].map((m) => m[2]);
+  const said = [...read("js/blackjack.js").matchAll(/appendLine\("([^"]+)"\)/g)].map((m) => m[1]);
+  const script = [...read("python/blackjack.py").matchAll(/print\((["'])(.+?)\1\)/g)].map(
+    (m) => m[2],
+  );
   assert.ok(said.length > 25, `only ${said.length} lines found`);
   assert.deepEqual(
     said.filter((line) => !script.includes(corrected[line] ?? line)),

@@ -1,4 +1,4 @@
-/* tests/site.test.js — site.js run against a stand-in DOM. Covers each thing the
+/* tests/site.test.js — js/site.js run against a stand-in DOM. Covers each thing the
    script does for a page, including what no page load shows: the homepage coming
    back from the browser's back/forward cache, a Kaggle file that fails to load,
    the sky in browsers without scroll-driven animations, and the contact form,
@@ -15,7 +15,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const SOURCE = fs.readFileSync(path.join(__dirname, "..", "site.js"), "utf8");
+const SOURCE = fs.readFileSync(path.join(__dirname, "..", "js", "site.js"), "utf8");
 
 function iconLink(project) {
   const classes = new Set();

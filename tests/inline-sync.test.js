@@ -22,8 +22,8 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..");
 
 const PAIRS = [
-  ["blackjack-game.html", "blackjack.py"],
-  ["ortega-exposure.html", "ortega-exposure.py"],
+  ["blackjack-game.html", "python/blackjack.py"],
+  ["ortega-exposure.html", "python/ortega-exposure.py"],
 ];
 
 const BLOCK_RE = /<pre[^>]*><code class="source-viewer__code">([\s\S]*?)<\/code><\/pre>/;

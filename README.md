@@ -39,11 +39,11 @@ node --test tests/*.test.js
 
 | File | Checks |
 |---|---|
-| `tests/blackjack.test.js` | `blackjack.js`: the deck, hand totals, and every way a round, a bet or a game can end, played on a rigged deck through a stand-in DOM. Also that the game says what `blackjack.py` says, apart from four corrected spellings |
-| `tests/ortega.test.js` | `ortega-exposure.js`: its tables match `ortega-exposure.py`, its answers reach the requested signal-to-noise for every filter and lunar age and are written the same way in every country, and the page explains inputs it cannot use |
+| `tests/blackjack.test.js` | `js/blackjack.js`: the deck, hand totals, and every way a round, a bet or a game can end, played on a rigged deck through a stand-in DOM. Also that the game says what `python/blackjack.py` says, apart from four corrected spellings |
+| `tests/ortega.test.js` | `js/ortega-exposure.js`: its tables match `python/ortega-exposure.py`, its answers reach the requested signal-to-noise for every filter and lunar age and are written the same way in every country, and the page explains inputs it cannot use |
 | `tests/css-links.test.js` | Every page links the full `css/` stylesheet, in order |
-| `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` and `ortega-exposure.html` still matches `blackjack.py` and `ortega-exposure.py`, reporting the first line that drifted, and each page names the packages its script needs |
-| `tests/site.test.js` | `site.js` through a stand-in DOM: new-tab links, Kaggle counts, visited project icons, the section row, link rows and wide tables under the keyboard, the sky fallback, and the contact form (nothing is really sent) |
+| `tests/inline-sync.test.js` | The Python inlined into `blackjack-game.html` and `ortega-exposure.html` still matches the file in `python/`, reporting the first line that drifted, and each page names the packages its script needs |
+| `tests/site.test.js` | `js/site.js` through a stand-in DOM: new-tab links, Kaggle counts, visited project icons, the section row, link rows and wide tables under the keyboard, the sky fallback, and the contact form (nothing is really sent) |
 | `tests/serve.test.js` | `scripts/serve.mjs` answers as GitHub Pages does, with the right status and file type, survives malformed addresses, cannot be reached from the network, and suggests another port when its own is taken |
 | `tests/readme.test.js` | Every file, link, CSS class, function, font size and accent color this README names still exists and still has the value given here, no two projects share a color, every page with figures from another repo has a row saying [where they are](#figures-from-other-repos), and no words are lost when GitHub shows the file |
 | `tests/page-markup.test.js` | What each page needs of its own, listed below |
@@ -51,7 +51,7 @@ node --test tests/*.test.js
 
 `tests/page-markup.test.js` is for what gets forgotten when a new page starts as a copy of an old one. It holds each page to these rules:
 
-- The menu, footer menu, icons, theme colors, `site.js` and skip link are there, and the same as everywhere else.
+- The menu, footer menu, icons, theme colors, `js/site.js` and skip link are there, and the same as everywhere else.
 - The share card and the JSON-LD block name that page, not the one it was copied from, and only `404.html` is hidden from search engines. No two pages share a description, keywords or a repo link in their JSON-LD.
 - A page that runs a tool or game of its own is a `WebApplication` in its JSON-LD, and no other page is.
 - `scripts/generate-og-card.ps1` has a variant for every share image, and each figure on a card is a rounding of one in its page's "At a glance" box.
@@ -130,20 +130,20 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 | `css/_minis.css` | Blackjack and Ortega widgets, and the source viewers under them |
 | `css/_project-pages.css` | Metric grid, results table, sticky section nav, TL;DR, next-project card, figures and videos |
 | `css/_print.css` | [Print rules](#print) |
-| `site.js` | Shared behavior: external links, contact form, Kaggle stats, visited icons, section-nav tracking, keyboard access to scrolling boxes, sky parallax for browsers without scroll-driven animations |
-| `blackjack.py`, `ortega-exposure.py` | Canonical Python sources of the two playable mini projects. Each is downloadable and also inlined in its page |
-| `blackjack.js`, `ortega-exposure.js` | Vanilla-JS ports of those two, which run in the pages |
+| `js/site.js` | Shared behavior: external links, contact form, Kaggle stats, visited icons, section-nav tracking, keyboard access to scrolling boxes, sky parallax for browsers without scroll-driven animations |
+| `python/blackjack.py`, `python/ortega-exposure.py` | Canonical Python sources of the two playable mini projects. Each is downloadable and also inlined in its page |
+| `js/blackjack.js`, `js/ortega-exposure.js` | Vanilla-JS ports of those two, which run in the pages |
 
 ### Assets and documents
 
 | Path | Purpose |
 |---|---|
 | `Logan_Edwards_Resume_ATS.pdf`, `Logan_Edwards_CV.pdf` | Public resume and CV, linked from the homepage. See [Resume and CV dates](#resume-and-cv-dates) before renaming either |
-| `assets/` | Star layers, dither noise and the galaxy. `galaxy.webp` is what the sky loads; `galaxy.svg` is the source it is rendered from |
+| `assets/galaxy.webp`, `assets/galaxy.svg`, `assets/stars-*.svg`, `assets/noise.svg` | Star layers, dither noise and the galaxy. `galaxy.webp` is what the sky loads; `galaxy.svg` is the source it is rendered from |
 | `assets/projects/` | Charts and videos for the project pages, one folder per project |
 | `data/kaggle_stats.json` | [Dataset stats](#kaggle-stats), written by a workflow |
-| `og.jpg`, `og-aspire.jpg`, `og-belt.jpg`, `og-drone.jpg`, `og-star.jpg` | 1200×630 share cards. Main project pages have their own; every other page uses `og.jpg` |
-| `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `android-chrome-192.png`, `android-chrome-512.png`, `site.webmanifest` | Icons for tabs and home screens |
+| `assets/share/og.jpg`, `assets/share/og-aspire.jpg`, `assets/share/og-belt.jpg`, `assets/share/og-drone.jpg`, `assets/share/og-star.jpg` | 1200×630 share cards. Main project pages have their own; every other page uses `assets/share/og.jpg` |
+| `assets/icons/favicon.svg`, `assets/icons/favicon-16.png`, `assets/icons/favicon-32.png`, `assets/icons/apple-touch-icon.png`, `assets/icons/android-chrome-192.png`, `assets/icons/android-chrome-512.png`, `site.webmanifest` | Icons for tabs and home screens |
 
 Charts are lossless WebP, about a third the size of the PNGs they were converted from, with identical pixels. The inline drone demo ships as both WebM/VP9 and MP4: the `<source>` order hands most browsers the smaller WebM and leaves MP4 as the fallback.
 
@@ -172,7 +172,7 @@ Several files have to agree about a project. The tests notice when a step from 1
 4. **Card.** Add it at the **top** of its homepage grid, with the matching accent class, `data-project="<slug>"` and an [inline SVG icon](#project-icons).
 5. **Order.** Point the page's "Next project" link at the project that used to be first, and the oldest page's link at the new one. See [Project order](#project-order).
 6. **Listings.** Add the page to `sitemap.xml` with any `<lastmod>` date, which a workflow then corrects, to [Pages](#pages) above and, for a main project, to `404.html`.
-7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1` and a place in [Assets and documents](#assets-and-documents). Look at the result: a title over about 18 characters runs off the edge without a warning. Mini projects use `og.jpg`.
+7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1` and a place in [Assets and documents](#assets-and-documents). Look at the result: a title over about 18 characters runs off the edge without a warning. Mini projects use `assets/share/og.jpg`.
 8. **Figures.** If the numbers come from another repo, name the release on the page. See [Figures from other repos](#figures-from-other-repos).
 
 ## Conventions
@@ -230,7 +230,7 @@ Draw a new one on the same 24-unit grid as outlines only, with `class="fill"` re
 
 An icon twinkles until the visitor has seen that project. Two things write the `projectIconUsed:<slug>` flag to localStorage:
 
-1. **A click on the homepage:** `setUpProjectIconVisitedState()` in `site.js`, using the icon's `data-project`.
+1. **A click on the homepage:** `setUpProjectIconVisitedState()` in `js/site.js`, using the icon's `data-project`.
 2. **A direct visit to the page:** `markSubpageVisited()`, using the `data-mark-visited` on its `<body>`.
 
 Both attributes must hold the same slug. The icon then picks up `.is-visited` on the next homepage visit.
@@ -264,9 +264,9 @@ In a `.results-table`, every column after the first is right-aligned, which line
 
 `--site-nav-h` (in `css/_base.css`) is the height of the sticky primary nav, and `.site-nav` sets `height` from it rather than deriving height from padding. The project pages' `.section-nav` pins at `top: var(--site-nav-h)` so the two bars stack flush. If the primary nav ever grows a row, change the variable, not the padding.
 
-`.section-nav` styles the **pinned** look by default: a frosted tray, with the same tint and blur as `.site-nav` so the pair reads as one bar. The tint is `--bar-bg` in `css/_base.css`, which turns solid where the browser cannot blur or the visitor has turned transparency off. `setUpSectionNavSpy()` in `site.js` adds `.is-unpinned` while the bar is still traveling with the page, which strips the tray back to a bare chip row, and adds `.has-spy` one frame after the first state settles so the cross-fade never runs on page load. That default direction is deliberate: with JS off the tray stays on, and body copy never scrolls visibly behind the pills.
+`.section-nav` styles the **pinned** look by default: a frosted tray, with the same tint and blur as `.site-nav` so the pair reads as one bar. The tint is `--bar-bg` in `css/_base.css`, which turns solid where the browser cannot blur or the visitor has turned transparency off. `setUpSectionNavSpy()` in `js/site.js` adds `.is-unpinned` while the bar is still traveling with the page, which strips the tray back to a bare chip row, and adds `.has-spy` one frame after the first state settles so the cross-fade never runs on page load. That default direction is deliberate: with JS off the tray stays on, and body copy never scrolls visibly behind the pills.
 
-The lit pill is the section a jump would land on. `site.js` works that height out from `scroll-padding-top` (`css/_base.css`) and `scroll-margin-top` (`css/_project-pages.css`), so either can change without a matching edit in the script.
+The lit pill is the section a jump would land on. `js/site.js` works that height out from `scroll-padding-top` (`css/_base.css`) and `scroll-margin-top` (`css/_project-pages.css`), so either can change without a matching edit in the script.
 
 In a window under `25em` tall, such as a phone on its side or a laptop at 400% zoom, the section row scrolls away with the page and only the primary nav stays. At 256px tall the two bars covered 43% of the window.
 
@@ -276,7 +276,7 @@ A box that scrolls only answers to a pointer unless something focuses it, which 
 
 - **The source viewers** always overflow, by over a thousand pixels, so their `<pre>` carries a static `tabindex="0"`, `role="region"` and `aria-label` in the markup. Being static, it still works with JS off.
 - **The game log** outgrows its box within the first round, so it carries a static `tabindex="0"` and `aria-label` too. Its `role="log"` stays, because that is what reads new lines out.
-- **The results tables** are `width: 100%` and only spill on the narrowest screens, 320px and below, or with enlarged text. A static tab stop would be an empty one almost everywhere, so `setUpScrollableRegions()` in `site.js` grants `tabindex`, `role` and `aria-label` only while a `.results-tableWrap` actually overflows, and withdraws them when it stops.
+- **The results tables** are `width: 100%` and only spill on the narrowest screens, 320px and below, or with enlarged text. A static tab stop would be an empty one almost everywhere, so `setUpScrollableRegions()` in `js/site.js` grants `tabindex`, `role` and `aria-label` only while a `.results-tableWrap` actually overflows, and withdraws them when it stops.
 
 A table's name is authored in the HTML as `data-region-label` rather than `aria-label`, because browsers drop `aria-label` on a bare `<div>`. It is promoted to a real `aria-label` only when the box gains the role that can carry it.
 
@@ -291,7 +291,7 @@ Four fixed layers sit behind the content: galaxy, far stars, mid and near stars,
 - **Depth.** Their z-index range, 4 to 7, is load-bearing. `body` has an opaque `background-color` and is a positioned sibling, so a layer below 4 risks painting behind it and never being seen, while content sits at 10.
 - **Two motions, two properties.** The drift animates `transform` and the scroll parallax animates `translate`, because two animations on the same property do not blend: the later one just wins.
 - **Drift alternates.** A `normal` infinite animation snaps from its end value back to the start each cycle, which showed as the whole star field jumping 60px every 44 seconds. Translating by exactly one tile would hide the wrap but needs 1500px of overscan, so the layers drift back the way they came, with `ease-in-out` bringing velocity to zero at the turn.
-- **Parallax fallback.** Engines without `animation-timeline` (Safari before 26, Firefox before 159) take a `@supports not` branch driven by `--sky-scroll`, which `site.js` publishes. Both sides feature-detect on the same query, so exactly one is ever live.
+- **Parallax fallback.** Engines without `animation-timeline` (Safari before 26, Firefox before 159) take a `@supports not` branch driven by `--sky-scroll`, which `js/site.js` publishes. Both sides feature-detect on the same query, so exactly one is ever live.
 - **Dimmer behind text.** The galaxy's bright core would drop links to 1.9:1 contrast on a tablet, so `html::before` starts with a dark gradient over the reading column. The layer blends with `screen`, where black adds nothing, so the shade dims the galaxy and nothing else. The sky is fixed and any line can scroll over any part of it, so contrast has to hold against the brightest patch, not the average. Contrast checkers do not see the sky at all: measure from a screenshot.
 - **Text first.** Every layer is held at `visibility: hidden` for its first frame and then faded in, so text paints without waiting for the sky to rasterize. That took the homepage's first contentful paint from about 1050ms to 600ms in Chrome. It has to be visibility, because an opacity-0 layer is still rasterized, and the reveal leads every animation list because a shorthand replaces the whole list.
 
@@ -308,18 +308,18 @@ Three things to know before editing it. The `.site-title` glyphs are painted by 
 
 ### Playable mini projects
 
-`blackjack.py` and `ortega-exposure.py` each exist in three places: the file, the copy inlined in the page for search engines and readers, and the JavaScript port. Change the Python first, then the inlined copy, then the port. `tests/inline-sync.test.js` compares the first two. `tests/ortega.test.js` reads its expected tables from the Python; the blackjack rounds are written out by hand, two whole games among them line by line as the Python printed them, so a rule changed in `blackjack.py` needs its rounds in `tests/blackjack.test.js` changed too. That file also checks each fixed line the game can say against the Python's `print` calls.
+`python/blackjack.py` and `python/ortega-exposure.py` each exist in three places: the file, the copy inlined in the page for search engines and readers, and the JavaScript port. Change the Python first, then the inlined copy, then the port. `tests/inline-sync.test.js` compares the first two. `tests/ortega.test.js` reads its expected tables from the Python; the blackjack rounds are written out by hand, two whole games among them line by line as the Python printed them, so a rule changed in `python/blackjack.py` needs its rounds in `tests/blackjack.test.js` changed too. That file also checks each fixed line the game can say against the Python's `print` calls.
 
-Both scripts are the originals, and their pages say so, so leave the spelling in them alone. The game shows four lines of `blackjack.py` with the spelling corrected, and the test lists which. If a rule in one ever has to change, change what its page says about it too.
+Both scripts are the originals, and their pages say so, so leave the spelling in them alone. The game shows four lines of `python/blackjack.py` with the spelling corrected, and the test lists which. If a rule in one ever has to change, change what its page says about it too.
 
 ### Contact form
 
-`setUpContactForm()` in `site.js` sends the message to Formspree. A message that goes missing leaves no trace on either side, so one rule comes before keeping spam out: **never say "Sent!" unless Formspree accepted the message, and never clear the boxes otherwise.** Words typed while a message is on its way stay too, since they did not go with it.
+`setUpContactForm()` in `js/site.js` sends the message to Formspree. A message that goes missing leaves no trace on either side, so one rule comes before keeping spam out: **never say "Sent!" unless Formspree accepted the message, and never clear the boxes otherwise.** Words typed while a message is on its way stay too, since they did not go with it.
 
 - **Trap fields.** Two hidden inputs, `_gotcha` and `url`, catch bots that fill in everything. If either is filled, the script empties both and asks for a second press of Send. Formspree drops any message that arrives with `_gotcha` filled and does not say so.
 - **`.honeypot` has to be `display: none`.** When the traps were only moved off the screen, Chrome's autofill put the visitor's email in both and left the real Email box empty. The form then said "Sent!", cleared the message and sent nothing.
 - **Two time limits.** A send within `MIN_FILL_MS` of the page loading is refused, because only a bot is that fast. A send with no answer after `MAX_SEND_MS` is given up, because a stalled connection otherwise leaves Send dead for minutes.
-- **Changing the form service** means changing the address in `site.js` and the content security policy on every page, which names Formspree twice.
+- **Changing the form service** means changing the address in `js/site.js` and the content security policy on every page, which names Formspree twice.
 
 After changing the form, fill it in once with Chrome's autofill, starting from the Name box: starting from the Email box hides the bug above. The tests use a stand-in page, so they cannot see what a browser's autofill does.
 

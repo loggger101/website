@@ -58,7 +58,7 @@ test("serve.mjs mirrors Pages and survives bad requests", async (t) => {
     ["/spacecost", 200, "text/html", "a page without its extension"],
     ["/spacecost/", 404, "text/html", "a page as if it were a folder"],
     ["/css/_base.css", 200, "text/css", "a stylesheet"],
-    ["/og.jpg?v=2", 200, "image/jpeg", "an image with a query"],
+    ["/assets/share/og.jpg?v=2", 200, "image/jpeg", "an image with a query"],
     ["/no/such/page", 404, "text/html", "an unknown path"],
     ["/%", 400, "text/plain", "a malformed escape"],
     ["/%E0%A4%A", 400, "text/plain", "a truncated UTF-8 escape"],

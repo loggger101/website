@@ -13,10 +13,10 @@
     <link rel="stylesheet" href="css/_minis.css" />
     <link rel="stylesheet" href="css/_project-pages.css" />
     <link rel="stylesheet" href="css/_print.css" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="icon" sizes="32x32" type="image/png" href="favicon-32.png" />
-    <link rel="icon" sizes="16x16" type="image/png" href="favicon-16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="icon" sizes="32x32" type="image/png" href="assets/icons/favicon-32.png" />
+    <link rel="icon" sizes="16x16" type="image/png" href="assets/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="canonical" href="https://www.loganmedwardsastrophy.com/ortega-exposure.html" />
     <link rel="preconnect" href="https://gc.zgo.at" crossorigin />
@@ -34,7 +34,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Logan M Edwards" />
     <meta property="og:url" content="https://www.loganmedwardsastrophy.com/ortega-exposure.html" />
-    <meta property="og:image" content="https://www.loganmedwardsastrophy.com/og.jpg" />
+    <meta property="og:image" content="https://www.loganmedwardsastrophy.com/assets/share/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -47,7 +47,7 @@
       name="twitter:description"
       content="Interactive in-browser exposure-time calculator for the Ortega telescope, alongside the original Python source."
     />
-    <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/og.jpg" />
+    <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/assets/share/og.jpg" />
     <meta name="author" content="Logan M Edwards" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -65,7 +65,7 @@
         "operatingSystem": "Cross-platform",
         "author": { "@type": "Person", "name": "Logan M Edwards", "url": "https://www.loganmedwardsastrophy.com/" },
         "url": "https://www.loganmedwardsastrophy.com/ortega-exposure.html",
-        "image": "https://www.loganmedwardsastrophy.com/og.jpg"
+        "image": "https://www.loganmedwardsastrophy.com/assets/share/og.jpg"
       }
     </script>
     <script
@@ -75,8 +75,8 @@
       integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
       src="https://gc.zgo.at/count.v5.js"
     ></script>
-    <script defer src="site.js"></script>
-    <script defer src="ortega-exposure.js"></script>
+    <script defer src="js/site.js"></script>
+    <script defer src="js/ortega-exposure.js"></script>
   </head>
   <body data-mark-visited="ortega-exposure" class="project-page project-page--amber">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -184,7 +184,7 @@
               <span class="etc-result__value" id="etc-result-time">—</span>
               <span class="etc-result__friendly" id="etc-result-friendly">
                 Loading calculator… It needs JavaScript. If this message stays, refresh the page or
-                <a href="ortega-exposure.py" download>download the original Python source</a>.
+                <a href="python/ortega-exposure.py" download>download the original Python source</a>.
               </span>
             </p>
           </div>
@@ -231,7 +231,7 @@
         <details id="etc-source" class="source-viewer source-viewer--amber">
           <summary><span>View original Python source (<code>ortega-exposure.py</code>)</span></summary>
           <!-- Source is inlined here so crawlers and noscript visitors see the
-             actual code. Keep this in sync with ortega-exposure.py at the repo root. -->
+             actual code. Keep this in sync with python/ortega-exposure.py. -->
           <div class="source-viewer__body">
             <pre
               tabindex="0"
@@ -321,7 +321,7 @@ print(Chosen_age)
           </div>
         </details>
         <div class="source-viewer__links" role="group" aria-label="Source actions">
-          <a class="btn btn-sm btn-ghost" href="ortega-exposure.py" download>Download ortega-exposure.py</a>
+          <a class="btn btn-sm btn-ghost" href="python/ortega-exposure.py" download>Download ortega-exposure.py</a>
         </div>
       </section>
       <nav class="next-project" aria-label="Next project">

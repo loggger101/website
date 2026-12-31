@@ -1,6 +1,7 @@
 # generate-og-card.ps1
 #
-# Regenerates one of the site's social-share cards (1200x630 JPEG, quality 88).
+# Regenerates one of the site's social-share cards (1200x630 JPEG, quality 88)
+# in assets/share/.
 #
 # Variants:
 #   default  -> og.jpg          Homepage card (Logan M Edwards + tagline)
@@ -248,7 +249,7 @@ function New-OgCard {
   $titleBrush.Dispose(); $subBrush.Dispose(); $urlBrush.Dispose()
   $g.Dispose()
 
-  $out = Join-Path $RepoRoot $Cfg.Out
+  $out = Join-Path $RepoRoot (Join-Path 'assets/share' $Cfg.Out)
 
   # Save as JPEG quality 88 — see header comment for the rationale.
   $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() |
