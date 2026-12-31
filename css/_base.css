@@ -107,6 +107,24 @@
 .mini-project-card--lime {
   --accent-rgb: 163, 230, 53;
 }
+.mini-project-card--silver {
+  --accent-rgb: 203, 213, 225;
+}
+.mini-project-card--copper {
+  --accent-rgb: 196, 125, 88;
+}
+.mini-project-card--mint {
+  --accent-rgb: 153, 246, 228;
+}
+.mini-project-card--olive {
+  --accent-rgb: 178, 184, 84;
+}
+.mini-project-card--mauve {
+  --accent-rgb: 190, 140, 170;
+}
+.mini-project-card--magenta {
+  --accent-rgb: 217, 70, 239;
+}
 
 /* The contact form's two trap fields, which only a bot should fill. Not displayed,
    rather than moved off the screen: Chrome's autofill reached them there, put the

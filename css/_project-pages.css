@@ -40,6 +40,24 @@
 .project-page--lime {
   --accent-rgb: 163, 230, 53;
 }
+.project-page--silver {
+  --accent-rgb: 203, 213, 225;
+}
+.project-page--copper {
+  --accent-rgb: 196, 125, 88;
+}
+.project-page--mint {
+  --accent-rgb: 153, 246, 228;
+}
+.project-page--olive {
+  --accent-rgb: 178, 184, 84;
+}
+.project-page--mauve {
+  --accent-rgb: 190, 140, 170;
+}
+.project-page--magenta {
+  --accent-rgb: 217, 70, 239;
+}
 
 .metrics-grid {
   display: grid;

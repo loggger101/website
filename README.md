@@ -59,6 +59,7 @@ node --test tests/*.test.js
 - Every image and video has a description and its real width and height.
 - The section row lists every section in order, and every table has a caption, a name for when it scrolls, and column scopes for screen readers.
 - A project's card, its "Next project" link and its `404.html` entry use the name a visitor sees.
+- Every homepage card has a subtitle, a Tech line and a link.
 - The buttons on a project's page lead to its own repo and dataset, the ones its card and JSON-LD name, and no two projects share a chart folder.
 - A browser's autofill cannot reach the contact form's two hidden trap fields.
 - The contact form, the calculator and the game each say so, in one message, when their script never arrives or is switched off.
@@ -113,11 +114,11 @@ A push to `main` is a deploy: GitHub Pages publishes the branch as it stands, us
 |---|---|
 | `index.html` | Homepage: about, projects, experience, resume, coursework, contact |
 | `mars-mosaic.html`, `asteroid-belt.html`, `economicspace.html`, `aspire-cures.html`, `drone-target.html`, `star-catalog.html` | Main project pages |
-| `asteroid-catalog.html`, `general-research.html`, `spacecost.html`, `portfolio-website.html`, `ortega-exposure.html`, `blackjack-game.html` | Mini-project pages |
+| `spacesheet.html`, `spacevalue.html`, `samebytes.html`, `quietqueue.html`, `quietlaunch.html`, `satellite-space-flight.html`, `asteroid-catalog.html`, `general-research.html`, `spacecost.html`, `portfolio-website.html`, `ortega-exposure.html`, `blackjack-game.html` | Mini-project pages |
 | `404.html` | Themed page that GitHub Pages serves for unknown URLs |
 | `sitemap.xml`, `robots.txt` | For search engines. A workflow keeps each page's `<lastmod>` in step with git |
 
-`mars-mosaic.html`, `asteroid-belt.html`, `economicspace.html`, `asteroid-catalog.html`, `general-research.html` and `spacecost.html` describe work that lives in other repos. Their figures are a pinned snapshot, named on each page (release tag, package version, run or research round), and are [refreshed by hand](#figures-from-other-repos).
+`mars-mosaic.html`, `asteroid-belt.html`, `economicspace.html` and the mini-project pages from `spacesheet.html` to `spacecost.html` describe work that lives in other repos. Their figures are a pinned snapshot, named on each page (release tag, package version, run or research round), and are [refreshed by hand](#figures-from-other-repos).
 
 ### Styles and scripts
 
@@ -170,7 +171,7 @@ Several files have to agree about a project. The tests notice when a step from 1
 1. **Page.** Copy the newest page of the same kind. Update the title, description, canonical URL, every `og:` and `twitter:` tag, the JSON-LD block, and the buttons under Links. Its charts go in a folder of their own under `assets/projects/`.
 2. **Accent.** Pick an unused color, define both classes, and add them to the table under [Per-card accent colors](#per-card-accent-colors), in homepage order.
 3. **Body tag.** Set `class="project-page project-page--<accent>"` and `data-mark-visited="<slug>"`.
-4. **Card.** Add it at the **top** of its homepage grid, with the matching accent class, `data-project="<slug>"` and an [inline SVG icon](#project-icons).
+4. **Card.** Add it at the **top** of its homepage grid, with the matching accent class, `data-project="<slug>"` and an [inline SVG icon](#project-icons). Every card, main or mini, has a one-line subtitle, a Tech line and at least one link under its text. A mini card is a third of the page wide, so keep its subtitle under about 35 characters and its tags to two short ones, or the bands along a row stop lining up.
 5. **Order.** Point the page's "Next project" link at the project that used to be first, and the oldest page's link at the new one. See [Project order](#project-order).
 6. **Listings.** Add the page to `sitemap.xml` with any `<lastmod>` date, which a workflow then corrects, to [Pages](#pages) above and, for a main project, to `404.html`.
 7. **Share card.** A main project gets a variant in `scripts/generate-og-card.ps1` and a place in [Assets and documents](#assets-and-documents). Look at the result: a title over about 17 characters, or a line under it over about 40, runs off the edge without a warning. Mini projects use `assets/share/og.jpg`.
@@ -195,6 +196,12 @@ These pages quote numbers from other repos, and nothing here notices when one ch
 | Mars Global Mosaic | The README and `docs/contributions.md` of [its repo](https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data), which is finished. The lava-tube share is in the table on map sheet 17c. The two pictures are cut from sheets 08 and 17c in its `Mars Project/Global60/layouts/` folder |
 | Asteroid mining pipeline | The results table is the newest `runs/*/record.json` in [spaceruns](https://github.com/loggger101/spaceruns) with all eight destinations: `best_obj`, `median_obj` and `rows_out` of each. The rest is in the README of [economicspace](https://github.com/loggger101/economicspace) ("Every destination at this release") and in [spacemission](https://github.com/loggger101/spacemission)'s `MODEL.md` ("What the model does not capture"). The bars are widths in the page: 25% for each factor of ten, and a test checks them against the table |
 | General Research library | Row counts of the CSV files at the top of [its repo](https://github.com/loggger101/General_Research): sources by tier, hosted full texts, and revision candidates, open and closed together. The applied ones are the closed rows with that status. The domains are its numbered folders, and the round is the newest in its research log |
+| spacesheet | The README and changelog of [its repo](https://github.com/loggger101/spacesheet). The inputs set beside a published figure are the rows of its `published.csv`, less those marked `setting`. The picture is part 4 of a worksheet built in November 2026, which is not in the repo |
+| spacevalue | The tables of the newest `prices-` [release](https://github.com/loggger101/spacevalue/releases): `price_usd_per_kg` at `earth_surface`, `cislunar` and `lunar_surface`, and the count of each `value_route`. The materials with a price on Earth are the rows of the `earth_surface` table where that column is not blank. The number of releases counts only those tagged `prices-`. The rest is in that repo's README |
+| samebytes | The README of [its repo](https://github.com/loggger101/samebytes) at the newest tag, and the changelog entry for 0.6.0 for what pandas misread. The system and Python pairs are the matrix in its tests workflow |
+| quietqueue | The README of [its repo](https://github.com/loggger101/quietqueue), and the matrix in its tests workflow |
+| quietlaunch | The README of [its repo](https://github.com/loggger101/quietlaunch), and the matrix in its tests workflow |
+| Satellite Space Flight | The README of [its repo](https://github.com/loggger101/Satellite-Space-Flight), which is finished, and the study in its `docs/analysis/sentinel1/report.md`. The errors in the table are the along-track medians there. The two pictures are in its `docs/images/` folder |
 | spacecost | The tables in its `reference/` folder and its README, at the newest [tag](https://github.com/loggger101/spacecost/tags). Its Releases page lags far behind its tags |
 | Star cataloguing model | The README and `results/` folder of [its repo](https://github.com/loggger101/star-spectral-classifier), which describe a finished training run too |
 
@@ -216,6 +223,12 @@ Each project carries one accent. A class sets `--accent-rgb`, which the styleshe
 | `.project-card--green` / `.project-page--green` | AspireCURES website | `30,158,150` |
 | `.project-card--teal` / `.project-page--teal` | Drone target identification | `34,211,238` |
 | `.project-card--blue` / `.project-page--blue` | Star cataloguing | `99,179,237` |
+| `.mini-project-card--silver` / `.project-page--silver` | spacesheet | `203,213,225` |
+| `.mini-project-card--copper` / `.project-page--copper` | spacevalue | `196,125,88` |
+| `.mini-project-card--mint` / `.project-page--mint` | samebytes | `153,246,228` |
+| `.mini-project-card--olive` / `.project-page--olive` | quietqueue | `178,184,84` |
+| `.mini-project-card--mauve` / `.project-page--mauve` | quietlaunch | `190,140,170` |
+| `.mini-project-card--magenta` / `.project-page--magenta` | Satellite Space Flight | `217,70,239` |
 | `.mini-project-card--indigo` / `.project-page--indigo` | Asteroid catalog | `129,140,248` |
 | `.mini-project-card--lime` / `.project-page--lime` | General Research library | `163,230,53` |
 | `.mini-project-card--gold` / `.project-page--gold` | spacecost | `246,213,92` |

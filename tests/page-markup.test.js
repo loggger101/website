@@ -339,6 +339,24 @@ test("a reader view keeps what a project page says", () => {
   }
 });
 
+// The mini cards once had a title and a sentence, and looked empty under the main ones.
+test("every homepage card has a subtitle, a Tech line and a link", () => {
+  const cards = html["index.html"].match(
+    /<li class="(?:mini-)?project-card\b[\s\S]*?\n {10}<\/li>/g,
+  );
+  assert.equal(cards.length, projects.length);
+  for (const card of cards) {
+    const title = /<h[34]>([^<]*)</.exec(card)[1];
+    assert.match(card, /<p class="project-subtitle">[^<]+<\/p>\s*<\/a/, `${title}: subtitle`);
+    assert.match(
+      card,
+      /<p class="project-tech">\s*<strong>Tech:<\/strong>\s+\w/,
+      `${title}: Tech line`,
+    );
+    assert.match(card, /<a\s+class="link-chip"/, `${title}: link`);
+  }
+});
+
 // Voice control finds a card by the words on it.
 test("a project goes by one name wherever it is linked", () => {
   const cards = [

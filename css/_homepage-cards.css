@@ -364,28 +364,31 @@
 /* Mini projects */
 .mini-projects-grid {
   display: grid;
-  /* Three per row at full width, so six minis make two even rows; two per
-     row below 720px and one below 480px, where a third of the width is
-     too narrow for a card title and its tags. */
+  /* Three per row at full width, two below 760px and one below 520px, where
+     a card gets too narrow for its title and tags. Twelve minis fill every
+     row at each of the three. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
   margin-top: 0.5rem;
   list-style: none;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .mini-projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .mini-projects-grid {
     grid-template-columns: 1fr;
   }
 }
 
 .mini-project-card {
+  /* As on the main cards: a column, so the links line up along each row. */
+  display: flex;
+  flex-direction: column;
   background: #121521;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
@@ -418,7 +421,14 @@
 }
 
 .mini-project-card__content {
-  padding: 0.8rem 0.9rem 0.85rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem 0.9rem 0.9rem;
+}
+.mini-project-card__content .project-actions-row {
+  margin-top: auto;
+  padding-top: 0.75rem;
 }
 
 .mini-project-card h4 {
@@ -431,6 +441,14 @@
   font-size: var(--fs-sm);
   line-height: 1.55;
   margin: 0;
+}
+.mini-project-card .project-subtitle {
+  color: #a0aec0;
+  line-height: 1.4;
+  margin-top: 0.2rem;
+}
+.mini-project-card .project-tech {
+  margin-top: 0.55rem;
 }
 
 .mini-tags {
