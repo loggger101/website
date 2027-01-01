@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mars Global Mosaic | Logan M Edwards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/_base.css" />
+    <link rel="stylesheet" href="css/_motion.css" />
+    <link rel="stylesheet" href="css/_layout.css" />
+    <link rel="stylesheet" href="css/_nav.css" />
+    <link rel="stylesheet" href="css/_homepage-cards.css" />
+    <link rel="stylesheet" href="css/_minis.css" />
+    <link rel="stylesheet" href="css/_project-pages.css" />
+    <link rel="stylesheet" href="css/_print.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="icon" sizes="32x32" type="image/png" href="assets/icons/favicon-32.png" />
+    <link rel="icon" sizes="16x16" type="image/png" href="assets/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="canonical" href="https://www.loganmedwardsastrophy.com/mars-mosaic.html" />
+    <link rel="preconnect" href="https://gc.zgo.at" crossorigin />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Mapping craters, channels and volcanoes on Mars: Viking color, THEMIS infrared and topography on one 200 m grid, sorted into landforms by a U-Net."
+    />
+    <meta property="og:title" content="Mars Global Mosaic | Logan M Edwards" />
+    <meta
+      property="og:description"
+      content="Four mosaics of Mars on one 200 m grid, sorted into seven landforms by a U-Net: 87.6% accurate on held-out polygons, 49.6% on random points."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Logan M Edwards" />
+    <meta property="og:url" content="https://www.loganmedwardsastrophy.com/mars-mosaic.html" />
+    <meta property="og:image" content="https://www.loganmedwardsastrophy.com/assets/share/og-mars.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Star-field card: Mars Mosaic: four mosaics, one map, 87% of the planet, with an orange Mars symbol."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mars Global Mosaic | Logan M Edwards" />
+    <meta
+      name="twitter:description"
+      content="Four mosaics of Mars on one 200 m grid, sorted into seven landforms by a U-Net: 87.6% accurate on held-out polygons, 49.6% on random points."
+    />
+    <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/assets/share/og-mars.jpg" />
+    <meta name="author" content="Logan M Edwards" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://loganmedwardsastrophy.goatcounter.com; font-src 'self'; connect-src 'self' https://formspree.io https://loganmedwardsastrophy.goatcounter.com; form-action https://formspree.io; base-uri 'self'"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Mars Global Mosaic",
+        "description": "Viking color, THEMIS day and night infrared and HRSC/MOLA topography of Mars co-registered on one 200 m grid from 60°S to 60°N, with seven-class landform maps from a U-Net and a support vector machine, their training labels, and scored crater and channel candidates.",
+        "creator": {
+          "@type": "Person",
+          "name": "Logan M Edwards",
+          "url": "https://www.loganmedwardsastrophy.com/"
+        },
+        "url": "https://www.loganmedwardsastrophy.com/mars-mosaic.html",
+        "sameAs": "https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "image": "https://www.loganmedwardsastrophy.com/assets/share/og-mars.jpg",
+        "keywords": ["Mars", "remote sensing", "GIS", "THEMIS", "landform classification", "U-Net", "Python"]
+      }
+    </script>
+    <script
+      async
+      crossorigin="anonymous"
+      data-goatcounter="https://loganmedwardsastrophy.goatcounter.com/count"
+      integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+      src="https://gc.zgo.at/count.v5.js"
+    ></script>
+    <script defer src="js/site.js"></script>
+  </head>
+  <body data-mark-visited="mars-mosaic" class="project-page project-page--orange">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Primary">
+      <div class="container site-nav__inner">
+        <a class="site-nav__brand" href="index.html#top">Logan M Edwards</a>
+        <ul class="site-nav__menu" role="list">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#coursework">Coursework</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <header class="site-header" id="top">
+      <div class="container header-content">
+        <h1 class="site-title">Mars Global Mosaic</h1>
+        <p class="site-tagline">Project page • Logan M Edwards</p>
+        <p class="header-back"><a class="btn btn-sm btn-ghost" href="index.html#projects">← All projects</a></p>
+      </div>
+    </header>
+    <main class="container" id="main">
+      <nav class="section-nav" aria-label="Sections on this page">
+        <a href="#summary">Summary</a>
+        <a href="#question">Question</a>
+        <a href="#grid">One grid</a>
+        <a href="#map">Landform map</a>
+        <a href="#findings">Findings</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#data">Use the data</a>
+        <a href="#links">Links</a>
+      </nav>
+
+      <section class="tl-dr" id="summary" aria-label="Project summary at a glance">
+        <p class="tl-dr__label">At a glance</p>
+        <ul class="metrics-grid metrics-grid--compact" role="list">
+          <li class="metric">
+            <span class="metric__value">86.6%</span>
+            <span class="metric__label">Of the planet, at 200 m per pixel</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">87.6%</span> <span class="metric__label">Accuracy on held-out polygons</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">49.6%</span> <span class="metric__label">Accuracy on random points</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">465,354</span> <span class="metric__label">Crater candidates</span>
+          </li>
+        </ul>
+        <p class="tl-dr__line">
+          A remote-sensing project for OCN 4704 at Florida Tech, finished in December 2026. I put four mosaics of Mars
+          on one grid from 60°S to 60°N, trained classifiers to sort the ground into landforms, and then tested how far
+          each map can be trusted. The two accuracy figures are the same map scored two ways, and the gap between them
+          is part of the result.
+        </p>
+      </section>
+      <section class="section" id="question">
+        <h2>Question</h2>
+        <p class="section-intro">
+          Can visible color and thermal infrared together tell lava, water and impact landforms apart on Mars, and how
+          much of the answer comes from the infrared? The test case is Athabasca Valles, mapped for decades as a channel
+          cut by water before it was reinterpreted as flood lava.
+        </p>
+      </section>
+      <section class="section" id="grid">
+        <h2>Four mosaics, one grid</h2>
+        <p class="section-intro">
+          Viking color, THEMIS infrared by day and by night, and the HRSC/MOLA elevation model are published separately,
+          in three coordinate frames. Taken at face value, the same window in two of them can land half a planet apart.
+          All four now share a grid read from the night mosaic, so the day and night images keep their own pixels.
+        </p>
+        <figure class="project-figure">
+          <img
+            class="project-figure__img"
+            src="assets/projects/mars/inputs.jpg"
+            alt="Four maps of Mars from 60°S to 60°N. Viking color shows bright dust and dark rocky ground. Day and night infrared are both a nearly even gray. Topography runs from the deep Hellas basin to the high Tharsis volcanoes."
+            width="1540"
+            height="760"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            The four inputs on the shared grid. Both infrared mosaics were stretched region by region before they were
+            published, so their brightness can be compared within a region but not across the planet.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="section" id="map">
+        <h2>Landform map</h2>
+        <p class="section-intro">
+          The classifiers read seven bands: three of color, two of infrared, slope and local relief. Elevation is left
+          out on purpose, because an early map that included it turned out to be mostly an elevation map. Every score
+          here is on polygons in whole 15° blocks that the model never saw.
+        </p>
+        <div class="results-tableWrap" data-region-label="Held-out accuracy by map, scrollable table">
+          <table class="results-table">
+            <caption>
+              Held-out accuracy by map. SVM is a support vector machine.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Classes</th>
+                <th scope="col">Polygons</th>
+                <th scope="col">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>U-Net (the lead map)</td>
+                <td>7</td>
+                <td>237</td>
+                <td>87.6%</td>
+              </tr>
+              <tr>
+                <td>SVM</td>
+                <td>7</td>
+                <td>237</td>
+                <td>39.1%</td>
+              </tr>
+              <tr>
+                <td>SVM</td>
+                <td>4</td>
+                <td>183</td>
+                <td>73.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="project-figure">
+          <img
+            class="project-figure__img"
+            src="assets/projects/mars/landforms.webp"
+            alt="Map of Mars from 60°S to 60°N in seven landform classes. Craters and channels fill the southern highlands, plain ground the northern lowlands, and volcanic edifices with aprons around them stand out in Tharsis."
+            width="1452"
+            height="412"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            The U-Net's map. White outlines mark the held-out polygons, and gray streaks have no data. "Normal Ground"
+            is the label for ground with none of the other landforms.
+          </figcaption>
+        </figure>
+        <p class="section-intro">
+          The support vector machine judges each pixel on its own seven values, while the U-Net also sees what surrounds
+          it. That explains part of the gap: a stand-in for the support vector machine rises from 39.2% to 62.0% once it
+          is given statistics of the ground up to 51 km around each pixel. Trained again with two other draws of
+          held-out blocks, the U-Net scores 86.6% and 85.4%.
+        </p>
+      </section>
+      <section class="section" id="findings">
+        <h2>Findings</h2>
+        <ul class="plain-list" role="list">
+          <li>
+            <strong>Terrain does most of the work.</strong> Adding the infrared gains the four-class map 1.4 to 2.0
+            points of accuracy, and nothing once every class counts equally.
+          </li>
+          <li>
+            <strong>The infrared mosaics are not a map of materials.</strong> Dusty and rocky provinces differ by 47.67
+            brightness levels in Viking red and by less than one in either infrared mosaic. Across the planet it is the
+            color, not the infrared, that follows calibrated thermal inertia, and only loosely (r = −0.36).
+          </li>
+          <li>
+            <strong>Elevation alone finds about half the craters.</strong> Of the closed depressions at least 5 km
+            across, 63.2% are catalogued craters, and they recover 52.4% of the catalogue at that size. The freshest
+            rims are found 83.1% of the time and the most degraded 38.4%.
+          </li>
+          <li>
+            <strong>Computed drainage is not a map of valleys.</strong> Of 969,822 channel segments traced from the
+            elevation model, 89.8% lie on ground sloping less than 2°. Only 2.8% of the length of the larger ones is
+            within 5 km of a mapped valley, no better than chance.
+          </li>
+          <li>
+            <strong>Lava flows cannot be told apart in these data.</strong> No band separates mapped lava margins much
+            better than chance, so the project takes its lava flows from the USGS geologic map. Three of the four
+            hypotheses I started with were not supported.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="limitations">
+        <h2>Limitations</h2>
+        <ul class="plain-list" role="list">
+          <li>
+            <strong>Polygon scores flatter a map.</strong> On points drawn at random the U-Net's map scores 49.6%. Those
+            points were labeled automatically and the labels failed their own check, 66.7% against a bar of 70%, so a
+            sample labeled by an analyst is still needed.
+          </li>
+          <li>
+            <strong>Most training labels were placed by rule.</strong> The 10,269 training polygons were grown from
+            smaller sets that were drawn by hand and reviewed.
+          </li>
+          <li>
+            <strong>A simple baseline is hard to beat.</strong> Giving each pixel the class of the nearest training
+            polygon scores 83.2%, above the four-class map's 73.8%. The map is ahead only when every class counts
+            equally, 66.7% to 61.3%.
+          </li>
+          <li>
+            <strong>Some classes are weak.</strong> On a larger held-out set, only 18% of what the U-Net calls lava tube
+            is labeled as one.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="data">
+        <h2>Use the data</h2>
+        <p class="section-intro">
+          The shared grid, the maps, the labels, the crater candidates and the trained models are all public, as files
+          that QGIS and GDAL can open without ArcGIS Pro. Scripts make every product from the four public mosaics, and a
+          check compares every number in the paper with the project's record. The data are under CC BY 4.0 and the code
+          under MIT.
+        </p>
+      </section>
+      <section class="section" id="links">
+        <h2>Links</h2>
+        <p class="section-intro">
+          Figures on this page are from release <code>final-2026-11-29</code>, with the paper, the presentation and the
+          full record. Journal papers drawn from it are being written in
+          <a href="https://github.com/loggger101/The-Mars-Papers" rel="noopener" target="_blank">The Mars Papers</a>.
+        </p>
+        <p class="link-actions">
+          <a
+            class="btn btn-sm"
+            href="https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data"
+            rel="noopener"
+            target="_blank"
+            >View on GitHub</a
+          >
+          <a
+            class="btn btn-sm btn-ghost"
+            href="https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data/blob/main/Mars%20Remote%20Sensing%20Project/Deliverables/Final/paper/mars_global_mosaic.pdf"
+            rel="noopener"
+            target="_blank"
+            >Paper (PDF)</a
+          >
+          <a
+            class="btn btn-sm btn-ghost"
+            href="https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data/blob/main/Mars%20Project/Global60/layouts/17c_unet_v3_provinces.png"
+            rel="noopener"
+            target="_blank"
+            >Full map sheet</a
+          >
+        </p>
+      </section>
+      <nav class="next-project" aria-label="Next project">
+        <a class="next-project__card" href="asteroid-belt.html"
+          ><span class="next-project__label">Next project</span
+          ><span class="next-project__title">Asteroid Belt Compositional Gradient →</span></a
+        >
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <nav aria-label="Site navigation" class="footer-nav">
+          <a href="index.html#about">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#resume">Resume</a>
+          <a href="index.html#coursework">Coursework</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="#top">Top</a>
+        </nav>
+        <p class="footer-copy">© Logan M Edwards</p>
+      </div>
+    </footer>
+  </body>
+</html>

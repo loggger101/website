@@ -1,4 +1,4 @@
-/* tests/ortega.test.js — tests for the Python→JS port in ortega-exposure.js.
+/* tests/ortega.test.js — tests for the Python→JS port in js/ortega-exposure.js.
    The default inputs must give the time the Python prints; every table value
    must match ortega-exposure.py; every filter and lunar age must satisfy the
    signal-to-noise equation; and the page must show the result, or say why not.
@@ -14,7 +14,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const { calculate, formatDuration, formatSeconds } = require("../ortega-exposure.js");
+const { calculate, formatDuration, formatSeconds } = require("../js/ortega-exposure.js");
 
 test("ortega: default inputs reproduce the Python output (2044 s, rounded)", () => {
   // Same parameter set the page ships with by default, producing the same
@@ -122,7 +122,7 @@ test("ortega: durations and short times change unit at the right second", () => 
 // ---------------------------------------------------------------
 // Every filter and lunar age, against the constants in the .py
 // ---------------------------------------------------------------
-const python = fs.readFileSync(path.join(__dirname, "..", "ortega-exposure.py"), "utf8");
+const python = fs.readFileSync(path.join(__dirname, "..", "python", "ortega-exposure.py"), "utf8");
 const numbers = (text) => text.split(",").map(Number);
 const array = (name) =>
   numbers(new RegExp(`^${name} = np\\.array\\(\\[([^\\]]+)\\]\\)`, "m").exec(python)[1]);
@@ -190,23 +190,26 @@ function openCalculator(values) {
     Object.entries({ ...defaults, ...values }).map(([name, value]) => [name, { value }]),
   );
   const form = { elements, addEventListener: (type, fn) => (listeners[type] = fn) };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "ortega-exposure.js"), "utf8"), {
-    window: { addEventListener: (type, fn) => (listeners[type] = fn) },
-    document: {
-      getElementById: (id) =>
-        id === "etc-form"
-          ? form
-          : {
-              get textContent() {
-                return shown[id.replace("etc-result-", "")];
+  vm.runInNewContext(
+    fs.readFileSync(path.join(__dirname, "..", "js", "ortega-exposure.js"), "utf8"),
+    {
+      window: { addEventListener: (type, fn) => (listeners[type] = fn) },
+      document: {
+        getElementById: (id) =>
+          id === "etc-form"
+            ? form
+            : {
+                get textContent() {
+                  return shown[id.replace("etc-result-", "")];
+                },
+                set textContent(text) {
+                  writes.push(id);
+                  shown[id.replace("etc-result-", "")] = text;
+                },
               },
-              set textContent(text) {
-                writes.push(id);
-                shown[id.replace("etc-result-", "")] = text;
-              },
-            },
+      },
     },
-  });
+  );
   const type = (name, value) => {
     elements[name].value = value;
     listeners.input();

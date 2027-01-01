@@ -1,4 +1,4 @@
-/* tests/site.test.js — site.js run against a stand-in DOM. Covers each thing the
+/* tests/site.test.js — js/site.js run against a stand-in DOM. Covers each thing the
    script does for a page, including what no page load shows: the homepage coming
    back from the browser's back/forward cache, a Kaggle file that fails to load,
    the sky in browsers without scroll-driven animations, and the contact form,
@@ -15,7 +15,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const SOURCE = fs.readFileSync(path.join(__dirname, "..", "site.js"), "utf8");
+const SOURCE = fs.readFileSync(path.join(__dirname, "..", "js", "site.js"), "utf8");
 
 function iconLink(project) {
   const classes = new Set();
@@ -497,7 +497,7 @@ test("Kaggle stats: a file that is missing or unreadable says so instead of load
    down and sticks under the 60px site header; the sections start at 300, 900
    and 1500, so the last can never scroll up as far as the row. A jump to a
    section stops with it 68 + 52 = 120px down the window. */
-function openProjectPage(clientHeight = 800, rowWidth = 400) {
+function openProjectPage(clientHeight = 800, rowWidth = 400, row = ".section-nav") {
   const root = { scrollTop: 0, clientHeight, scrollHeight: 2000 };
   const slides = [];
   const rect = (top, height = 0) => ({ left: 0, width: 80, top, bottom: top + height });
@@ -518,7 +518,7 @@ function openProjectPage(clientHeight = 800, rowWidth = 400) {
   );
   const page = openPage({
     root,
-    one: { ".section-nav": nav, ".site-nav": { getBoundingClientRect: () => rect(0, 60) } },
+    one: { [row]: nav, ".site-nav": { getBoundingClientRect: () => rect(0, 60) } },
     ids: { one: section(300), two: section(900), three: section(1500) },
     win: {
       getComputedStyle: (el) =>
@@ -560,6 +560,16 @@ test("section row: the section being read is marked, and the last one at the pag
     scrollTo(y);
     assert.equal(current(), section, `scrolled to ${y}`);
   }
+});
+
+// The homepage has no section row: its sections are what the site menu lists.
+test("homepage menu: the section being read is marked there", () => {
+  const { scrollTo, current } = openProjectPage(800, 400, ".site-nav__menu");
+  assert.equal(current(), "#one");
+  scrollTo(900);
+  assert.equal(current(), "#two");
+  scrollTo(1200);
+  assert.equal(current(), "#three");
 });
 
 test("section row: a jump to a section marks that one, not the one before it", () => {
@@ -663,18 +673,10 @@ test("wide tables: a table that scrolls sideways can be reached by keyboard, oth
   assert.equal(fits.getAttribute("tabindex"), null);
 });
 
-test("project icons: opening a project, by its icon or directly, marks it visited", () => {
-  const icon = element({}, { dataset: { project: "drone" } });
-  const { stored } = openPage({
-    all: { ".project-icon-link": [icon] },
-    body: { markVisited: "star" },
-  });
-  assert.equal(stored.get("projectIconUsed:star"), "1");
-  assert.ok(icon.classList.contains("is-unvisited"));
-  icon.fire("click");
-  assert.equal(stored.get("projectIconUsed:drone"), "1");
-  assert.ok(icon.classList.contains("is-visited"));
-  assert.equal(stored.size, 2);
+test("project icons: a project's page marks that project visited, and no other page marks one", () => {
+  const { stored } = openPage({ body: { markVisited: "star" } });
+  assert.deepEqual([...stored], [["projectIconUsed:star", "1"]]);
+  assert.equal(openPage({}).stored.size, 0);
 });
 
 // Older Safari and Firefox have no scroll-driven animations, so site.js moves the sky there.
@@ -727,7 +729,6 @@ test("project icons: with storage blocked they stay new, and nothing breaks", ()
       console: { error: (e) => errors.push(e.message) },
     },
   });
-  icon.fire("click");
   assert.ok(icon.classList.contains("is-unvisited"));
   assert.deepEqual(errors, []);
 });

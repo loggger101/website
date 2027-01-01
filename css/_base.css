@@ -39,6 +39,8 @@
   --fs-xl: 1.4rem;
   --fs-2xl: 1.6rem;
   --fs-3xl: 2rem;
+  /* The widest a line of running text gets: about 85 characters. */
+  --measure: 40rem;
 
   /* Height of the sticky primary nav. .site-nav pins itself to this so the
      project-page .section-nav can stack flush underneath it, and so anchor
@@ -78,6 +80,12 @@
 .project-card--green {
   --accent-rgb: 30, 158, 150;
 }
+.project-card--orange {
+  --accent-rgb: 251, 113, 60;
+}
+.project-card--emerald {
+  --accent-rgb: 74, 222, 128;
+}
 .project-card--rose {
   --accent-rgb: 244, 114, 182;
 }
@@ -98,6 +106,24 @@
 }
 .mini-project-card--lime {
   --accent-rgb: 163, 230, 53;
+}
+.mini-project-card--silver {
+  --accent-rgb: 203, 213, 225;
+}
+.mini-project-card--copper {
+  --accent-rgb: 196, 125, 88;
+}
+.mini-project-card--mint {
+  --accent-rgb: 153, 246, 228;
+}
+.mini-project-card--olive {
+  --accent-rgb: 178, 184, 84;
+}
+.mini-project-card--mauve {
+  --accent-rgb: 190, 140, 170;
+}
+.mini-project-card--magenta {
+  --accent-rgb: 217, 70, 239;
 }
 
 /* The contact form's two trap fields, which only a bot should fill. Not displayed,

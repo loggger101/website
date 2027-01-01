@@ -84,7 +84,10 @@ test("files the docs name exist", () => {
 test("README lists every page, stylesheet, script, test and share card", () => {
   const spans = new Set(codeSpans("README.md"));
   const expected = [
-    ...list(".").filter((f) => /\.(html|py|js|jpg|pdf)$/.test(f)),
+    ...list(".").filter((f) => /\.(html|pdf)$/.test(f)),
+    ...["js", "python", "assets/share", "assets/icons"].flatMap((dir) =>
+      list(dir).map((f) => `${dir}/${f}`),
+    ),
     ...list("css").map((f) => `css/${f}`),
     ...list("scripts").map((f) => `scripts/${f}`),
     ...list("tests").map((f) => `tests/${f}`),
@@ -113,7 +116,7 @@ test("README says where the figures from other repos come from", () => {
 });
 
 test("classes, variables and functions README names exist", () => {
-  const siteJs = read("site.js");
+  const siteJs = read("js/site.js");
   const spans = codeSpans("README.md");
 
   // Dotfiles look like classes, so set them apart by name: .git may be missing.

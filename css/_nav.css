@@ -54,6 +54,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.65rem 0;
   font-weight: 600;
   font-size: var(--fs-md);
   letter-spacing: 0.02em;
@@ -145,7 +146,8 @@
 .site-nav__menu a {
   position: relative;
   display: inline-block;
-  padding: 0.4rem 0.7rem;
+  /* Tall enough to hit with a thumb, with room left in the bar for the focus ring. */
+  padding: 0.75rem 0.7rem;
   font-size: var(--fs-sm);
   color: #cbd5e0;
   text-decoration: none;
@@ -157,7 +159,7 @@
   position: absolute;
   left: 0.7rem;
   right: 0.7rem;
-  bottom: 0.05rem;
+  bottom: 0.4rem;
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, #6db1f0, #a78bfa);
@@ -166,12 +168,21 @@
   transition: transform 200ms ease;
 }
 .site-nav__menu a:hover,
-.site-nav__menu a:focus-visible {
+.site-nav__menu a:focus-visible,
+.site-nav__menu a.is-current {
   color: #fff;
 }
+/* .is-current is the homepage section being read (setUpSectionNavSpy). */
 .site-nav__menu a:hover::after,
-.site-nav__menu a:focus-visible::after {
+.site-nav__menu a:focus-visible::after,
+.site-nav__menu a.is-current::after {
   transform: scaleX(1);
+}
+/* High contrast drops gradients, and the underline is nothing else. */
+@media (forced-colors: active) {
+  .site-nav__menu a::after {
+    background: Highlight;
+  }
 }
 .site-nav__menu a:focus-visible {
   outline: 2px solid rgba(109, 177, 240, 0.55);

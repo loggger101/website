@@ -57,8 +57,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.35rem;
-  padding-top: 3.25rem;
-  padding-bottom: 3.5rem;
+  padding-top: 2.75rem;
+  padding-bottom: 1.5rem;
 }
 
 .site-title {
@@ -87,7 +87,7 @@
   font-size: var(--fs-md);
   letter-spacing: 0.02em;
 }
-/* Wrapper for the "← Back" / "← Home" button in subpage headers. */
+/* Wrapper for the "← All projects" / "← Home" button in subpage headers. */
 .header-back {
   color: #a0aec0;
   font-size: var(--fs-sm);
@@ -122,6 +122,16 @@
 .section h2 {
   font-size: var(--fs-xl);
   margin-bottom: 0.5rem;
+}
+/* Running text keeps to one measure, so a page has one right edge and no line is
+   too long to follow. Tables, figures and grids still use the full column. */
+.section > :where(p, .plain-list) {
+  max-width: var(--measure);
+  color: #cbd5e0;
+  text-wrap: pretty;
+}
+.plain-list strong {
+  color: rgba(255, 255, 255, 0.96);
 }
 /* The reset zeroes paragraph margins, so consecutive ones would run together.
    Same gap .section-intro leaves below itself. */
@@ -175,12 +185,27 @@
   }
 }
 
+.btn.btn-sm {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+}
+
+.btn.btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.btn.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 .plain-list {
   list-style: none;
   margin-top: 0.5rem;
 }
 .plain-list li {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.6rem;
 }
 
 .site-footer {

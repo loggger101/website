@@ -18,6 +18,7 @@ const ROOT = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
 const SITE = `https://${read("CNAME").trim()}/`;
+const SHARE = "assets/share";
 const pages = fs
   .readdirSync(ROOT)
   .filter((file) => file.endsWith(".html"))
@@ -76,7 +77,7 @@ test("every page has the same icons, colors and shared script", () => {
       .filter((link) => /icon|manifest/.test(link.rel))
       .map((link) => [link.rel, link.sizes, link.type, link.href.replace(/^\//, "")]),
     script: tags(html[page], "script")
-      .filter((script) => /^\/?site\.js$/.test(script.src))
+      .filter((script) => /^\/?js\/site\.js$/.test(script.src))
       .map((script) => "defer" in script),
   });
   const home = basics("index.html");
@@ -155,7 +156,7 @@ test("main projects have a share image of their own, and the rest use og.jpg", (
     const file = meta["og:image"]?.replace(SITE, "");
     const own = projects.includes(page) && main.includes(`href="${page}"`);
     assert.ok(file, `${page} has no og:image`);
-    assert.equal(file !== "og.jpg", own, `${page} uses ${file}`);
+    assert.equal(file !== "assets/share/og.jpg", own, `${page} uses ${file}`);
     const { width, height } = sizeOf(file);
     assert.deepEqual([meta["og:image:width"], meta["og:image:height"]], [width, height], page);
     if (own) assert.ok(!alts.has(file), `${page} uses another project's ${file}`);
@@ -196,7 +197,7 @@ test("every page's search data is valid and describes its own page", () => {
     for (const [key, type] of Object.entries(only)) {
       if (key in data) assert.equal(data["@type"], type, `${page}: ${key}`);
     }
-    const runsHere = /<script defer src="(?!site\.js)[^"]+\.js"/.test(html[page]);
+    const runsHere = /<script defer src="(?!js\/site\.js)[^"]+\.js"/.test(html[page]);
     assert.equal(data["@type"] === "WebApplication", runsHere, `${page}: "${data["@type"]}"`);
     // Two pages with one of these in common: a copy that was not finished.
     for (const key of ["name", "description", "sameAs", "codeRepository", "keywords"]) {
@@ -212,7 +213,7 @@ test("the script can make every share image", () => {
   const script = read("scripts/generate-og-card.ps1");
   const names = (list) => [...list.matchAll(/'(\w+)'/g)].map((m) => m[1]).sort();
   const variants = [...script.matchAll(/^ {2}'(\w+)' = @\{\s*Out\s*= '([^']+)'/gm)];
-  const images = fs.readdirSync(ROOT).filter((file) => /^og.*\.jpg$/.test(file));
+  const images = fs.readdirSync(path.join(ROOT, SHARE));
   assert.deepEqual(variants.map((m) => m[2]).sort(), images.sort());
 
   // Each variant has to be a choice of its own, and part of "all".
@@ -240,7 +241,7 @@ test("a share card gives the same figures as its page", () => {
   let checked = 0;
   for (const [, file, subtitle] of cards) {
     if (file === "og.jpg") continue;
-    const page = indexable.find((name) => metaOf(name)["og:image"] === SITE + file);
+    const page = indexable.find((name) => metaOf(name)["og:image"] === `${SITE}${SHARE}/${file}`);
     const glance = /<section class="tl-dr"[\s\S]*?<\/section>/.exec(html[page])[0];
     const values = [...glance.matchAll(/metric__value">([^<]*)/g)].map((m) => m[1].trim());
     // Not the 1 of "top-1".
@@ -335,6 +336,24 @@ test("a reader view keeps what a project page says", () => {
         assert.doesNotMatch(names, furniture, `${page}: <${name}> would be dropped`);
       }
     }
+  }
+});
+
+// The mini cards once had a title and a sentence, and looked empty under the main ones.
+test("every homepage card has a subtitle, a Tech line and a link", () => {
+  const cards = html["index.html"].match(
+    /<li class="(?:mini-)?project-card\b[\s\S]*?\n {10}<\/li>/g,
+  );
+  assert.equal(cards.length, projects.length);
+  for (const card of cards) {
+    const title = /<h[34]>([^<]*)</.exec(card)[1];
+    assert.match(card, /<p class="project-subtitle">[^<]+<\/p>\s*<\/a/, `${title}: subtitle`);
+    assert.match(
+      card,
+      /<p class="project-tech">\s*<strong>Tech:<\/strong>\s+\w/,
+      `${title}: Tech line`,
+    );
+    assert.match(card, /<a\s+class="link-chip"/, `${title}: link`);
   }
 });
 

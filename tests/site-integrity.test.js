@@ -161,6 +161,30 @@ test("no stylesheet removes a focus outline outright", () => {
   }
 });
 
+// A card's link is its band, with an ::after stretched over the rest. Each of these
+// on the band makes it the box the ::after is measured from, and the lower half of
+// the card stops working. A filter on hover did it only under the pointer.
+test("the whole of a homepage card opens its project", () => {
+  const css = read("css/_homepage-cards.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selectors, body]) => ({
+    selectors: selectors.split(",").map((s) => s.trim()),
+    body,
+  }));
+  for (const band of [".project-card__media", ".mini-project-card__media"]) {
+    const stretched = rules.find((rule) => rule.selectors.includes(`${band}::after`));
+    assert.match(stretched?.body ?? "", /position: absolute;\s*inset: 0;/, band);
+    for (const { selectors, body } of rules) {
+      if (!selectors.some((s) => s.replace(/:(hover|focus-visible|focus)$/, "").endsWith(band)))
+        continue;
+      assert.doesNotMatch(
+        body,
+        /(^|[\s;])(position|transform|translate|scale|rotate|perspective|filter|backdrop-filter|contain|will-change):/,
+        selectors.join(", "),
+      );
+    }
+  }
+});
+
 // The project figures are refreshed by hand, and a headline number is easy to
 // update without the table it sums, or the other way round.
 test("figures a page repeats agree with each other and with the repo", () => {
@@ -271,10 +295,9 @@ test("figures a page repeats agree with each other and with the repo", () => {
   assert.equal(metric("asteroid-belt.html", "Classified asteroids"), counts[0]);
   const assumed = Math.round((100 * counts[2]) / sum(counts));
   assert.match(html["asteroid-belt.html"], new RegExp(`They are ${assumed}% of the main belt`));
-  const card = html["index.html"]
-    .split('project-card--rose">')[1]
-    .split("</li>")[0]
-    .replace(/\s+/g, " ");
+  const cardOf = (accent) =>
+    html["index.html"].split(`project-card--${accent}">`)[1].split("</li>")[0].replace(/\s+/g, " ");
+  const card = cardOf("rose");
   const paper = (label) => figure("asteroid-belt.html", label);
   assert.ok(card.includes(`${paper("Classified asteroids")} classified asteroids`));
   assert.ok(
@@ -282,6 +305,34 @@ test("figures a page repeats agree with each other and with the repo", () => {
       `from ${paper("S/C crossover, uncorrected")} to ${paper("S/C crossover, corrected")}`,
     ),
   );
+
+  // One Mars map scored two ways. The lower score must not be the one left out.
+  const mars = (label) => figure("mars-mosaic.html", label);
+  const [polygons, points] = [mars("Accuracy on held-out polygons"), mars("Accuracy on random")];
+  assert.match(html["mars-mosaic.html"], new RegExp(`the lead map\\)</td>[\\s\\S]*?>${polygons}<`));
+  const limits = html["mars-mosaic.html"].split('id="limitations"')[1].replace(/\s+/g, " ");
+  assert.ok(limits.includes(`the U-Net's map scores ${points}`), "mars-mosaic.html: limitations");
+  assert.ok(
+    cardOf("orange").includes(`${polygons} on held-out polygons but ${points} on random points`),
+  );
+
+  // The mining results: each bar is drawn by hand from the number beside it.
+  const mining = html["economicspace.html"];
+  const results = [
+    ...mining.matchAll(/ratio-bar__fill" width="([\d.]+)%"[\s\S]*?<td>([\d.,]+)×<\/td>/g),
+  ].map(([, width, ratio]) => ({ width, ratio: Number(ratio.replace(/,/g, "")), shown: ratio }));
+  assert.equal(metric("economicspace.html", "Delivery destinations"), results.length);
+  for (const { width, ratio, shown } of results) {
+    const drawn = Math.abs(Number(width) - 25 * Math.log10(ratio));
+    assert.ok(drawn < 0.1, `economicspace.html: the bar for ${shown}× is ${width}% wide`);
+  }
+  const best = results.reduce((a, b) => (b.ratio < a.ratio ? b : a));
+  assert.equal(figure("economicspace.html", "Cost over revenue, best case"), `${best.shown}×`);
+  const profitable = results.filter(({ ratio }) => ratio <= 1).length;
+  assert.equal(metric("economicspace.html", "Missions that pay for themselves"), profitable);
+  const earns = `costs ${best.shown} times what it earns`;
+  assert.ok(mining.replace(/\s+/g, " ").includes(earns), "economicspace.html: summary");
+  assert.ok(cardOf("emerald").includes(earns), "index.html: the mining card");
 });
 
 // Adding a project touches its page, its homepage card and its neighbours, and a
@@ -295,6 +346,16 @@ test("homepage cards agree with their pages, and next links follow the grids", (
       [...half.matchAll(CARD)].map(([, accent, page, slug]) => ({ accent, page, slug })),
     );
   assert.equal(grids.length, 2, "index.html should have a main grid and a mini grid");
+  // README, "Project order": these two stay on top, and a new project goes in below them.
+  assert.deepEqual(
+    grids[0].slice(0, 2).map(({ page }) => page),
+    ["aspire-cures.html", "economicspace.html"],
+    "the main grid should open with its two pinned projects",
+  );
+  for (const { page } of grids.flat()) {
+    const back = /class="header-back"><a[^>]*href="([^"]+)"[^>]*>([^<]+)</.exec(html[page]);
+    assert.deepEqual(back?.slice(1), ["index.html#projects", "← All projects"], `${page}: back`);
+  }
   const css = fs.readFileSync(path.join(ROOT, "css", "_project-pages.css"), "utf8");
   const listed = [];
 
@@ -535,6 +596,7 @@ test("buttons and the current section still show in high contrast", () => {
     .join("\n");
   assert.match(forced, /^\s*\.btn \{\s*border: 1px solid;/m);
   assert.match(forced, /^\s*\.section-nav a\.is-current \{\s*background: Highlight;/m);
+  assert.match(forced, /^\s*\.site-nav__menu a::after \{\s*background: Highlight;/m);
 });
 
 // When a chart does not load, the browser writes its alt text in the white box
@@ -581,8 +643,6 @@ test("links on a page that read the same go to the same place", () => {
   for (const page of pages) {
     const places = new Map();
     for (const [, attributes, content] of html[page].matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a\s*>/g)) {
-      // The hover panels repeat their card's links, hidden from screen readers.
-      if (/tabindex="-1"/.test(attributes)) continue;
       const text = content
         .replace(/<[^>]*>/g, " ")
         .replace(/\s+/g, " ")

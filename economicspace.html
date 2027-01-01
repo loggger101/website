@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Asteroid Mining Profitability Pipeline | Logan M Edwards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/_base.css" />
+    <link rel="stylesheet" href="css/_motion.css" />
+    <link rel="stylesheet" href="css/_layout.css" />
+    <link rel="stylesheet" href="css/_nav.css" />
+    <link rel="stylesheet" href="css/_homepage-cards.css" />
+    <link rel="stylesheet" href="css/_minis.css" />
+    <link rel="stylesheet" href="css/_project-pages.css" />
+    <link rel="stylesheet" href="css/_print.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="icon" sizes="32x32" type="image/png" href="assets/icons/favicon-32.png" />
+    <link rel="icon" sizes="16x16" type="image/png" href="assets/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="canonical" href="https://www.loganmedwardsastrophy.com/economicspace.html" />
+    <link rel="preconnect" href="https://gc.zgo.at" crossorigin />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="What an uncrewed asteroid mining mission would cost and earn, worked out for every known asteroid with enough data and eight places to sell the cargo."
+    />
+    <meta property="og:title" content="Asteroid Mining Profitability Pipeline | Logan M Edwards" />
+    <meta
+      property="og:description"
+      content="What an uncrewed mining mission would cost and earn, for every asteroid with enough data. None pays yet: the best case costs 1.60 times its revenue."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Logan M Edwards" />
+    <meta property="og:url" content="https://www.loganmedwardsastrophy.com/economicspace.html" />
+    <meta property="og:image" content="https://www.loganmedwardsastrophy.com/assets/share/og-mining.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Star-field card: Asteroid Mining: 8 destinations, no mission pays yet, with a green pickaxe."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Asteroid Mining Profitability Pipeline | Logan M Edwards" />
+    <meta
+      name="twitter:description"
+      content="What an uncrewed mining mission would cost and earn, for every asteroid with enough data. None pays yet: the best case costs 1.60 times its revenue."
+    />
+    <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/assets/share/og-mining.jpg" />
+    <meta name="author" content="Logan M Edwards" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://loganmedwardsastrophy.goatcounter.com; font-src 'self'; connect-src 'self' https://formspree.io https://loganmedwardsastrophy.goatcounter.com; form-action https://formspree.io; base-uri 'self'"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Asteroid Mining Profitability Pipeline",
+        "description": "An end-to-end pipeline that estimates the net profit of an uncrewed autonomous mining and sample-return mission for every asteroid with usable data: catalog, prices, transport costs, and a rocket-equation and cost cascade.",
+        "author": {
+          "@type": "Person",
+          "name": "Logan M Edwards",
+          "url": "https://www.loganmedwardsastrophy.com/"
+        },
+        "url": "https://www.loganmedwardsastrophy.com/economicspace.html",
+        "codeRepository": "https://github.com/loggger101/economicspace",
+        "license": "https://opensource.org/license/mit",
+        "programmingLanguage": ["Python", "Rust"],
+        "image": "https://www.loganmedwardsastrophy.com/assets/share/og-mining.jpg",
+        "keywords": [
+          "asteroid mining",
+          "space economics",
+          "rocket equation",
+          "mission design",
+          "Python",
+          "Rust",
+          "Streamlit"
+        ]
+      }
+    </script>
+    <script
+      async
+      crossorigin="anonymous"
+      data-goatcounter="https://loganmedwardsastrophy.goatcounter.com/count"
+      integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+      src="https://gc.zgo.at/count.v5.js"
+    ></script>
+    <script defer src="js/site.js"></script>
+  </head>
+  <body data-mark-visited="economicspace" class="project-page project-page--emerald">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Primary">
+      <div class="container site-nav__inner">
+        <a class="site-nav__brand" href="index.html#top">Logan M Edwards</a>
+        <ul class="site-nav__menu" role="list">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#coursework">Coursework</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <header class="site-header" id="top">
+      <div class="container header-content">
+        <h1 class="site-title">Asteroid Mining Profitability Pipeline</h1>
+        <p class="site-tagline">Project page • Logan M Edwards</p>
+        <p class="header-back"><a class="btn btn-sm btn-ghost" href="index.html#projects">← All projects</a></p>
+      </div>
+    </header>
+    <main class="container" id="main">
+      <nav class="section-nav" aria-label="Sections on this page">
+        <a href="#summary">Summary</a>
+        <a href="#stages">Four stages</a>
+        <a href="#results">Results</a>
+        <a href="#findings">Findings</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#run">Run it</a>
+        <a href="#links">Links</a>
+      </nav>
+
+      <section class="tl-dr" id="summary" aria-label="Project summary at a glance">
+        <p class="tl-dr__label">At a glance</p>
+        <ul class="metrics-grid metrics-grid--compact" role="list">
+          <li class="metric">
+            <span class="metric__value">0</span> <span class="metric__label">Missions that pay for themselves</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">1.60×</span> <span class="metric__label">Cost over revenue, best case</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">1,596,878</span> <span class="metric__label">Asteroids in every run</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">8</span> <span class="metric__label">Delivery destinations</span>
+          </li>
+        </ul>
+        <p class="tl-dr__line">
+          Would it pay to send an uncrewed ship to an asteroid, mine it and bring the material back?
+          <code>economicspace</code> works that out for every asteroid it has enough data on. Nothing pays yet. The
+          closest is a mission to the asteroid 2005 QP87 that sells its cargo on the surface of Mars, and it costs 1.60
+          times what it earns.
+        </p>
+      </section>
+      <section class="section" id="stages">
+        <h2>Four stages</h2>
+        <p class="section-intro">
+          The pipeline is a chain of four stages. Each one grew big enough to become its own open-source package, and
+          the pipeline installs a pinned release of each.
+        </p>
+        <ul class="plain-list" role="list">
+          <li>
+            <strong>Catalog.</strong> What every known asteroid is, how big it is and what it is made of, from my
+            <a href="asteroid-catalog.html">Asteroid Catalog</a>, which merges six public sources.
+          </li>
+          <li>
+            <strong>Prices.</strong> What a kilogram of each material is worth at each destination, from
+            <a href="spacevalue.html">spacevalue</a>. In space that is mostly the cost of launching the same kilogram
+            from Earth. On the ground it is the market price.
+          </li>
+          <li>
+            <strong>Transport.</strong> Launch vehicles, propellants, delta-v and operating costs, every row cited, from
+            <a href="spacecost.html">spacecost</a>.
+          </li>
+          <li>
+            <strong>Mission.</strong> For each asteroid,
+            <a href="https://github.com/loggger101/spacemission" rel="noopener" target="_blank">spacemission</a>
+            searches over rocket, propellant, power source, how far to concentrate the ore and how many ships to fly. It
+            takes each design through the rocket equation and the full cost of the program, and keeps the cheapest for
+            what it earns.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="results">
+        <h2>Results</h2>
+        <p class="section-intro">
+          Below 1× a mission would make money. The best case is the one asteroid that comes closest, and the median is
+          the middle of all those the model could cost for that destination, between 644,394 and 956,679 of them.
+        </p>
+        <div class="results-tableWrap" data-region-label="Cost over revenue by destination, scrollable table">
+          <table class="results-table">
+            <caption>
+              Cost over revenue by destination. Bars show the best case, starting at break-even, and each division is a
+              factor of ten.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Cargo sold at</th>
+                <th scope="col">Best case</th>
+                <th scope="col">Median</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  Mars surface<svg class="ratio-bar" aria-hidden="true" focusable="false">
+                    <rect class="ratio-bar__track" width="100%" height="100%" />
+                    <rect class="ratio-bar__fill" width="5.1%" height="100%" />
+                    <line x1="25%" x2="25%" y2="100%" />
+                    <line x1="50%" x2="50%" y2="100%" />
+                    <line x1="75%" x2="75%" y2="100%" />
+                  </svg>
+                </td>
+                <td>1.60×</td>
+                <td>3.75×</td>
+              </tr>
+              <tr>
+                <td>
+                  Lunar surface<svg class="ratio-bar" aria-hidden="true" focusable="false">
+                    <rect class="ratio-bar__track" width="100%" height="100%" />
+                    <rect class="ratio-bar__fill" width="11.1%" height="100%" />
+                    <line x1="25%" x2="25%" y2="100%" />
+                    <line x1="50%" x2="50%" y2="100%" />
+                    <line x1="75%" x2="75%" y2="100%" />
+                  </svg>
+                </td>
+                <td>2.79×</td>
+                <td>21.52×</td>
+              </tr>
+              <tr>
+                <td>
+                  Mars orbit<svg class="ratio-bar" aria-hidden="true" focusable="false">
+                    <rect class="ratio-bar__track" width="100%" height="100%" />
+                    <rect class="ratio-bar__fill" width="16.6%" height="100%" />
+                    <line x1="25%" x2="25%" y2="100%" />
+                    <line x1="50%" x2="50%" y2="100%" />
+                    <line x1="75%" x2="75%" y2="100%" />
+                  </svg>
+                </td>
+                <td>4.61×</td>
+                <td>16.92×</td>
+              </tr>
+              <tr>
+                <td>
+                  Cislunar depot<svg class="ratio-bar" aria-hidden="true" focusable="false">
+                    <rect class="ratio-bar__track" width="100%" height="100%" />
+                    <rect class="ratio-bar__fill" width="17.3%" height="100%" />
+                    <line x1="25%" x2="25%" y2="100%" />
+                    <line x1="50%" x2="50%" y2="100%" />
+                    <line x1="75%" x2="75%" y2="100%" />
+                  </svg>
+                </td>
+                <td>4.90×</td>
+                <td>33.38×</td>
+              </tr>
+              <tr>
+                <td>
+                  Geostationary orbit<svg class="ratio-bar" aria-hidden="true" focusable="false">
+                    <rect class="ratio-bar__track" width="100%" height="100%" />
+                    <rect class="ratio-bar__fill" width="21.1%" height="100%" />
+                    <line x1="25%" x2="25%" y2="100%" />
+                    <line x1="50%" x2="50%" y2="100%" />
+                    <line x1="75%" x2="75%" y2="100%" />
+                  </svg>
+                </td>
+                <td>6.97×</td>
+                <td>162.3×</td>
+              </tr>
+              <tr>
+                <td>
+                  Transfer orbit (GTO)<svg class="ratio-bar" aria-hidden="true" focusable="false">
+                    <rect class="ratio-bar__track" width="100%" height="100%" />
+                    <rect class="ratio-bar__fill" width="24.3%" height="100%" />
+                    <line x1="25%" x2="25%" y2="100%" />
+                    <line x1="50%" x2="50%" y2="100%" />
+                    <line x1="75%" x2="75%" y2="100%" />
+                  </svg>
+                </td>
+                <td>9.42×</td>
+                <td>190.7×</td>
+              </tr>
+              <tr>
+                <td>
+                  Low Earth orbit<svg class="ratio-bar" aria-hidden="true" focusable="false">
+                    <rect class="ratio-bar__track" width="100%" height="100%" />
+                    <rect class="ratio-bar__fill" width="31.1%" height="100%" />
+                    <line x1="25%" x2="25%" y2="100%" />
+                    <line x1="50%" x2="50%" y2="100%" />
+                    <line x1="75%" x2="75%" y2="100%" />
+                  </svg>
+                </td>
+                <td>17.51×</td>
+                <td>99.82×</td>
+              </tr>
+              <tr>
+                <td>
+                  Earth's surface<svg class="ratio-bar" aria-hidden="true" focusable="false">
+                    <rect class="ratio-bar__track" width="100%" height="100%" />
+                    <rect class="ratio-bar__fill" width="94.2%" height="100%" />
+                    <line x1="25%" x2="25%" y2="100%" />
+                    <line x1="50%" x2="50%" y2="100%" />
+                    <line x1="75%" x2="75%" y2="100%" />
+                  </svg>
+                </td>
+                <td>5,887×</td>
+                <td>43,842×</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="project-figure">
+          <img
+            class="project-figure__img"
+            src="assets/projects/mining/best-mission.webp"
+            alt="The dashboard's page for 2005 QP87: cost over revenue 1.60, 44,222 kg of payload, $2.23 billion earned, $3.57 billion spent and 7.9 years. One table lists the design, which launches on New Glenn. Another splits the cost, led by the return capsule at 39.97%."
+            width="1680"
+            height="816"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            The best case in the dashboard: the mission the model chose for 2005 QP87, and where its $3.57 billion goes.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="section" id="findings">
+        <h2>Findings</h2>
+        <ul class="plain-list" role="list">
+          <li>
+            <strong>Where the cargo is sold matters more than which asteroid it came from.</strong> Mars comes out best
+            because of what a delivered kilogram is worth there, not because of the asteroids it is close to. Metal
+            brought home to Earth competes with metal dug up on Earth, and loses by a factor of thousands.
+          </li>
+          <li>
+            <strong>The same few asteroids keep winning.</strong> 2018 DT, a metallic asteroid, is the best target for
+            the Moon, a cislunar depot and low Earth orbit. 2021 CX5 is best for both geostationary and transfer orbit.
+          </li>
+          <li>
+            <strong>Cheaper rockets would not fix it.</strong> Launch is about 2.3% of what a mission costs. The fixed
+            costs run to billions: development, autonomy, the mining rig, the return vehicle and contingency.
+          </li>
+          <li>
+            <strong>Process the ore before flying it home.</strong> In the last run to test it both ways, concentrating
+            the ore on site cut cost over revenue for the median asteroid by 53.4% to 91.9%, depending on the
+            destination. Spreading the development cost over several missions cut it by 28.6% to 45.4%.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="limitations">
+        <h2>Limitations</h2>
+        <ul class="plain-list" role="list">
+          <li>
+            <strong>Prices in space are judgments.</strong> Nobody sells metal or water at a lunar depot yet, so there
+            is no market to check them against. They are the softest numbers in the model.
+          </li>
+          <li>
+            <strong>Most compositions are inferred.</strong> Nine in ten near-Earth asteroids have no measured class.
+            Checked against 2,943 that do, the model's guess is right about half the time.
+          </li>
+          <li>
+            <strong>The trajectories are optimistic.</strong> Against a Lambert solver and the real orbits of 400
+            asteroids, the outbound delta-v is a median 1.30 km/s too low. Every ratio here is better than it should be
+            for that reason.
+          </li>
+          <li>
+            <strong>Nobody has mined an asteroid.</strong> The digging rate and the separation of ore in microgravity
+            are engineering assumptions with no flight behind them.
+          </li>
+          <li>
+            <strong>Some of the best targets are lost.</strong> Many of the top-ranked asteroids were followed for only
+            a few days, and most of the top of the list will not be bright enough to see again before 2036.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="run">
+        <h2>Run it</h2>
+        <p class="section-intro">
+          There is a Streamlit dashboard, a command line and a Docker image. A quick sample finishes in minutes. The
+          full run on this page, all eight destinations, took just under six hours on 12 workers. The model is written
+          twice, in Python and in Rust, and the two must agree to the last bit.
+        </p>
+        <p class="section-intro">
+          Every input is a frozen release checked by its checksum, so a fresh clone starts from the same bytes these
+          numbers were measured on. Each run leaves a record of the versions, inputs and results behind it.
+        </p>
+      </section>
+      <section class="section" id="links">
+        <h2>Links</h2>
+        <p class="section-intro">
+          Figures on this page are from
+          <a
+            href="https://github.com/loggger101/spaceruns/blob/main/runs/run16/record.json"
+            rel="noopener"
+            target="_blank"
+            >run 16</a
+          >, which finished on December 27, 2026, and from the model's own notes. The sources behind the prices and
+          costs are in <a href="general-research.html">General Research</a>.
+        </p>
+        <p class="link-actions">
+          <a class="btn btn-sm" href="https://github.com/loggger101/economicspace" rel="noopener" target="_blank"
+            >View on GitHub</a
+          >
+          <a
+            class="btn btn-sm btn-ghost"
+            href="https://github.com/loggger101/spacemission/blob/main/MODEL.md"
+            rel="noopener"
+            target="_blank"
+            >How the model works</a
+          >
+        </p>
+      </section>
+      <nav class="next-project" aria-label="Next project">
+        <a class="next-project__card" href="mars-mosaic.html"
+          ><span class="next-project__label">Next project</span
+          ><span class="next-project__title">Mars Global Mosaic →</span></a
+        >
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <nav aria-label="Site navigation" class="footer-nav">
+          <a href="index.html#about">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#resume">Resume</a>
+          <a href="index.html#coursework">Coursework</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="#top">Top</a>
+        </nav>
+        <p class="footer-copy">© Logan M Edwards</p>
+      </div>
+    </footer>
+  </body>
+</html>

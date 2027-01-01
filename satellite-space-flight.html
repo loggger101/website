@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Satellite Space Flight Project | Logan M Edwards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/_base.css" />
+    <link rel="stylesheet" href="css/_motion.css" />
+    <link rel="stylesheet" href="css/_layout.css" />
+    <link rel="stylesheet" href="css/_nav.css" />
+    <link rel="stylesheet" href="css/_homepage-cards.css" />
+    <link rel="stylesheet" href="css/_minis.css" />
+    <link rel="stylesheet" href="css/_project-pages.css" />
+    <link rel="stylesheet" href="css/_print.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="icon" sizes="32x32" type="image/png" href="assets/icons/favicon-32.png" />
+    <link rel="icon" sizes="16x16" type="image/png" href="assets/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="canonical" href="https://www.loganmedwardsastrophy.com/satellite-space-flight.html" />
+    <link rel="preconnect" href="https://gc.zgo.at" crossorigin />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="3-D orbit simulator in Python, tested on two real radar satellites: a day after its last fix, it is still within about 10 meters of the truth."
+    />
+    <meta property="og:title" content="Satellite Space Flight Project | Logan M Edwards" />
+    <meta
+      property="og:description"
+      content="A 3-D orbit simulator in Python, checked against eleven months of precise orbits from two real radar satellites."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Logan M Edwards" />
+    <meta property="og:url" content="https://www.loganmedwardsastrophy.com/satellite-space-flight.html" />
+    <meta property="og:image" content="https://www.loganmedwardsastrophy.com/assets/share/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Star-field card: Logan M Edwards, Astronomy &amp; Astrophysics • Planetary Science."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Satellite Space Flight Project | Logan M Edwards" />
+    <meta
+      name="twitter:description"
+      content="A 3-D orbit simulator in Python, checked against eleven months of precise orbits from two real radar satellites."
+    />
+    <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/assets/share/og.jpg" />
+    <meta name="author" content="Logan M Edwards" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://loganmedwardsastrophy.goatcounter.com; font-src 'self'; connect-src 'self' https://formspree.io https://loganmedwardsastrophy.goatcounter.com; form-action https://formspree.io; base-uri 'self'"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Satellite Space Flight",
+        "description": "Earth-centered 3-D orbit simulator with a NumPy physics engine and a pygame front end, validated against ESA's precise orbits of Sentinel-1A and Sentinel-1C.",
+        "author": {
+          "@type": "Person",
+          "name": "Logan M Edwards",
+          "url": "https://www.loganmedwardsastrophy.com/"
+        },
+        "url": "https://www.loganmedwardsastrophy.com/satellite-space-flight.html",
+        "codeRepository": "https://github.com/loggger101/Satellite-Space-Flight",
+        "programmingLanguage": ["Python", "MATLAB"],
+        "image": "https://www.loganmedwardsastrophy.com/assets/share/og.jpg",
+        "keywords": [
+          "orbital mechanics",
+          "satellite",
+          "Sentinel-1",
+          "simulation",
+          "numerical integration",
+          "Python",
+          "MATLAB"
+        ]
+      }
+    </script>
+    <script
+      async
+      crossorigin="anonymous"
+      data-goatcounter="https://loganmedwardsastrophy.goatcounter.com/count"
+      integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+      src="https://gc.zgo.at/count.v5.js"
+    ></script>
+    <script defer src="js/site.js"></script>
+  </head>
+  <body data-mark-visited="satellite-space-flight" class="project-page project-page--magenta">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Primary">
+      <div class="container site-nav__inner">
+        <a class="site-nav__brand" href="index.html#top">Logan M Edwards</a>
+        <ul class="site-nav__menu" role="list">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#resume">Resume</a></li>
+          <li><a href="index.html#coursework">Coursework</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <header class="site-header" id="top">
+      <div class="container header-content">
+        <h1 class="site-title">Satellite Space Flight</h1>
+        <p class="site-tagline">Mini project page • Logan M Edwards</p>
+        <p class="header-back"><a class="btn btn-sm btn-ghost" href="index.html#projects">← All projects</a></p>
+      </div>
+    </header>
+    <main class="container" id="main">
+      <nav class="section-nav" aria-label="Sections on this page">
+        <a href="#summary">Summary</a><a href="#overview">Overview</a><a href="#simulator">Simulator</a
+        ><a href="#accuracy">Accuracy</a><a href="#highlights">Highlights</a><a href="#links">Links</a>
+      </nav>
+      <section class="tl-dr" id="summary" aria-label="Project summary at a glance">
+        <p class="tl-dr__label">At a glance</p>
+        <ul class="metrics-grid metrics-grid--compact" role="list">
+          <li class="metric">
+            <span class="metric__value">9–10 m</span><span class="metric__label">Typical drift after one day</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">96</span><span class="metric__label">Week-by-week accuracy tests</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">335</span><span class="metric__label">Days of real orbits studied</span>
+          </li>
+          <li class="metric">
+            <span class="metric__value">15</span><span class="metric__label">Launch sites to fly from</span>
+          </li>
+        </ul>
+        <p class="tl-dr__line">
+          A satellite orbit simulator I wrote in Python, with an interactive 3-D view and rockets you can launch. I
+          tested it on two real radar satellites, Sentinel-1A and 1C, against the European Space Agency's own
+          measurements of where they were.
+        </p>
+      </section>
+      <section class="section" id="overview">
+        <h2>Overview</h2>
+        <p class="section-intro">
+          The project set out to map Sentinel-1A and 1C, a pair of European radar satellites that fly the same orbit
+          about half a lap apart. ESA publishes where each was to within a few centimeters, which makes them a fair
+          test: fit the simulator to one day of real data, let it fly on by itself, and measure how far it strays. To do
+          well it has to model the Earth's uneven gravity, the thin air at 700 km, the pull of the Sun and Moon, the
+          push of sunlight, and the satellites' own small engine burns. The project was finished in November 2026.
+        </p>
+      </section>
+      <section class="section" id="simulator">
+        <h2>The simulator</h2>
+        <p class="section-intro">
+          Any number of satellites in any orbits, each with its orbit drawn and labeled. It starts from a double-click
+          and installs what it needs.
+        </p>
+        <figure class="project-figure">
+          <img
+            class="project-figure__img"
+            src="assets/projects/satflight/overview.webp"
+            alt="The simulator following the International Space Station. Its orbit is drawn as a gold ring around a sunlit Earth, with perigee, apogee and inclination labeled, and side panels list seven satellites and the station's orbit in numbers."
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            The Space Station's orbit, with its size, tilt and next pass into shadow worked out beside it.
+          </figcaption>
+        </figure>
+        <figure class="project-figure">
+          <img
+            class="project-figure__img"
+            src="assets/projects/satflight/ascent.webp"
+            alt="A Falcon 9 in its second-stage burn 164 km up, climbing away from Florida. A panel shows its altitude against distance flown, the fuel left in the stage, and the orbit it is heading for."
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            A Falcon 9 nearly four minutes after leaving Cape Canaveral. The spent first stage is tracked too, as it
+            falls back.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="section" id="accuracy">
+        <h2>Accuracy</h2>
+        <p class="section-intro">
+          Each week, the simulator was fitted to one day of real data and then left to predict the next three. These are
+          typical errors along the direction of flight, where most of the drift is.
+        </p>
+        <div class="results-tableWrap" data-region-label="Prediction error by day, scrollable table">
+          <table class="results-table">
+            <caption>
+              Median along-track error, in meters
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Time after the fit</th>
+                <th scope="col">Sentinel-1A</th>
+                <th scope="col">Sentinel-1C</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>First day</td>
+                <td>10.3</td>
+                <td>9.1</td>
+              </tr>
+              <tr>
+                <td>Second day</td>
+                <td>22.6</td>
+                <td>18.3</td>
+              </tr>
+              <tr>
+                <td>Third day</td>
+                <td>24.7</td>
+                <td>22.9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-intro">
+          In the worst tenth of weeks, mostly during geomagnetic storms that thicken the upper atmosphere, the error
+          after three days reaches 100 to 130 m. Contains modified Copernicus Sentinel data 2025-2026.
+        </p>
+      </section>
+      <section class="section" id="highlights">
+        <h2>Key highlights</h2>
+        <p class="section-intro">What it found, and what else it can do.</p>
+        <ul class="plain-list" role="list">
+          <li>
+            <strong>The pair is not quite opposite.</strong> The two satellites are meant to fly half an orbit apart,
+            180°. Over eleven months, 1C averaged 176.3° behind 1A, and it still passes over each of 1A's tracks six
+            days later.
+          </li>
+          <li>
+            <strong>The extra physics is worth it.</strong> Started from the same real position with no fitting, the
+            full model is 49 m off after six hours. With only the Earth's basic shape in it, it is 938 m off.
+          </li>
+          <li>
+            <strong>Rockets fly the whole way up.</strong> A launch can start from any point on Earth. The rocket turns
+            with gravity, drops its stages and steers itself into the orbit asked for. If it cannot get there, it says
+            why.
+          </li>
+          <li>
+            <strong>It converts itself to MATLAB.</strong> Any simulation exports as a MATLAB script that runs it again
+            there, on a 7,400-line port of the engine, and compares the two answers.
+          </li>
+          <li>
+            <strong>What it leaves out is written down.</strong> Ocean tides and high-altitude winds are not modeled,
+            and the real data stop in May 2026, before ESA moved 1C to a new position.
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="links">
+        <h2>Links</h2>
+        <p class="section-intro">
+          The code, the full accuracy study and its data tables are public. Figures on this page describe the finished
+          project, as of December 2026.
+        </p>
+        <p class="link-actions">
+          <a
+            class="btn btn-sm"
+            href="https://github.com/loggger101/Satellite-Space-Flight"
+            rel="noopener"
+            target="_blank"
+            >View repository on GitHub</a
+          ><a
+            class="btn btn-sm btn-ghost"
+            href="https://github.com/loggger101/Satellite-Space-Flight/blob/main/docs/analysis/sentinel1/report.md"
+            rel="noopener"
+            target="_blank"
+            >Read the accuracy study</a
+          >
+        </p>
+      </section>
+      <nav class="next-project" aria-label="Next project">
+        <a class="next-project__card" href="asteroid-catalog.html"
+          ><span class="next-project__label">Next project</span
+          ><span class="next-project__title">Asteroid Catalog →</span></a
+        >
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <nav aria-label="Site navigation" class="footer-nav">
+          <a href="index.html#about">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#resume">Resume</a>
+          <a href="index.html#coursework">Coursework</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="#top">Top</a>
+        </nav>
+        <p class="footer-copy">© Logan M Edwards</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -13,10 +13,10 @@
     <link rel="stylesheet" href="css/_minis.css" />
     <link rel="stylesheet" href="css/_project-pages.css" />
     <link rel="stylesheet" href="css/_print.css" />
-    <link href="favicon.svg" rel="icon" type="image/svg+xml" />
-    <link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
-    <link href="favicon-16.png" rel="icon" sizes="16x16" type="image/png" />
-    <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="assets/icons/favicon-16.png" rel="icon" sizes="16x16" type="image/png" />
+    <link href="assets/icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
     <link href="site.webmanifest" rel="manifest" />
     <link rel="canonical" href="https://www.loganmedwardsastrophy.com/" />
     <link rel="preconnect" href="https://gc.zgo.at" crossorigin />
@@ -40,7 +40,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Logan M Edwards" />
     <meta property="og:url" content="https://www.loganmedwardsastrophy.com/" />
-    <meta property="og:image" content="https://www.loganmedwardsastrophy.com/og.jpg" />
+    <meta property="og:image" content="https://www.loganmedwardsastrophy.com/assets/share/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -53,7 +53,7 @@
       name="twitter:description"
       content="Astronomy &amp; Astrophysics undergraduate portfolio featuring research, deep-learning projects, web development for rare-disease advocacy, and coursework."
     />
-    <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/og.jpg" />
+    <meta name="twitter:image" content="https://www.loganmedwardsastrophy.com/assets/share/og.jpg" />
     <script
       async
       crossorigin="anonymous"
@@ -61,7 +61,7 @@
       integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
       src="https://gc.zgo.at/count.v5.js"
     ></script>
-    <script defer src="site.js"></script>
+    <script defer src="js/site.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -109,6 +109,7 @@
         <ul class="site-nav__menu" role="list">
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#resume">Resume</a></li>
           <li><a href="#coursework">Coursework</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -134,23 +135,153 @@
         <p>
           Alongside my studies, I serve as Chief Technology Officer of AspireCURES and Vice President of Database
           Management at the Sisters' Hope Foundation, where I build and maintain the web platforms and patient databases
-          that connect families affected by rare neurological diseases with clinical trials and research. This site
-          collects my projects, resume, and contact information. Please feel free to reach out.
+          that connect families affected by rare neurological diseases with clinical trials and research.
         </p>
         <ul class="skills" aria-label="Core skills and tools" role="list">
           <li>Python</li>
           <li>PyTorch</li>
           <li>TensorFlow / Keras</li>
           <li>Computer Vision</li>
-          <li>Deep Learning</li>
+          <li>Statistics</li>
+          <li>Photometry</li>
+          <li>Orbital Mechanics</li>
+          <li>ArcGIS Pro / GDAL</li>
+          <li>LaTeX</li>
           <li>HTML / CSS / JS</li>
           <li>Cloudflare</li>
+          <li>Docker</li>
         </ul>
       </section>
       <section class="section" id="projects">
         <h2>Projects</h2>
         <p class="section-intro">Selected projects with links to pages, datasets, and technical writeups.</p>
         <ul class="projects-grid" role="list">
+          <!-- AspireCURES Website -->
+          <li class="project-card project-card--enhanced project-card--green">
+            <a aria-label="Open AspireCURES Website project page" class="project-card__media" href="aspire-cures.html">
+              <div class="project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="aspire-cures"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" /></svg
+                ></span>
+                <div class="project-badges">
+                  <span class="tag">Web Development</span>
+                  <span class="tag">Cloudflare</span>
+                  <span class="tag">HTML/CSS/JS</span>
+                </div>
+              </div>
+              <h3>AspireCURES Website</h3>
+              <p class="project-subtitle">Patient–researcher clinical trial matching platform</p>
+            </a>
+            <div class="project-card__content">
+              <p>
+                I designed, built, and maintain the site that connects patients with clinical trials, research studies,
+                and specialists for rare white matter diseases and other neurodegenerative conditions: nine disease
+                programs, serverless registration, and a research feed.
+              </p>
+              <p class="project-tech">
+                <strong>Tech:</strong> HTML/CSS/JS, Cloudflare Pages + Functions, Zoho CRM, GitHub Actions
+              </p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a class="link-chip" href="https://www.aspirecures.com/" rel="noopener" target="_blank">Live site</a>
+              </div>
+            </div>
+          </li>
+          <!-- Asteroid Mining Profitability Pipeline -->
+          <li class="project-card project-card--enhanced project-card--emerald">
+            <a
+              aria-label="Open Asteroid Mining Profitability Pipeline page"
+              class="project-card__media"
+              href="economicspace.html"
+            >
+              <div class="project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="economicspace"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M4.2 7.6C8.6 3.9 15 4.2 19.8 9.4" />
+                    <path d="M12.4 5.6 6.2 19.6" />
+                    <path d="M13.2 20.4l-1-3.6 3-3 4 .8 1.6 3.4-2.2 2.8z" /></svg
+                ></span>
+                <div class="project-badges">
+                  <span class="tag">Space Economics</span>
+                  <span class="tag">Simulation</span>
+                  <span class="tag">Open Source</span>
+                </div>
+              </div>
+              <h3>Asteroid Mining Profitability Pipeline</h3>
+              <p class="project-subtitle">Would a mission to an asteroid pay for itself?</p>
+            </a>
+            <div class="project-card__content">
+              <p>
+                Works out what an uncrewed mining mission would cost and earn, for every known asteroid with enough
+                data. None pays yet: the best case sells its cargo on Mars and costs 1.60 times what it earns.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, Rust, Streamlit, Docker</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/economicspace"
+                  aria-label="GitHub: Asteroid Mining Profitability Pipeline"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+                <a
+                  class="link-chip link-chip--ghost"
+                  href="https://github.com/loggger101/spacemission/blob/main/MODEL.md"
+                  aria-label="Model: Asteroid Mining Profitability Pipeline"
+                  rel="noopener"
+                  target="_blank"
+                  >Model</a
+                >
+              </div>
+            </div>
+          </li>
+          <!-- Mars Global Mosaic -->
+          <li class="project-card project-card--enhanced project-card--orange">
+            <a aria-label="Open Mars Global Mosaic page" class="project-card__media" href="mars-mosaic.html">
+              <div class="project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="mars-mosaic"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <circle cx="12" cy="12" r="8.8" />
+                    <path d="M5.6 13.2c2.1-1.2 3.6.4 5.6-.2s3.5-1.5 7-.4" />
+                    <circle cx="9.2" cy="8.1" r="1.4" />
+                    <circle class="fill" cx="14.6" cy="16.6" r="1" /></svg
+                ></span>
+                <div class="project-badges">
+                  <span class="tag">Remote Sensing</span>
+                  <span class="tag">GIS</span>
+                  <span class="tag">Deep Learning</span>
+                </div>
+              </div>
+              <h3>Mars Global Mosaic</h3>
+              <p class="project-subtitle">Mapping landforms in color, infrared and topography</p>
+            </a>
+            <div class="project-card__content">
+              <p>
+                Four mosaics of Mars put on one 200 m grid and sorted into seven landforms. The U-Net's map scores 87.6%
+                on held-out polygons but 49.6% on random points, and I report both.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> ArcGIS Pro, ArcPy, GDAL, Python, U-Net, SVM</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data"
+                  aria-label="GitHub: Mars Global Mosaic"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+                <a
+                  class="link-chip link-chip--ghost"
+                  href="https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data/blob/main/Mars%20Remote%20Sensing%20Project/Deliverables/Final/paper/mars_global_mosaic.pdf"
+                  aria-label="Paper: Mars Global Mosaic"
+                  rel="noopener"
+                  target="_blank"
+                  >Paper</a
+                >
+              </div>
+            </div>
+          </li>
           <!-- Asteroid Belt Compositional Gradient -->
           <li class="project-card project-card--enhanced project-card--rose">
             <a
@@ -175,13 +306,12 @@
               <p class="project-subtitle">Testing whether the snow line sorted the asteroid belt</p>
             </a>
             <div class="project-card__content">
-              <p class="project-body">
+              <p>
                 Single-author paper on 161,659 classified asteroids. Correcting for collisional families and brightness
-                bias moves the change from rocky to carbon-rich asteroids inward, from 2.84 au to 2.41–2.47 au.
+                bias moves the change from rocky to carbon-rich asteroids inward, from 2.84 au to 2.41–2.47 au. That
+                favors the carbon-rich ones having arrived from beyond Jupiter.
               </p>
-              <p class="project-tech project-body">
-                <strong>Tech:</strong> Python, NumPy, SciPy, pandas, Matplotlib, LaTeX
-              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, NumPy, SciPy, pandas, Matplotlib, LaTeX</p>
               <div aria-label="Project links" class="project-actions-row" role="group">
                 <a
                   class="link-chip"
@@ -199,85 +329,6 @@
                   target="_blank"
                   >Paper source</a
                 >
-              </div>
-              <!-- Hover / focus overlay (CONTENT AREA ONLY) -->
-              <div aria-hidden="true" class="project-card__overlay">
-                <div class="overlay-box">
-                  <p class="overlay-label">Quick view</p>
-                  <p class="overlay-text">
-                    The corrected gradient is too gradual for a fixed snow line, and favors carbon-rich asteroids having
-                    arrived from beyond Jupiter.
-                  </p>
-                  <div class="overlay-actions">
-                    <a
-                      class="btn btn-sm"
-                      tabindex="-1"
-                      href="https://github.com/loggger101/asteroid-belt-gradient"
-                      rel="noopener"
-                      target="_blank"
-                      >View on GitHub</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://github.com/loggger101/asteroid-belt-gradient/tree/main/paper"
-                      rel="noopener"
-                      target="_blank"
-                      >Paper source</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <!-- AspireCURES Website -->
-          <li class="project-card project-card--enhanced project-card--green">
-            <a aria-label="Open AspireCURES Website project page" class="project-card__media" href="aspire-cures.html">
-              <div class="project-card__mediaTop">
-                <span aria-hidden="true" class="project-icon-link" data-project="aspire-cures"
-                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
-                    <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" /></svg
-                ></span>
-                <div class="project-badges">
-                  <span class="tag">Web Development</span>
-                  <span class="tag">Cloudflare</span>
-                  <span class="tag">HTML/CSS/JS</span>
-                </div>
-              </div>
-              <h3>AspireCURES Website</h3>
-              <p class="project-subtitle">Patient–researcher clinical trial matching platform</p>
-            </a>
-            <div class="project-card__content">
-              <p class="project-body">
-                Designed, built, and maintain the public website for AspireCURES, connecting patients with clinical
-                trials, research studies, and specialists for rare white matter diseases and other neurodegenerative
-                conditions.
-              </p>
-              <p class="project-tech project-body">
-                <strong>Tech:</strong> HTML/CSS/JS, Cloudflare Pages + Functions, Zoho CRM, GitHub Actions
-              </p>
-              <div aria-label="Project links" class="project-actions-row" role="group">
-                <a class="link-chip" href="https://www.aspirecures.com/" rel="noopener" target="_blank">Live site</a>
-              </div>
-              <!-- Hover / focus overlay (CONTENT AREA ONLY) -->
-              <div aria-hidden="true" class="project-card__overlay">
-                <div class="overlay-box">
-                  <p class="overlay-label">Quick view</p>
-                  <p class="overlay-text">
-                    Launch build, Squarespace-to-Cloudflare replatform, serverless registration, and a research feed
-                    across nine disease programs.
-                  </p>
-                  <div class="overlay-actions">
-                    <a
-                      class="btn btn-sm"
-                      tabindex="-1"
-                      href="https://www.aspirecures.com/"
-                      rel="noopener"
-                      target="_blank"
-                      >Visit aspirecures.com</a
-                    >
-                  </div>
-                </div>
               </div>
             </div>
           </li>
@@ -305,11 +356,12 @@
               <p class="project-subtitle">Object detection and live target classification</p>
             </a>
             <div class="project-card__content">
-              <p class="project-body">
-                YOLO-based live detection + custom multi-output CNN classifier pipeline to distinguish valid targets
-                from background and non-target objects in aerial imagery/video.
+              <p>
+                YOLO cuts the objects out of aerial video, then a CNN with two heads decides what each one is and
+                whether it is a valid target. On 27,362 held-out images it picks the right one of 11 classes 87.1% of
+                the time.
               </p>
-              <p class="project-tech project-body"><strong>Tech:</strong> Python, YOLO, Keras/TensorFlow, OpenCV</p>
+              <p class="project-tech"><strong>Tech:</strong> Python, YOLO, Keras/TensorFlow, OpenCV</p>
               <div aria-label="Project links" class="project-actions-row" role="group">
                 <a
                   class="link-chip"
@@ -337,41 +389,6 @@
                 >
                 <span class="kaggle-stats" data-kaggle-dataset="loggger/fpv-images"></span>
               </div>
-              <!-- Hover / focus overlay (CONTENT AREA ONLY) -->
-              <div aria-hidden="true" class="project-card__overlay">
-                <div class="overlay-box">
-                  <p class="overlay-label">Quick view</p>
-                  <p class="overlay-text">
-                    Real-time detection + classifier workflow to separate valid targets from background/non-targets.
-                  </p>
-                  <div class="overlay-actions">
-                    <a
-                      class="btn btn-sm"
-                      tabindex="-1"
-                      href="https://www.kaggle.com/datasets/loggger/fpv-images"
-                      rel="noopener"
-                      target="_blank"
-                      >View on Kaggle</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://github.com/loggger101/drone-target-id"
-                      rel="noopener"
-                      target="_blank"
-                      >View on GitHub</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://docs.google.com/document/d/1U_3uNBDcOX55h1ZSNn_pcUpBKPVT5tdFH6aje8d4m5E/edit?usp=drive_link"
-                      rel="noopener"
-                      target="_blank"
-                      >Report / Writeup</a
-                    >
-                  </div>
-                </div>
-              </div>
             </div>
           </li>
           <!-- Star Cataloguing -->
@@ -396,11 +413,12 @@
               <p class="project-subtitle">Spectral classification and stellar type prediction</p>
             </a>
             <div class="project-card__content">
-              <p class="project-body">
-                CNN pipeline to catalog and classify stars by spectral type using standardized survey images and
-                metadata from sources like Gaia and Pan-STARRS with implementations for several others.
+              <p>
+                A CNN that reads a star's spectral type from a Pan-STARRS color image, without a spectrum. It gets the
+                letter right 84.3% of the time on its own test images, and 82.3% on 6,944 bright stars from a separate
+                set.
               </p>
-              <p class="project-tech project-body"><strong>Tech:</strong> Python, TensorFlow, Gaia, Pan-STARRS</p>
+              <p class="project-tech"><strong>Tech:</strong> Python, TensorFlow, Gaia, Pan-STARRS</p>
               <div aria-label="Project links" class="project-actions-row" role="group">
                 <a
                   class="link-chip"
@@ -428,48 +446,232 @@
                 >
                 <span class="kaggle-stats" data-kaggle-dataset="loggger/star-image-bundles"></span>
               </div>
-              <!-- Hover / focus overlay (CONTENT AREA ONLY) -->
-              <div aria-hidden="true" class="project-card__overlay">
-                <div class="overlay-box">
-                  <p class="overlay-label">Quick view</p>
-                  <p class="overlay-text">Catalog + image pipeline for stellar spectral type.</p>
-                  <div class="overlay-actions">
-                    <a
-                      class="btn btn-sm"
-                      tabindex="-1"
-                      href="https://www.kaggle.com/datasets/loggger/star-image-bundles"
-                      rel="noopener"
-                      target="_blank"
-                      >View on Kaggle</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://github.com/loggger101/star-spectral-classifier"
-                      rel="noopener"
-                      target="_blank"
-                      >View on GitHub</a
-                    >
-                    <a
-                      class="btn btn-sm btn-ghost"
-                      tabindex="-1"
-                      href="https://docs.google.com/document/d/1FZcBY3jxwTOmFkYY4g2otr7JUMC5jZKCfW_FAmLeRCM/edit?usp=drive_link"
-                      rel="noopener"
-                      target="_blank"
-                      >Report / Writeup</a
-                    >
-                  </div>
-                </div>
-              </div>
             </div>
           </li>
         </ul>
         <h3 class="subsection-title">Mini Projects</h3>
         <p class="subsection-intro">Smaller utilities, experiments, and side projects I've built.</p>
         <ul class="mini-projects-grid" role="list">
+          <li class="mini-project-card mini-project-card--silver">
+            <a aria-label="Open spacesheet page" class="mini-project-card__media" href="spacesheet.html"
+              ><div class="mini-project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="spacesheet"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M5.5 3h8.6L18.5 7.4V21h-13z" />
+                    <path d="M14.1 3v4.4h4.4M8.5 11.5h7M8.5 14.6h3" />
+                    <path d="M11.8 17.2l1.5 1.5 2.7-3.3" /></svg
+                ></span>
+                <div class="mini-tags">
+                  <span class="tag tag--mini">Orbits</span><span class="tag tag--mini">Verification</span>
+                </div>
+              </div>
+              <h4>spacesheet</h4>
+              <p class="project-subtitle">One mission, worked out by hand</p></a
+            >
+            <div class="mini-project-card__content">
+              <p>
+                Takes one mission that my asteroid-mining model priced and works it out again on paper, step by step.
+                All 96 figures it compares match the model exactly.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, pandas</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/spacesheet"
+                  aria-label="GitHub: spacesheet"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </li>
+          <li class="mini-project-card mini-project-card--copper">
+            <a aria-label="Open spacevalue page" class="mini-project-card__media" href="spacevalue.html"
+              ><div class="mini-project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="spacevalue"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M12 3.6v16.6M8.2 20.2h7.6M5.2 7h13.6" />
+                    <path d="M5.2 7l-2.7 6.2h5.4zM18.8 7l-2.7 6.2h5.4z" />
+                    <path d="M2.5 13.2a2.7 2.7 0 0 0 5.4 0M16.1 13.2a2.7 2.7 0 0 0 5.4 0" /></svg
+                ></span>
+                <div class="mini-tags">
+                  <span class="tag tag--mini">Economics</span><span class="tag tag--mini">Open Data</span>
+                </div>
+              </div>
+              <h4>spacevalue</h4>
+              <p class="project-subtitle">What a kilogram of asteroid is worth</p></a
+            >
+            <div class="mini-project-card__content">
+              <p>
+                Prices minerals and metals at eight places from Earth to Mars. A kilogram of water costs a tenth of a
+                cent here and is worth $7,033 near the Moon.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, pandas</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/spacevalue"
+                  aria-label="GitHub: spacevalue"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                ><a
+                  class="link-chip link-chip--ghost"
+                  href="https://github.com/loggger101/spacevalue/releases"
+                  aria-label="Price tables: spacevalue"
+                  rel="noopener"
+                  target="_blank"
+                  >Price tables</a
+                >
+              </div>
+            </div>
+          </li>
+          <li class="mini-project-card mini-project-card--mint">
+            <a aria-label="Open samebytes page" class="mini-project-card__media" href="samebytes.html"
+              ><div class="mini-project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="samebytes"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <rect x="2.6" y="5.5" width="6.2" height="13" rx="1.6" />
+                    <rect x="15.2" y="5.5" width="6.2" height="13" rx="1.6" />
+                    <path d="M10.7 10.3h2.6M10.7 13.7h2.6" /></svg
+                ></span>
+                <div class="mini-tags"><span class="tag tag--mini">Reproducibility</span></div>
+              </div>
+              <h4>samebytes</h4>
+              <p class="project-subtitle">Did two runs really agree?</p></a
+            >
+            <div class="mini-project-card__content">
+              <p>
+                Checks that two files, two computers or two runs agree down to the last bit, and says why when they do
+                not. It caught a pandas update that quietly moved my results.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, pandas, Git</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/samebytes"
+                  aria-label="GitHub: samebytes"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </li>
+          <li class="mini-project-card mini-project-card--olive">
+            <a aria-label="Open quietqueue page" class="mini-project-card__media" href="quietqueue.html"
+              ><div class="mini-project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="quietqueue"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M3.5 6h9.5M3.5 12h9.5M3.5 18h9.5" />
+                    <path d="M17.2 8.6v6.8M20.6 8.6v6.8" /></svg
+                ></span>
+                <div class="mini-tags">
+                  <span class="tag tag--mini">Automation</span><span class="tag tag--mini">Windows</span>
+                </div>
+              </div>
+              <h4>quietqueue</h4>
+              <p class="project-subtitle">Days of computing, left unattended</p></a
+            >
+            <div class="mini-project-card__content">
+              <p>
+                Runs a list of long jobs and picks up where it stopped after a restart, a failed job or a closed
+                terminal. Built for a run of 28 jobs that took several days.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, PowerShell</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/quietqueue"
+                  aria-label="GitHub: quietqueue"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </li>
+          <li class="mini-project-card mini-project-card--mauve">
+            <a aria-label="Open quietlaunch page" class="mini-project-card__media" href="quietlaunch.html"
+              ><div class="mini-project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="quietlaunch"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M12 3.4v8.2" />
+                    <path d="M7.3 6.4a7.6 7.6 0 1 0 9.4 0" /></svg
+                ></span>
+                <div class="mini-tags">
+                  <span class="tag tag--mini">Desktop Tool</span><span class="tag tag--mini">Windows</span>
+                </div>
+              </div>
+              <h4>quietlaunch</h4>
+              <p class="project-subtitle">Dashboards that open like apps</p></a
+            >
+            <div class="mini-project-card__content">
+              <p>
+                Starts a Streamlit dashboard from a double-click, with no terminal to keep open. It says why if the
+                start fails, and leaves nothing running when it is closed.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, Tkinter, Streamlit</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/quietlaunch"
+                  aria-label="GitHub: quietlaunch"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </li>
+          <li class="mini-project-card mini-project-card--magenta">
+            <a
+              aria-label="Open Satellite Space Flight page"
+              class="mini-project-card__media"
+              href="satellite-space-flight.html"
+              ><div class="mini-project-card__mediaTop">
+                <span aria-hidden="true" class="project-icon-link" data-project="satellite-space-flight"
+                  ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M12 8.6l3.4 3.4-3.4 3.4L8.6 12z" />
+                    <path d="M3.8 7.2l3.4-3.4L10 6.6 6.6 10zM14 17.4l3.4-3.4 2.8 2.8-3.4 3.4z" />
+                    <path d="M8.3 8.3l2 2M13.7 13.7l2 2M4.6 14.8a4.8 4.8 0 0 0 4.6 4.6" /></svg
+                ></span>
+                <div class="mini-tags">
+                  <span class="tag tag--mini">Orbits</span><span class="tag tag--mini">Simulation</span>
+                </div>
+              </div>
+              <h4>Satellite Space Flight</h4>
+              <p class="project-subtitle">Tested on two real satellites</p></a
+            >
+            <div class="mini-project-card__content">
+              <p>
+                Flies satellites and rockets around a 3-D Earth. A day after its last look at the real orbits of two
+                radar satellites, it is typically 9 to 10 meters off.
+              </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, NumPy, pygame, MATLAB</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/Satellite-Space-Flight"
+                  aria-label="GitHub: Satellite Space Flight"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                ><a
+                  class="link-chip link-chip--ghost"
+                  href="https://github.com/loggger101/Satellite-Space-Flight/blob/main/docs/analysis/sentinel1/report.md"
+                  aria-label="Accuracy study: Satellite Space Flight"
+                  rel="noopener"
+                  target="_blank"
+                  >Accuracy study</a
+                >
+              </div>
+            </div>
+          </li>
           <li class="mini-project-card mini-project-card--indigo">
-            <a aria-label="Open Asteroid Catalog page" class="mini-project-card__media" href="asteroid-catalog.html">
-              <div class="mini-project-card__mediaTop">
+            <a aria-label="Open Asteroid Catalog page" class="mini-project-card__media" href="asteroid-catalog.html"
+              ><div class="mini-project-card__mediaTop">
                 <span aria-hidden="true" class="project-icon-link" data-project="asteroid-catalog"
                   ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
                     <path
@@ -480,17 +682,35 @@
                     <circle class="fill" cx="15.2" cy="8.7" r=".8" /></svg
                 ></span>
                 <div class="mini-tags">
-                  <span class="tag tag--mini">Python</span>
-                  <span class="tag tag--mini">Data pipeline</span>
+                  <span class="tag tag--mini">Asteroids</span><span class="tag tag--mini">Open Data</span>
                 </div>
               </div>
               <h4>Asteroid Catalog</h4>
-            </a>
+              <p class="project-subtitle">Every known asteroid in one table</p></a
+            >
             <div class="mini-project-card__content">
               <p>
-                About 1.6 million known asteroids from six public sources, merged into one table that says where every
-                value came from, and published as frozen releases.
+                About 1.6 million asteroids from six public sources, merged into one table that says where every value
+                came from, and published as frozen releases.
               </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, pandas, Parquet</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/AsteroidCatalog"
+                  aria-label="GitHub: Asteroid Catalog"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                ><a
+                  class="link-chip link-chip--ghost"
+                  href="https://github.com/loggger101/AsteroidCatalog/releases"
+                  aria-label="Data releases: Asteroid Catalog"
+                  rel="noopener"
+                  target="_blank"
+                  >Data releases</a
+                >
+              </div>
             </div>
           </li>
           <li class="mini-project-card mini-project-card--lime">
@@ -498,8 +718,7 @@
               aria-label="Open General Research Library page"
               class="mini-project-card__media"
               href="general-research.html"
-            >
-              <div class="mini-project-card__mediaTop">
+              ><div class="mini-project-card__mediaTop">
                 <span aria-hidden="true" class="project-icon-link" data-project="general-research"
                   ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
                     <path
@@ -507,23 +726,32 @@
                     />
                     <path d="M12 6.6V20" /></svg
                 ></span>
-                <div class="mini-tags">
-                  <span class="tag tag--mini">Research</span>
-                  <span class="tag tag--mini">Literature</span>
-                </div>
+                <div class="mini-tags"><span class="tag tag--mini">Literature</span></div>
               </div>
               <h4>General Research Library</h4>
-            </a>
+              <p class="project-subtitle">The evidence behind the numbers</p></a
+            >
             <div class="mini-project-card__content">
               <p>
                 A tiered library of more than 2,000 sources behind my asteroid-mining work, each filed by the model
-                value it backs.
+                value it backs, so weak numbers are easy to find and replace.
               </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, HTML, CSV</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/General_Research"
+                  aria-label="GitHub: General Research Library"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
             </div>
           </li>
           <li class="mini-project-card mini-project-card--gold">
-            <a aria-label="Open Space Cost Databasing page" class="mini-project-card__media" href="spacecost.html">
-              <div class="mini-project-card__mediaTop">
+            <a aria-label="Open Space Cost Databasing page" class="mini-project-card__media" href="spacecost.html"
+              ><div class="mini-project-card__mediaTop">
                 <span aria-hidden="true" class="project-icon-link" data-project="spacecost"
                   ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
                     <path d="M12 2.8c2.9 2.3 4.2 5.5 4.2 8.9v4.8H7.8v-4.8c0-3.4 1.3-6.6 4.2-8.9z" />
@@ -531,22 +759,33 @@
                     <path d="M7.8 12.8l-2.6 2.6v3.1h2.6M16.2 12.8l2.6 2.6v3.1h-2.6M10.4 19.5v1.7M13.6 19.5v1.7" /></svg
                 ></span>
                 <div class="mini-tags">
-                  <span class="tag tag--mini">Python</span>
-                  <span class="tag tag--mini">Space economics</span>
+                  <span class="tag tag--mini">Economics</span><span class="tag tag--mini">Open Data</span>
                 </div>
               </div>
               <h4>Space Cost Databasing</h4>
-            </a>
+              <p class="project-subtitle">What it costs to get to space</p></a
+            >
             <div class="mini-project-card__content">
               <p>
-                Cited reference tables for costing a space mission (launch prices, propellants, delta-v and operations)
+                Cited reference tables for costing a space mission: launch prices, propellants, delta-v and operations,
                 with the derivations a trade study needs.
               </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, pandas</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/spacecost"
+                  aria-label="GitHub: Space Cost Databasing"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
             </div>
           </li>
           <li class="mini-project-card mini-project-card--purple">
-            <a aria-label="Open Portfolio Website page" class="mini-project-card__media" href="portfolio-website.html">
-              <div class="mini-project-card__mediaTop">
+            <a aria-label="Open Portfolio Website page" class="mini-project-card__media" href="portfolio-website.html"
+              ><div class="mini-project-card__mediaTop">
                 <span aria-hidden="true" class="project-icon-link" data-project="portfolio-website"
                   ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
                     <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
@@ -554,19 +793,27 @@
                     <circle class="fill" cx="6" cy="6.75" r=".9" />
                     <circle class="fill" cx="8.75" cy="6.75" r=".9" /></svg
                 ></span>
-                <div class="mini-tags">
-                  <span class="tag tag--mini">JavaScript</span>
-                  <span class="tag tag--mini">CSS</span>
-                  <span class="tag tag--mini">HTML</span>
-                </div>
+                <div class="mini-tags"><span class="tag tag--mini">Web Development</span></div>
               </div>
               <h4>Portfolio Website</h4>
-            </a>
+              <p class="project-subtitle">The site you are looking at</p></a
+            >
             <div class="mini-project-card__content">
               <p>
-                A multi-page site built from scratch with vanilla HTML, CSS, and JavaScript, my introduction to
-                front-end web development.
+                Built from scratch with no framework and no build step. It was my introduction to front-end web
+                development, and it now tests itself on every change.
               </p>
+              <p class="project-tech"><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="https://github.com/loggger101/website"
+                  aria-label="GitHub: Portfolio Website"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub</a
+                >
+              </div>
             </div>
           </li>
           <li class="mini-project-card mini-project-card--amber">
@@ -574,8 +821,7 @@
               aria-label="Open Ortega Telescope Exposure Time Calculator page"
               class="mini-project-card__media"
               href="ortega-exposure.html"
-            >
-              <div class="mini-project-card__mediaTop">
+              ><div class="mini-project-card__mediaTop">
                 <span aria-hidden="true" class="project-icon-link" data-project="ortega-exposure"
                   ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
                     <path d="M4.3 13.4l11.3-6.5 2.2 3.8-11.3 6.5z" />
@@ -583,22 +829,32 @@
                     <path d="M11 14.6L7.8 21M11 14.6l3.2 6.4M4.3 13.4l-1.1.6" /></svg
                 ></span>
                 <div class="mini-tags">
-                  <span class="tag tag--mini">Python</span>
-                  <span class="tag tag--mini">Photometry</span>
+                  <span class="tag tag--mini">Photometry</span><span class="tag tag--mini">Interactive</span>
                 </div>
               </div>
               <h4>Ortega Telescope Exposure Time Calculator</h4>
-            </a>
+              <p class="project-subtitle">How long to leave the shutter open</p></a
+            >
             <div class="mini-project-card__content">
               <p>
-                Instrumentation code that recommends an exposure time from sky brightness, seeing, and target
-                signal-to-noise for the Ortega telescope.
+                Recommends an exposure time for the Ortega telescope from sky brightness, seeing and target
+                signal-to-noise. Try it in the browser.
               </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, NumPy, Astropy</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="python/ortega-exposure.py"
+                  aria-label="Python source: Ortega Telescope Exposure Time Calculator"
+                  download
+                  >Python source</a
+                >
+              </div>
             </div>
           </li>
           <li class="mini-project-card mini-project-card--red">
-            <a aria-label="Open Simple Blackjack Game page" class="mini-project-card__media" href="blackjack-game.html">
-              <div class="mini-project-card__mediaTop">
+            <a aria-label="Open Simple Blackjack Game page" class="mini-project-card__media" href="blackjack-game.html"
+              ><div class="mini-project-card__mediaTop">
                 <span aria-hidden="true" class="project-icon-link" data-project="blackjack-game"
                   ><svg class="project-icon" viewBox="0 0 24 24" focusable="false">
                     <rect x="5" y="3" width="14" height="18" rx="2.5" />
@@ -608,17 +864,71 @@
                     /></svg
                 ></span>
                 <div class="mini-tags">
-                  <span class="tag tag--mini">Python</span>
-                  <span class="tag tag--mini">CLI</span>
+                  <span class="tag tag--mini">Game</span><span class="tag tag--mini">Interactive</span>
                 </div>
               </div>
               <h4>Simple Blackjack Game</h4>
-            </a>
+              <p class="project-subtitle">Hit, stand or double down</p></a
+            >
             <div class="mini-project-card__content">
               <p>
-                An early Python coursework project: a full game loop with hit, stand, double-down, and betting logic,
-                ported to play in the browser.
+                An early Python coursework project: a full game with a dealer, betting and doubling down, ported to play
+                in the browser.
               </p>
+              <p class="project-tech"><strong>Tech:</strong> Python, JavaScript</p>
+              <div aria-label="Project links" class="project-actions-row" role="group">
+                <a
+                  class="link-chip"
+                  href="python/blackjack.py"
+                  aria-label="Python source: Simple Blackjack Game"
+                  download
+                  >Python source</a
+                >
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="section" id="experience">
+        <h2>Experience &amp; Education</h2>
+        <ul class="timeline" role="list">
+          <li class="timeline__item">
+            <p class="timeline__dates">Aug 2025 – Present</p>
+            <div>
+              <h3>Chief Technology Officer</h3>
+              <p class="timeline__place">AspireCURES</p>
+              <p>
+                I direct all web development and technical operations. I led the move from Squarespace to Cloudflare
+                Pages, and maintain serverless patient registration and a research feed across nine disease programs.
+              </p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__dates">May 2025 – Present</p>
+            <div>
+              <h3>Vice President of Database Management</h3>
+              <p class="timeline__place">Sisters' Hope Foundation</p>
+              <p>
+                I manage the patient database of a global rare-disease nonprofit, and rebuilt its 167-page website as a
+                static site to replace the Squarespace one. I started here as an intern in June 2021 and became Program
+                Support Associate in June 2024.
+              </p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__dates">Aug 2024 – May 2027 (expected)</p>
+            <div>
+              <h3>B.S. in Astronomy &amp; Astrophysics</h3>
+              <p class="timeline__place">Florida Institute of Technology</p>
+              <p>Second major in Planetary Science and a minor in Sustainability.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__dates">Jun – Aug 2025</p>
+            <div>
+              <h3>Study Abroad</h3>
+              <p class="timeline__place">University of Oxford</p>
+              <p>Differential equations, and scientific and technical communication.</p>
             </div>
           </li>
         </ul>
@@ -742,6 +1052,7 @@
         <nav aria-label="Site navigation" class="footer-nav">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
           <a href="#resume">Resume</a>
           <a href="#coursework">Coursework</a>
           <a href="#contact">Contact</a>
